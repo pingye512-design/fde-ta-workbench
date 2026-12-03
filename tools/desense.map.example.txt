@@ -1,0 +1,26 @@
+# 脱敏规则示例：复制成 tools/desense.map.txt 后按自己的情况填。
+# 格式：scope|old|new      scope = text / ppt / both
+# 注意：这个文件本身会被推上仓库，所以这里只能写占位值，真实值放 desense.map.txt（已 gitignore）。
+
+# ── 公司 / 品牌
+both|你的公司全名|示例科技有限公司
+both|你的品牌简称|示例科技
+both|关联公司名|示例子公司
+
+# ── 姓名
+both|你的姓名|管理员
+both|你的英文名|TA
+both|某位负责人|示例法人
+
+# ── 域名 / 路径 / 账号
+both|your-domain.com|example.com
+both|你的项目目录名|classroom-app
+both|/opt/your-app|/srv
+both|你的部署账号|appuser
+both|your_session_cookie|classroom_session
+
+# ── 凭据（默认密码等）
+both|你的默认密码|CHANGE_ME_BEFORE_USE
+
+# ── 仅 PPT：真实排期、署名前缀等
+ppt|你的排期写法|示例站 11-29

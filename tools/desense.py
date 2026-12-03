@@ -1,132 +1,119 @@
 # -*- coding: utf-8 -*-
 """推送前脱敏：文本源码 + PPTX。
 
-用法：
-    python tools/desense.py --scan  <path...>          # 只扫描，列残留敏感点
-    python tools/desense.py --text  <src> <dst>        # 文本文件脱敏
-    python tools/desense.py --pptx  <src> <dst>        # PPTX 脱敏（逐 run 替换，保样式）
+规则不写在代码里（避免工具本身成为泄露源），放在 `tools/desense.map.txt`：
+    scope|old|new
+    both|真实公司名|示例科技有限公司
+    ppt |真实排期|示例站 11-29
+scope: text / ppt / both。`tools/desense.map.txt` 已被 .gitignore 忽略；
+首次使用把 `desense.map.example.txt` 复制成 `desense.map.txt` 再填你的替换表。
 
-规则集中在 TEXT_RULES / SENSITIVE，改这里即可，不要在别的脚本里硬编码真名。
+用法：
+    python tools/desense.py scan  <path...>        # 扫描（有命中退出码 1）
+    python tools/desense.py text  <src> <dst>      # 文本脱敏
+    python tools/desense.py pptx  <src> <dst>      # PPTX 脱敏（逐 run 替换，保样式）
 """
 import argparse
 import os
 import re
 import sys
 
-# ── 替换规则：顺序敏感，长串在前 ───────────────────────────────
-TEXT_RULES = [
-    # 公司 / 品牌
-    ("江西仁霸新材料公司", "示例科技有限公司"),
-    ("江西仁霸新材料有限公司", "示例科技有限公司"),
-    ("江西仁霸新材料", "示例科技有限公司"),
-    ("仁霸集团", "示例集团"),
-    ("仁霸", "示例科技"),
-    ("奥德胜", "示例子公司"),
-    # 真实姓名
-    ("叶萍Sally", "示例助教"),
-    ("叶萍 Sally", "示例助教 TA"),
-    ("叶萍", "管理员"),
-    ("熊家星", "示例法人"),
-    ("Sally Ye", "TA Lead"),
-    ("sally0791", "owner01"),
-    ("jeff0791", "ops01"),
-    ("admin-RB", "sysadmin01"),
-    ("Sally", "TA"),
-    ("sally", "owner"),
-    # 域名 / 路径 / 账号
-    ("https://renba.tech", "https://example.com"),
-    ("renba.tech", "example.com"),
-    ("renba-growth-ops", "classroom-app"),
-    ("/opt/renba", "/srv"),
-    ("renba_ops_session", "classroom_session"),
-    ("renbaops", "appuser"),
-    ("aodisheng", "example_sub"),
-    ("renba@", "owner@"),
-    ("sally@renbagroup.com", "owner@example.com"),
-    ("@renbagroup.com", "@example.com"),
-    # 凭据
-    ("FDE66666666", "CHANGE_ME_BEFORE_USE"),
-    ("renba", "example"),
-]
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAP_FILE = os.path.join(HERE, "desense.map.txt")
+MAP_EXAMPLE = os.path.join(HERE, "desense.map.example.txt")
 
-# PPT 额外规则：里面是真实排期与署名，源码里的城市名是配置 key，不动
-PPT_RULES = [
-    ("长沙 11-29 / 合肥 12-05", "示例站 11-29 / 示例站 12-05"),
-    ("长沙", "示例站A"),
-    ("合肥", "示例站B"),
-]
-
-# ── 残留扫描：命中即视为脱敏不通过 ─────────────────────────────
+# 结构性敏感特征：与具体公司无关，可直接内置
 SENSITIVE = [
-    ("真实公司名", r"仁霸"),
-    ("真实姓名", r"叶萍|熊家星"),
-    ("英文姓名", r"\bSally\b|\bsally\b"),
-    ("线上域名", r"renba\.tech|renbagroup\.com"),
-    ("生产路径", r"/opt/renba"),
-    ("部署账号", r"renbaops|sally0791|jeff0791|admin-RB|aodisheng"),
-    ("品牌 slug", r"\brenba\b"),
-    ("公网 IP", r"\b(?!127\.0\.0\.1)(?!0\.0\.0\.0)(?!192\.168\.)(?:\d{1,3}\.){3}\d{1,3}\b"),
+    ("公网 IP", r"\b(?!127\.0\.0\.1)(?!0\.0\.0\.0)(?!192\.168\.)(?!10\.)(?:\d{1,3}\.){3}\d{1,3}\b"),
     ("邮箱", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
-    ("手机号", r"\b1[3-9]\d{9}\b"),
-    ("明文默认密码", r"FDE66666666"),
+    ("手机号", r"(?<!\d)1[3-9]\d{9}(?!\d)"),
     ("私钥", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     ("疑似密钥", r"(?i)\b(api[_-]?key|app[_-]?secret|access[_-]?token)\s*[:=]\s*['\"][A-Za-z0-9_\-]{16,}"),
 ]
-
-# 这些邮箱属于示例/占位，扫描时放行
-EMAIL_ALLOW = ("example.com", "example.org", "test.com", "company.com")
+EMAIL_ALLOW = ("example.com", "example.org", "example.tld", "company.com")
 
 
-def desense_text(s):
-    for old, new in TEXT_RULES:
+def load_rules(path=MAP_FILE):
+    """返回 (text_rules, ppt_rules)，各为 [(old, new)]，长串在前。"""
+    if not os.path.exists(path):
+        return [], []
+    text_rules, ppt_rules = [], []
+    with open(path, encoding="utf-8") as f:
+        for raw in f:
+            line = raw.rstrip("\n")
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = line.split("|")
+            if len(parts) < 3:
+                continue
+            scope, old, new = parts[0].strip().lower(), parts[1], "|".join(parts[2:])
+            if not old:
+                continue
+            if scope == "text":
+                text_rules.append((old, new))
+            elif scope == "ppt":
+                ppt_rules.append((old, new))
+            else:
+                text_rules.append((old, new))
+                ppt_rules.append((old, new))
+    key = lambda p: -len(p[0])  # noqa: E731  长串先替换
+    return sorted(text_rules, key=key), sorted(ppt_rules, key=key)
+
+
+def _apply(s, rules):
+    for old, new in rules:
         if old in s:
             s = s.replace(old, new)
     return s
 
 
-def scan_text(s, where=""):
+def scan_text(s, where="", rules=None):
+    """命中 = 规则表原词仍在文本里，或命中结构性敏感特征。"""
     hits = []
+    if rules is None:
+        rules = load_rules()[0]
+    for old, _new in rules:
+        m = re.search(re.escape(old), s)
+        if m:
+            line = s.count("\n", 0, m.start()) + 1
+            hits.append((where, line, "规则未替换", old[:60]))
     for label, pat in SENSITIVE:
         for m in re.finditer(pat, s):
             frag = m.group(0)
             if label == "邮箱" and any(d in frag for d in EMAIL_ALLOW):
                 continue
             line = s.count("\n", 0, m.start()) + 1
-            hits.append((where, line, label, frag[:80]))
+            hits.append((where, line, label, frag[:60]))
     return hits
 
 
 def do_text(src, dst):
+    rules, _ = load_rules()
     with open(src, encoding="utf-8") as f:
         s = f.read()
-    out = desense_text(s)
+    out = _apply(s, rules)
     os.makedirs(os.path.dirname(os.path.abspath(dst)) or ".", exist_ok=True)
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
-    print("ok %s -> %s (%d bytes)" % (src, dst, len(out.encode("utf-8"))))
+    changed = sum(1 for o, _ in rules if o in s)
+    print("ok %s -> %s (%d 条规则命中, %d bytes)" % (src, dst, changed, len(out.encode("utf-8"))))
 
 
-def _fix_paragraph(para, rules=None):
-    rules = rules or (TEXT_RULES + PPT_RULES)
+def _fix_paragraph(para, rules):
     runs = para.runs
     if not runs:
         return False
     full = "".join(r.text for r in runs)
-    target = full
-    for old, new in rules:
-        if old in target:
-            target = target.replace(old, new)
+    target = _apply(full, rules)
     if target == full:
         return False
     if len(runs) == 1:
         runs[0].text = target
         return True
     for r in runs:
-        for old, new in rules:
-            if old in r.text:
-                r.text = r.text.replace(old, new)
+        r.text = _apply(r.text, rules)
     if "".join(r.text for r in runs) != target:
-        # 词被拆在多个 run 里：整段重写，保留首 run 的格式
+        # 词被拆在多个 run 里：整段重写，保留首 run 格式
         runs[0].text = target
         for r in runs[1:]:
             r.text = ""
@@ -153,16 +140,17 @@ def _iter_paragraphs(shape):
 def do_pptx(src, dst):
     from pptx import Presentation
 
+    _t, rules = load_rules()
     prs = Presentation(src)
     changed = 0
-    for slide in list(prs.slides):
+    for slide in prs.slides:
         for shape in slide.shapes:
             for p in _iter_paragraphs(shape):
-                if _fix_paragraph(p):
+                if _fix_paragraph(p, rules):
                     changed += 1
         if slide.has_notes_slide:
             for p in slide.notes_slide.notes_text_frame.paragraphs:
-                if _fix_paragraph(p):
+                if _fix_paragraph(p, rules):
                     changed += 1
     os.makedirs(os.path.dirname(os.path.abspath(dst)) or ".", exist_ok=True)
     prs.save(dst)
@@ -197,6 +185,10 @@ def main():
         do_pptx(a.paths[0], a.paths[1])
         return 0
 
+    if not os.path.exists(MAP_FILE):
+        print("提示：没有 tools/desense.map.txt，只做结构性检查（IP/邮箱/手机/密钥）。")
+        print("      要查公司名/人名残留，把 desense.map.example.txt 复制成 desense.map.txt 再填。\n")
+
     total = 0
     for p in a.paths:
         if p.lower().endswith(".pptx"):
@@ -209,11 +201,10 @@ def main():
         if hits:
             print("\n## %s (%d)" % (p, len(hits)))
             seen = set()
-            for where, line, label, frag in hits[:40]:
-                key = (label, frag)
-                if key in seen:
+            for _where, line, label, frag in hits[:40]:
+                if (label, frag) in seen:
                     continue
-                seen.add(key)
+                seen.add((label, frag))
                 print("  L%-6d %-12s %s" % (line, label, frag))
     print("\n合计命中 %d 处" % total)
     return 1 if total else 0

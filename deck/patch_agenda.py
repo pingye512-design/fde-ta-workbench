@@ -28,8 +28,8 @@ def build_preview(patched, date_stub):
     fix["submissions"] = state.get("submissions") or []
     if isinstance(fix.get("fde_scores"), dict):
         fix["fde_scores"] = list(fix["fde_scores"].values())
-    fix["user"] = {"username": "sally", "display_name": "叶萍 Sally", "manager": True,
-                   "assistant": False, "assignment": {"group": "叶萍组"}}
+    fix["user"] = {"username": "owner", "display_name": "示例助教 TA", "manager": True,
+                   "assistant": False, "assignment": {"group": "管理员组"}}
     fix.setdefault("collaboration_roles", ["组长", "主讲", "助教", "记录", "答疑", "纪律", "物料", "摄影"])
     fix.setdefault("transit_cats", [])
     fix.setdefault("transit_city_cats", [])

@@ -57,8 +57,8 @@ def shot(doc, name, tail=TAIL, h=1500, w=1440):
     print(name, "OK" if os.path.exists(png) else "FAIL", os.path.getsize(png) if os.path.exists(png) else 0)
 
 
-admin = {"username": "sally", "display_name": "叶萍 Sally", "manager": True, "assistant": False,
-         "assignment": {"group": "叶萍组"}}
+admin = {"username": "owner", "display_name": "示例助教 TA", "manager": True, "assistant": False,
+         "assignment": {"group": "管理员组"}}
 student = {"username": "ZL261129", "display_name": "朱龙", "manager": False, "assistant": False,
            "assignment": {"group": "第1组"}}
 

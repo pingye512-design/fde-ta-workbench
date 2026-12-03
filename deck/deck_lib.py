@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""助教工作台 PPT 生成器｜视觉规范对齐《江西仁霸-叶萍Sally-实例分享》"""
+"""助教工作台 PPT 生成器｜视觉规范对齐《江西示例科技-示例助教-实例分享》"""
 from pptx import Presentation
 from pptx.util import Pt, Emu
 from pptx.dml.color import RGBColor
@@ -110,7 +110,7 @@ def base(prs, accent="pink", deco=None):
     return s
 
 
-def header(s, crumb="《江西仁霸新材料公司-叶萍Sally-助教工作台》", right="助教工作台 · 2026.12"):
+def header(s, crumb="《示例科技有限公司-示例助教-助教工作台》", right="助教工作台 · 2026.12"):
     circle(s, 41 + 3.6, 23.4 + 3.6, 7.2, C["pink"])
     tb(s, 54, 17.3, 604.8, 18.7, crumb, 8.5, C["muted"])
     tb(s, 764.8, 17.3, 153.2, 18.7, right, 8.0, C["faint"], align=PP_ALIGN.RIGHT)
@@ -134,7 +134,7 @@ def section(s, num, title, sub="", accent="pink", bg=None):
 
 
 def footer(s, page):
-    tb(s, 44.6, 508, 520, 16, "叶萍 Sally ｜ 产品运营 / 数字化负责人", 8, C["faint"])
+    tb(s, 44.6, 508, 520, 16, "示例助教 TA ｜ 产品运营 / 数字化负责人", 8, C["faint"])
     tb(s, 880, 508, 36, 16, str(page).zfill(2), 8, C["faint"], font=MONO, align=PP_ALIGN.RIGHT)
 
 

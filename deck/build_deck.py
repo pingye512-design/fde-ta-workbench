@@ -7,8 +7,8 @@ from pptx import Presentation
 from pptx.util import Pt
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
-OUT = r"H:\Renba\WorkBuddy\projects\org-account-center\江西仁霸-叶萍Sally-助教工作台.pptx"
-CRUMB = "《江西仁霸新材料公司-叶萍Sally-助教工作台》"
+OUT = r"H:\Renba\WorkBuddy\projects\org-account-center\江西示例科技-示例助教-助教工作台.pptx"
+CRUMB = "《示例科技有限公司-示例助教-助教工作台》"
 
 prs = Presentation()
 prs.slide_width = Pt(W)
@@ -46,8 +46,8 @@ tb(s, 78, 252, 600, 44.6, "不是又一个表格，是把助教现场的动作�
 stat(s, 44.6, 318, "2 场", "已落库场次", "长沙 11-29 / 合肥 12-05", "pink")
 stat(s, 264.2, 318, "17 个", "课堂身份", "管理员 / 助教 / 官方 / 学员", "pink")
 stat(s, 483.8, 318, "121 条", "审改留痕", "谁改了什么，可回溯", "pink")
-tb(s, 44.6, 432, 460, 24, "叶萍 Sally", 14, C["ink"], bold=True)
-tb(s, 44.6, 458, 500, 20, "江西仁霸新材料公司 ｜ 产品运营 / 数字化负责人", 9.5, C["body"])
+tb(s, 44.6, 432, 460, 24, "示例助教 TA", 14, C["ink"], bold=True)
+tb(s, 44.6, 458, 500, 20, "示例科技有限公司 ｜ 产品运营 / 数字化负责人", 9.5, C["body"])
 tb(s, 44.6, 480, 500, 20, "FDE 精英班 · 助教岗", 9, C["faint"])
 for i, (t, col) in enumerate([("入口", "purple"), ("现场", "pink"), ("留痕", "teal"), ("对外", "blue")]):
     yy = 168 + i * 43.2
@@ -67,7 +67,7 @@ for i, (t, d, bg, ac) in enumerate(cards):
     tb(s, x + 18, 140, 240, 22, t, 14, C["ink"], bold=True)
     tb(s, x + 18, 168, 240, 70, d, 9.8, C["body"], spacing=1.55)
 tb(s, 39.6, 268, 840, 18, "三类人共用一套数据，权限在服务端判定，不是前端把按钮藏起来。", 9, C["muted"])
-rows = [("账号从哪来", "官方与场地由叶萍预开通，学员扫码自助开通，首次登录强制改密码"),
+rows = [("账号从哪来", "官方与场地由管理员预开通，学员扫码自助开通，首次登录强制改密码"),
         ("能看到什么", "课堂身份决定可见范围：名册、成果、证书、资料、问答、积分"),
         ("留痕到哪", "每一次改动写审计：操作人、动作、目标、前后值、原因")]
 for i, (k, v) in enumerate(rows):
@@ -191,7 +191,7 @@ card(s, 487.6, 118, 432, 116)
 tb(s, 502, 128, 400, 16, "两个判定函数决定一切", 10.5, C["ink"], bold=True)
 tb(s, 502, 150, 402, 78,
    "_is_manager()　→ classroom_role 是「管理员」或「官方」？\n"
-   "_has_classroom_access()　→ 在 assignments 白名单里，或本人是 sally？\n\n"
+   "_has_classroom_access()　→ 在 assignments 白名单里，或本人是 owner？\n\n"
    "两个都不满足 → 403，不进页面，也不是把按钮变灰。",
    8.4, C["body"], font=FONT, spacing=1.55)
 card(s, 487.6, 246, 432, 74, fill=C["pinkbg"])
@@ -278,7 +278,7 @@ code_block(s, 39.6, 114, 870.8, 192, [
     '    return role in ("管理员", "官方")',
     '',
     'def _has_classroom_access(state, user):',
-    '    if user == "sally":            # 台主永久放行',
+    '    if user == "owner":            # 台主永久放行',
     '        return True',
     '    return user in state["assignments"]   # 只在名册里的人能进',
     '',
@@ -309,7 +309,7 @@ code_block(s, 39.6, 116, 424, 150, [
     '  "site":     "/account/join.html?role=site",',
     '  "guest":    "/fde-submit/ta/?as=guest",',
     '}',
-    'QR_SITE = "https://renba.tech"',
+    'QR_SITE = "https://example.com"',
     'url = QR_SITE + QR_TARGETS[target]',
     'img = segno.make(url).png(scale=8)',
 ], 8.0, "blue")
@@ -497,7 +497,7 @@ footer(s, 17)
 
 # ───────────────────────── 16 收尾
 s = base(prs, "pink", C["pinkbg"])
-tb(s, 44.6, 36, 620, 19, "《江西仁霸新材料公司-叶萍Sally-助教工作台》", 9, C["muted"])
+tb(s, 44.6, 36, 620, 19, "《示例科技有限公司-示例助教-助教工作台》", 9, C["muted"])
 tb(s, 43.2, 92, 640, 60, "用这个指令\n试试搭建自己的工作吧", 32, C["ink"], bold=True, spacing=1.35)
 tb(s, 44.6, 240, 620, 22, "换掉「① 场景」，其余四段可以原样用。", 12, C["pink"], bold=True)
 items = [("给自己", "先把契约写完，再让它动手。", "pink"),
@@ -514,8 +514,8 @@ tb(s, 56, 448, 200, 14, "源码 · 生成脚本 · 复刻指令", 8.2, C["muted"
 tb(s, 56, 464, 470, 18, "github.com/pingye512-design/fde-ta-workbench", 9.4, C["teal"], bold=True, font=MONO)
 rect(s, 592, 150, 1, 300, fill=C["border"])
 tb(s, 636, 176, 300, 44, "Q & A", 30, C["ink"], bold=True)
-tb(s, 636, 250, 300, 20, "叶萍 Sally｜产品运营 / 数字化负责人", 10, C["body"])
-tb(s, 636, 276, 300, 20, "江西仁霸新材料公司 ｜ FDE 精英班 · 助教岗", 8.6, C["faint"])
+tb(s, 636, 250, 300, 20, "示例助教 TA｜产品运营 / 数字化负责人", 10, C["body"])
+tb(s, 636, 276, 300, 20, "示例科技有限公司 ｜ FDE 精英班 · 助教岗", 8.6, C["faint"])
 footer(s, 18)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

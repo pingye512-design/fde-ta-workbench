@@ -131,7 +131,7 @@
     var r=meInRoster(ev); if(!r) return '';
     var f=r.all_fields||{};
     var rows=[['姓名',r.name],['账号',r.username],['企业',r.company],
-      ['应到',yn(f['应到'])],['上午实到',yn(f['上午实到'])],['下午叶萍组协作',yn(f['下午叶萍组协作'])],
+      ['应到',yn(f['应到'])],['上午实到',yn(f['上午实到'])],['下午管理员组协作',yn(f['下午管理员组协作'])],
       ['临场变更',f['临场变更']],['分组',r.group||((usr()&&usr().assignment&&usr().assignment.group)||'')]];
     var kv=rows.filter(function(x){return x[1]!==undefined&&x[1]!==null&&String(x[1]).trim()!=='';})
       .map(function(x){return '<span class="k">'+esc(x[0])+'</span><span class="v">'+esc(x[1])+'</span>';}).join('');

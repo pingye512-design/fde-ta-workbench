@@ -11,7 +11,7 @@ from deck_lib import C, tb
 W_DIR = r"C:\Users\24477\AccioWork\2026-11-17-14-41-10-675-b5bf00c8\_work"
 SHOTS = os.path.join(W_DIR, "ui_shots")
 TMP = os.path.join(W_DIR, "_ppt_img")
-PPT = r"H:\Renba\WorkBuddy\projects\org-account-center\江西仁霸-叶萍Sally-助教工作台.pptx"
+PPT = r"H:\Renba\WorkBuddy\projects\org-account-center\江西示例科技-示例助教-助教工作台.pptx"
 os.makedirs(TMP, exist_ok=True)
 
 
