@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="cache-control" content="no-store">
+<title>FDE 精英班 · 场地工作人员开通</title>
+<style>
+:root{--brand:#315efb;--bg:#f5f7fb;--panel:#fff;--text:#172033;--sub:#667085;--line:#e5e9f2;--ok:#12a150;--bad:#d92d20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,#2a4bd7,#4f7bff);color:#fff;border-radius:16px;padding:20px 18px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:20px}
+.hero p{margin:0;font-size:13px;opacity:.92}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:16px}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(49,94,251,.12)}
+.btn{display:block;width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:16px;font-weight:650}
+.btn[disabled]{opacity:.6}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid #c9d5ff;font-weight:600;text-align:center;text-decoration:none;padding:12px}
+.msg{margin-top:14px;padding:11px 12px;border-radius:10px;font-size:14px;display:none}
+.msg.ok{display:block;background:#e8f7ee;color:#1a7f45;border:1px solid #bfe6cd}
+.msg.bad{display:block;background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0;font-size:14px}
+.muted{color:var(--sub);font-size:13px}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1 id="title">FDE 精英班 · 场地工作人员开通</h1>
+    <p id="subtitle">填表即开通，开通后只能看到你选的这一场次。</p>
+  </div>
+
+  <div class="card" id="siteCard">
+    <h2>填写信息即可开通</h2>
+    <div class="muted">账号就是你的微信号，密码自己设（至少 8 位），下次用微信号登录。</div>
+    <form id="joinForm" autocomplete="off">
+      <label for="name">真实姓名 *</label>
+      <input id="name" name="name" maxlength="20" placeholder="如：张瑞" required>
+      <label for="wechat">微信号 *</label>
+      <input id="wechat" name="wechat" maxlength="40" placeholder="如：zr18609366869" required>
+      <label for="phone">手机号（选填）</label>
+      <input id="phone" name="phone" inputmode="numeric" maxlength="11" placeholder="用于找回密码">
+      <label for="event">你要参与哪一场 *</label>
+      <select id="event" name="event_id" required><option value="">正在读取场次…</option></select>
+      <label for="password">设置密码 *</label>
+      <input id="password" name="password" type="password" minlength="8" placeholder="至少 8 位，建议字母+数字" required>
+      <label for="password2">再输一次密码 *</label>
+      <input id="password2" type="password" minlength="8" required>
+      <button class="btn" id="submitBtn" type="submit">开通并进入工作台</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+
+  <div class="card" id="officialCard" style="display:none">
+    <h2>官方人员账号由管理员预开通</h2>
+    <ul>
+      <li>账号和初始密码由管理员单独发给你，<b>第一次登录必须自己改密码</b>。</li>
+      <li>登录后功能与管理员一致：场次、学员名册、成果、证书、通知、资料、修改记录都能用，也可以自己建出行与餐费。</li>
+      <li>数据分离：只显示你自己创建的出行与费用记录，看不到管理员的行程时间与金额；也看不到管理员本人的考试分。</li>
+    </ul>
+    <a class="btn ghost" id="loginBtn" href="/account/?role=official&next=%2Ffde-submit%2Fta%2F">用初始密码登录</a>
+    <div class="muted" style="margin-top:12px">还没收到账号？微信找管理员开通。</div>
+  </div>
+</div>
+<script>
+const API='/api/fde-submit/classroom';
+const role=(new URLSearchParams(location.search).get('role')||'site').toLowerCase();
+const $=id=>document.getElementById(id);
+function show(kind,text){const m=$('msg');m.className='msg '+kind;m.textContent=text}
+if(role==='official'){
+  $('title').textContent='FDE 精英班 · 腾讯云官方人员登录';
+  $('subtitle').textContent='账号由管理员预开通，首次登录需修改初始密码。';
+  $('siteCard').style.display='none';
+  $('officialCard').style.display='block';
+  // 官方码直接进官方登录页，不在这里多停一跳
+  setTimeout(function(){location.replace('/account/?role=official&next=%2Ffde-submit%2Fta%2F')},400);
+}else{
+  $('officialCard').style.display='none';
+  fetch(API+'/join-options',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    const sel=$('event');
+    if(!d.ok||!(d.events||[]).length){sel.innerHTML='<option value="">当前没有可报名的场次，请联系管理员</option>';return}
+    sel.innerHTML='<option value="">请选择场次</option>'+d.events.map(e=>`<option value="${e.id}">${e.label}</option>`).join('');
+  }).catch(()=>{$('event').innerHTML='<option value="">场次读取失败，请刷新重试</option>'});
+
+  $('joinForm').addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const body={name:$('name').value.trim(),wechat:$('wechat').value.trim(),phone:$('phone').value.trim(),
+      event_id:$('event').value,password:$('password').value};
+    if(!body.name||body.name.length<2)return show('bad','请填写真实姓名');
+    if(body.wechat.length<4)return show('bad','请填写微信号');
+    if(!body.event_id)return show('bad','请选择要参与的场次');
+    if(body.password.length<8)return show('bad','密码至少 8 位');
+    if(body.password!==$('password2').value)return show('bad','两次输入的密码不一致');
+    const btn=$('submitBtn');btn.disabled=true;btn.textContent='正在开通…';
+    try{
+      const r=await fetch(API+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
+      const d=await r.json();
+      if(!r.ok||!d.ok)throw new Error(d.msg||'开通失败');
+      show('ok','开通成功，正在进入工作台…');
+      setTimeout(()=>{location.href=d.next||'/fde-submit/ta/'},700);
+    }catch(e){
+      show('bad',e.message||'开通失败，请重试');
+      btn.disabled=false;btn.textContent='开通并进入工作台';
+    }
+  });
+}
+</script>
+</body>
+</html>

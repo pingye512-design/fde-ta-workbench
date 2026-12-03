@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDE 精英班 · 网页提交通道</title>
+  <style>
+    :root {
+      --brand: #0052d9;
+      --bg: #f4f6f9;
+      --card: #fff;
+      --text: #1d2129;
+      --muted: #4e5969;
+      --border: #e5e6eb;
+      --err: #f53f3f;
+      --ok: #00b42a;
+      --warn: #ff7d00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --card: #16181f;
+        --text: #f2f3f5;
+        --muted: #a7acb6;
+        --border: #2c2f38;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+    .head { text-align: center; margin-bottom: 28px; }
+    .head h1 { font-size: 22px; margin: 0 0 6px; }
+    .head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.04);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 16px; display: flex; align-items: center; gap: 8px; }
+    .row { margin-bottom: 16px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; color: var(--muted); }
+    label b { color: var(--text); }
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+    }
+    input[type="file"] { padding: 8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .slot { border: 1px dashed var(--border); border-radius: 10px; padding: 14px; }
+    .slot-title { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    .slot-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn:hover { opacity: .92; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .alert.on { display: block; }
+    .alert.err { background: rgba(245,63,63,.08); color: var(--err); }
+    .alert.ok { background: rgba(0,180,42,.08); color: var(--ok); }
+    .alert.info { background: rgba(0,82,217,.08); color: var(--brand); }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-align: center;
+      padding: 18px;
+      border: 2px dashed var(--brand);
+      border-radius: 10px;
+      margin: 14px 0;
+      color: var(--brand);
+      background: rgba(0,82,217,.04);
+    }
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 24px;
+    }
+    .spin {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .progress-wrap {
+      display: none;
+      margin-top: 12px;
+      background: rgba(255,255,255,.25);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-wrap.on { display: block; }
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: #fff;
+      border-radius: 999px;
+      transition: width .2s linear;
+    }
+    .progress-text {
+      font-size: 12px;
+      margin-top: 6px;
+      opacity: .9;
+    }
+    .btn-wrap { position: relative; }
+    .cancel-btn {
+      display: none;
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--err);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--err);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .cancel-btn.on { display: block; }
+  
+/* 统一返回导航（2026-11-28） */
+.rb-back{
+  display:inline-flex;align-items:center;gap:6px;
+  position:absolute;left:50%;transform:translateX(-408px);top:110px;padding:6px 12px 6px 9px;
+  border-radius:999px;border:1px solid var(--line);
+  background:var(--panel,#fff);color:var(--sub,#6b7280);
+  font-size:12.5px;font-weight:600;text-decoration:none;
+  line-height:1.4;transition:border-color .18s,color .18s,background .18s;
+}
+.rb-back svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rb-back:hover{color:var(--brand,#0052d9);border-color:color-mix(in srgb,var(--brand,#0052d9) 40%,var(--line,#e4e8ef))}
+.rb-back:focus-visible{outline:2px solid var(--brand,#0052d9);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="rb-back" href="/home"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回服务中心</a>
+
+<div class="wrap">
+  <div class="head">
+    <h1>FDE 精英班 · 网页提交通道</h1>
+    <p>Mac / iPad / 未安装桌面端学员专用 · 仅供腾讯课程交付使用</p>
+  </div>
+
+  <div id="alert" class="alert"></div>
+
+  <div id="loginGate" class="card" hidden>
+    <h2>请先登录学员账号</h2>
+    <p>投文件网址与小仁同学桌面端共用同一个账号和收件箱。</p>
+    <p><a href="/account/">前往账号中心登录</a>　<a href="/fde-submit/ta/">进入课堂工作台</a></p>
+  </div>
+
+  <form id="uploadForm">
+    <div class="card">
+      <h2>1. 填写小组信息</h2>
+      <div class="grid">
+        <div class="row">
+          <label><b>组号</b>（如 05）</label>
+          <input type="text" name="group" id="group" placeholder="05" maxlength="2" required>
+        </div>
+        <div class="row">
+          <label><b>公司简称</b></label>
+          <input type="text" name="company" id="company" placeholder="如：恩智技术" required>
+        </div>
+      </div>
+      <div class="row">
+        <label><b>组长姓名</b></label>
+        <input type="text" name="leader" id="leader" placeholder="组长真实姓名" required>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. 选择要提交的文件</h2>
+      <div class="grid">
+        <div class="slot">
+          <div class="slot-title">WorkBuddy 工程包</div>
+          <div class="slot-desc">.zip / .json</div>
+          <input type="file" name="workbuddy" multiple accept=".zip,.json">
+        </div>
+        <div class="slot">
+          <div class="slot-title">路演 PPT</div>
+          <div class="slot-desc">.pptx + .pdf 都要</div>
+          <input type="file" name="ppt" multiple accept=".pptx,.pdf">
+        </div>
+        <div class="slot">
+          <div class="slot-title">Demo 素材</div>
+          <div class="slot-desc">截图 / 录屏 / 图片 / 视频</div>
+          <input type="file" name="demo" multiple accept="image/*,video/*">
+        </div>
+        <div class="slot">
+          <div class="slot-title">线索与复盘</div>
+          <div class="slot-desc">.csv 线索表 + .md 复盘</div>
+          <input type="file" name="review" multiple accept=".csv,.md,.txt">
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <button type="submit" class="btn" id="submitBtn">提交交付物</button>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-text" id="progressText"></div>
+      <button type="button" class="cancel-btn" id="cancelBtn">取消上传</button>
+    </div>
+  </form>
+
+  <div id="resultCard" class="card" hidden>
+    <h2>提交成功</h2>
+    <p>请截图保存下面的提交码，这是查询进度的唯一凭证：</p>
+    <div class="code-box" id="codeBox">—</div>
+    <p id="resultDetail" style="color:var(--muted);font-size:14px;"></p>
+  </div>
+
+  <div class="foot">
+    仅供腾讯云开发者社区 · 腾讯课程学员使用<br>
+    上传文件将自动脱敏并按规范重命名 · 请勿上传与课程无关的内容
+  </div>
+</div>
+
+<script>
+const API = '/api/fde-submit';
+const alertEl = document.getElementById('alert');
+function showAlert(msg, kind) {
+  alertEl.className = 'alert on ' + kind;
+  alertEl.textContent = msg;
+}
+function clearAlert() { alertEl.className = 'alert'; alertEl.textContent = ''; }
+
+async function checkAccess() {
+  try {
+    const res = await fetch('/api/fde-submit/classroom', {credentials:'same-origin'});
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.msg || '未登录');
+    if (data.must_change_password) {
+      document.getElementById('uploadForm').hidden = true;
+      document.getElementById('loginGate').hidden = false;
+      showAlert('首次登录请先进入课堂工作台修改默认密码', 'info');
+    }
+  } catch (e) {
+    document.getElementById('uploadForm').hidden = true;
+    document.getElementById('loginGate').hidden = false;
+    showAlert('请先登录后再投文件', 'info');
+  }
+}
+checkAccess();
+
+function resetSubmit() {
+  const btn = document.getElementById('submitBtn');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+  const cancelBtn = document.getElementById('cancelBtn');
+  btn.disabled = false;
+  btn.textContent = '提交交付物';
+  progressWrap.classList.remove('on');
+  progressBar.style.width = '0%';
+  progressText.textContent = '';
+  cancelBtn.classList.remove('on');
+}
+
+let currentXhr = null;
+
+document.getElementById('cancelBtn').addEventListener('click', function(){
+  if (currentXhr) {
+    currentXhr.abort();
+    currentXhr = null;
+  }
+  resetSubmit();
+  showAlert('已取消上传', 'info');
+});
+
+document.getElementById('uploadForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  clearAlert();
+
+  const group = document.getElementById('group').value.trim();
+  const company = document.getElementById('company').value.trim();
+  const leader = document.getElementById('leader').value.trim();
+  if (!/^\d{1,2}$/.test(group)) return showAlert('组号必须是 1-2 位数字', 'err');
+  if (!company) return showAlert('请填写公司简称', 'err');
+  if (!leader) return showAlert('请填写组长姓名', 'err');
+
+  const hasFile = ['workbuddy','ppt','demo','review'].some(name => {
+    return document.querySelector('input[name="'+name+'"]').files.length > 0;
+  });
+  if (!hasFile) return showAlert('请至少上传一个文件', 'err');
+
+  const btn = document.getElementById('submitBtn');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+  const cancelBtn = document.getElementById('cancelBtn');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>准备上传…';
+  progressWrap.classList.add('on');
+  progressBar.style.width = '0%';
+  progressText.textContent = '正在连接服务器…';
+  cancelBtn.classList.add('on');
+
+  const fd = new FormData(this);
+  let uploadDone = false;
+  let timeoutId = null;
+
+  const xhr = new XMLHttpRequest();
+  currentXhr = xhr;
+
+  xhr.upload.addEventListener('progress', function(ev) {
+    if (!ev.lengthComputable) return;
+    const pct = Math.round((ev.loaded / ev.total) * 100);
+    progressBar.style.width = pct + '%';
+    const loadedMB = (ev.loaded / 1024 / 1024).toFixed(1);
+    const totalMB = (ev.total / 1024 / 1024).toFixed(1);
+    if (pct < 100) {
+      btn.innerHTML = '<span class="spin"></span>正在上传 ' + pct + '%';
+      progressText.textContent = '已上传 ' + loadedMB + ' / ' + totalMB + ' MB，请保持页面打开';
+    } else {
+      uploadDone = true;
+      btn.innerHTML = '<span class="spin"></span>服务器处理中…';
+      progressText.textContent = '文件已送达，正在脱敏打包，请稍候';
+    }
+  });
+
+  xhr.addEventListener('load', function() {
+    currentXhr = null;
+    clearTimeout(timeoutId);
+    let data;
+    try {
+      data = JSON.parse(xhr.responseText);
+    } catch (err) {
+      data = { ok: false, msg: '服务器返回异常（' + xhr.status + '）' };
+    }
+    if (xhr.status >= 200 && xhr.status < 300 && data && data.ok) {
+      document.getElementById('uploadForm').hidden = true;
+      document.getElementById('resultCard').hidden = false;
+      document.getElementById('codeBox').textContent = data.code;
+      document.getElementById('resultDetail').textContent =
+        '共 ' + data.file_count + ' 个文件，其中 ' + data.desensitized_count + ' 个已自动脱敏。';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      resetSubmit();
+      showAlert((data && data.msg) || ('提交失败（' + xhr.status + '）'), 'err');
+    }
+  });
+
+  xhr.addEventListener('error', function() {
+    currentXhr = null;
+    clearTimeout(timeoutId);
+    resetSubmit();
+    showAlert('网络异常，请检查网络后重试', 'err');
+  });
+
+  xhr.addEventListener('abort', function() {
+    currentXhr = null;
+    clearTimeout(timeoutId);
+    resetSubmit();
+  });
+
+  xhr.open('POST', API, true);
+  xhr.send(fd);
+
+  // 总体超时：10 分钟（包含上传+处理）
+  timeoutId = setTimeout(function() {
+    if (currentXhr === xhr) {
+      xhr.abort();
+      currentXhr = null;
+      resetSubmit();
+      showAlert('上传超时，请缩小文件后重试，或联系助教', 'err');
+    }
+  }, 10 * 60 * 1000);
+});
+</script>
+</body>
+</html>

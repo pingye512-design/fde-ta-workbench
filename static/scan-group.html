@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no">
+<title>扫码建组 · FDE 助教工作台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f3f5f9;--panel:#fff;--line:#e3e8f0;--ink:#15181f;--sub:#6b7280;
+  --brand:#0052d9;--brand2:#0f6bff;--soft:#eaf1ff;--ok:#0f9d58;--okbg:#e8f6ee;
+  --warn:#b45309;--warnbg:#fef4e4;--bad:#d93025;--badbg:#fdecec;
+  --r:14px;--sd:0 1px 2px rgba(16,24,40,.05),0 10px 30px -14px rgba(16,24,40,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1116;--panel:#171b22;--line:#262c36;--ink:#e9ecf1;--sub:#98a1b0;
+    --brand:#4a90ff;--brand2:#6aa6ff;--soft:#16233a;--ok:#34d399;--okbg:#11291f;
+    --warn:#fbbf24;--warnbg:#2d2410;--bad:#f87171;--badbg:#331617;
+    --sd:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.5)}
+}
+body{
+  background:radial-gradient(900px 380px at 8% -10%,rgba(0,82,217,.10),transparent 60%),var(--bg);
+  color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  min-height:100%;padding:18px 14px 40px;
+}
+.wrap{max-width:560px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:11px;margin:4px 0 16px}
+.mark{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),var(--brand2));color:#fff;font-weight:800;font-size:15px;
+  box-shadow:0 6px 18px -6px rgba(0,82,217,.6);letter-spacing:-.5px}
+.hd .t1{font-size:16px;font-weight:700;letter-spacing:.2px}
+.hd .t2{font-size:12px;color:var(--sub);margin-top:1px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sd);
+  padding:16px;margin-bottom:14px}
+.card h2{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.card h2 .n{width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--brand);
+  font-size:12px;display:grid;place-items:center;flex:none}
+.hint{font-size:12.5px;color:var(--sub);line-height:1.65}
+.ev{display:grid;gap:9px}
+.evbtn{display:flex;align-items:center;gap:10px;padding:12px 13px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--panel);cursor:pointer;transition:.15s;text-align:left;width:100%;font-family:inherit;color:inherit}
+.evbtn:active{transform:scale(.995)}
+.evbtn.on{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 3px rgba(0,82,217,.10)}
+.evbtn .d{font-weight:650;font-size:14.5px}
+.evbtn .m{font-size:12px;color:var(--sub);margin-top:1px}
+.badge{font-size:11px;padding:2px 7px;border-radius:6px;font-weight:700;flex:none;letter-spacing:.5px}
+.badge.agile{background:#e8f6ee;color:#0f7a44}
+.badge.deep{background:#f3e9ff;color:#7038c8}
+.badge.na{background:#eef1f6;color:#6b7280}
+@media (prefers-color-scheme:dark){
+  .badge.agile{background:#11291f;color:#4ade80}
+  .badge.deep{background:#241a38;color:#c4a2ff}
+  .badge.na{background:#242a33;color:#98a1b0}
+}
+.taken{font-size:12px;color:var(--sub);margin-top:7px;line-height:1.6}
+.taken b{color:var(--warn);font-weight:600}
+label.f{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+input[type=text]{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;
+  font:inherit;background:var(--panel);color:var(--ink);outline:none;transition:.15s}
+input[type=text]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,82,217,.12)}
+.chk{display:flex;align-items:flex-start;gap:9px;margin-top:10px;font-size:13px;color:var(--sub);line-height:1.5}
+.chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--brand)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:430px){.row2{grid-template-columns:1fr}}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font:inherit;font-weight:700;font-size:15.5px;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));cursor:pointer;
+  box-shadow:0 8px 22px -10px rgba(0,82,217,.75);margin-top:16px;transition:.15s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--line);box-shadow:none;margin-top:10px}
+.msg{border-radius:11px;padding:12px 13px;font-size:13.5px;line-height:1.6;margin-bottom:12px;display:none}
+.msg.show{display:block}
+.msg.err{background:var(--badbg);color:var(--bad)}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.warn{background:var(--warnbg);color:var(--warn)}
+.msg b{font-weight:700}
+.foot{text-align:center;font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.7}
+.done{text-align:center;padding:10px 0 4px}
+.done .ic{width:52px;height:52px;border-radius:50%;background:var(--okbg);color:var(--ok);
+  display:grid;place-items:center;font-size:26px;margin:0 auto 12px}
+.done .h{font-size:17px;font-weight:700;margin-bottom:6px}
+.done .s{font-size:13.5px;color:var(--sub);line-height:1.7}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px;
+  background:var(--soft);border-radius:11px;padding:12px 13px;margin:14px 0;text-align:left}
+.kv .k{color:var(--sub)}
+.kv .v{font-weight:650;word-break:break-all}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="mark">RB</div>
+    <div>
+      <div class="t1">FDE 扫码建组</div>
+      <div class="t2" id="roleLine">正在核对扫码信息…</div>
+    </div>
+  </div>
+
+  <div class="msg err" id="msgErr"></div>
+  <div class="msg warn" id="msgWarn"></div>
+
+  <div id="formArea" class="hidden">
+    <div class="card">
+      <h2><span class="n">1</span>选场次</h2>
+      <div class="ev" id="evList"></div>
+      <div class="taken" id="takenLine"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span>填你的带组信息</h2>
+      <div class="row2">
+        <div>
+          <label class="f" for="gno">你负责几组</label>
+          <input type="text" id="gno" inputmode="numeric" placeholder="例如 3" autocomplete="off">
+        </div>
+        <div>
+          <label class="f" for="cname">群名（可不填）</label>
+          <input type="text" id="cname" placeholder="例如 FDE敏捷班-3组" autocomplete="off">
+        </div>
+      </div>
+      <label class="chk"><input type="checkbox" id="unk">
+        <span>我还不知道自己是几组（先建群，组号由管理员或官方后补）</span></label>
+      <label class="f" for="aname">官方助教报名表上的姓名</label>
+      <input type="text" id="aname" placeholder="填报名表上的真名，方便官方对上人" autocomplete="off" list="anameList">
+      <datalist id="anameList"></datalist>
+      <div class="hint" id="nameHint" style="margin-top:6px"></div>
+      <label class="f" for="note">备注（可不填）</label>
+      <input type="text" id="note" placeholder="例如 已在群里 / 只带上午场" autocomplete="off">
+      <button class="btn" id="submitBtn" type="button">确认建组</button>
+      <div class="foot">同一场次同一组只能有一个人建；撞组时系统会立刻通知先建组的人。</div>
+    </div>
+  </div>
+
+  <div id="doneArea" class="hidden">
+    <div class="card">
+      <div class="done">
+        <div class="ic">✓</div>
+        <div class="h" id="doneH">建组成功</div>
+        <div class="s" id="doneS"></div>
+      </div>
+      <div class="kv" id="doneKv"></div>
+      <button class="btn ghost" type="button" onclick="location.reload()">再建一个 / 看当前分组</button>
+    </div>
+  </div>
+
+  <div class="foot">本页面免登录，只能用于建组；建组记录会带时间与 IP 留痕。</div>
+</div>
+
+<script>
+var API='/api/fde-submit/classroom';
+var CODE=new URLSearchParams(location.search).get('c')||'';
+var INFO=null, PICK='';
+
+function $(id){return document.getElementById(id)}
+function show(id,txt){var e=$(id);e.innerHTML=txt;e.classList.add('show')}
+function hide(id){$(id).classList.remove('show')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function badge(ev){
+  var l=String(ev.class_label||'待定');
+  var cls=l.indexOf('敏')>=0?'agile':(l.indexOf('深')>=0?'deep':'na');
+  var ch=l.indexOf('敏')>=0?'敏':(l.indexOf('深')>=0?'深':'?');
+  return '<span class="badge '+cls+'">'+ch+'</span>';
+}
+
+function render(){
+  $('roleLine').textContent=INFO.role_label+' · 由 '+(INFO.creator||'官方')+' 分享的码';
+  renderNames();
+  var box=$('evList'); box.innerHTML='';
+  (INFO.events||[]).forEach(function(ev){
+    var b=document.createElement('button');
+    b.type='button'; b.className='evbtn';
+    b.innerHTML=badge(ev)+'<span><span class="d">'+esc(ev.label)+'</span>'+
+      '<div class="m">'+esc(ev.class_label||'班种待定')+'</div></span>';
+    b.onclick=function(){
+      PICK=ev.id;
+      Array.prototype.forEach.call(box.children,function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      showTaken(ev.id);
+      $('submitBtn').disabled=false;
+    };
+    box.appendChild(b);
+  });
+  if(!(INFO.events||[]).length){ box.innerHTML='<div class="hint">还没有排好的场次，请让管理员或官方先建场次。</div>' }
+  $('formArea').classList.remove('hidden');
+}
+
+function renderNames(){
+  var names=(INFO&&INFO.names)||[];
+  var dl=$('anameList'); dl.innerHTML='';
+  if(!names.length){
+    $('nameHint').innerHTML='';
+    $('aname').placeholder='填报名表上的真名，方便官方对上人';
+    return;
+  }
+  names.forEach(function(n){
+    var o=document.createElement('option'); o.value=n; dl.appendChild(o);
+  });
+  $('nameHint').innerHTML='<b style="color:#b45309">本码已限定 '+names.length+' 人</b>，只有这些名字能建组：'+
+    names.map(esc).join('、')+'<br>姓名不在上面？请找管理员或官方要一个新码。';
+  $('aname').placeholder='从名单里选，或直接输入';
+}
+
+function showTaken(eid){
+  var rows=(INFO.taken||{})[eid]||[];
+  if(!rows.length){ $('takenLine').innerHTML='这个场次还没有人建组，先到先得。'; return }
+  var t=rows.map(function(g){return esc(g.group_label||'组号待排')+(g.assistant?'（'+esc(g.assistant)+'）':'')}).join('、');
+  $('takenLine').innerHTML='已建：<b>'+t+'</b>　撞组会提示并通知先建组的人。';
+}
+
+function load(){
+  if(!CODE){ show('msgErr','缺少扫码码，请重新扫一次助教群里的二维码。'); return }
+  fetch(API+'/scan-info?c='+encodeURIComponent(CODE),{cache:'no-store'})
+    .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+    .then(function(o){
+      if(!o.j.ok){ show('msgErr', esc(o.j.msg||'这个码暂时不能用')); $('roleLine').textContent='扫码信息无效'; return }
+      INFO=o.j; render();
+    })
+    .catch(function(){ show('msgErr','网络异常，请稍后重试或换 4G/WiFi 再打开。') });
+}
+
+function submit(){
+  hide('msgErr'); hide('msgWarn');
+  if(!PICK){ show('msgWarn','请先选一个场次。'); return }
+  var unk=$('unk').checked;
+  var gno=$('gno').value.trim();
+  var name=$('aname').value.trim();
+  if(name.length<2){ show('msgWarn','请填写官方助教报名表上的姓名。'); return }
+  if(!unk && !gno){ show('msgWarn','请填写组号；不确定就勾上「我还不知道自己是几组」。'); return }
+  $('submitBtn').disabled=true; $('submitBtn').textContent='提交中…';
+  fetch(API+'/scan-create',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({code:CODE,event_id:PICK,group_no:gno,unknown:unk,
+      assistant_name:name,chat_name:$('cname').value.trim(),note:$('note').value.trim()})})
+  .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+  .then(function(o){
+    $('submitBtn').disabled=false; $('submitBtn').textContent='确认建组';
+    var j=o.j;
+    if(j.ok&&j.group){ done(j.group,j.msg); return }
+    if(j.code==='name_not_allowed'){
+      show('msgErr','<b>这个名字不在本码的名单里</b><br>'+esc(j.msg||'')+
+        '<br>名单：'+((j.names||[]).map(esc).join('、')||'—'));
+      return;
+    }
+    if(j.code==='already_created'){
+      var e2=j.existing||{};
+      show('msgErr','<b>你在这个场次已经建过组了</b><br>'+
+        esc(e2.assistant||'')+' → '+esc(e2.group_label||'组号待排')+
+        (e2.chat_name?'（群：'+esc(e2.chat_name)+'）':'')+
+        '<br>要改组号或撤销，直接找管理员或官方。');
+      return;
+    }
+    if(j.code==='group_taken'){
+      var ex=j.existing||{};
+      show('msgErr','<b>'+esc(j.msg||'这个组已经有人建了')+'</b><br>'+
+        '已建组：'+esc(ex.assistant||'（未知）')+(ex.chat_name?'（群：'+esc(ex.chat_name)+'）':'')+
+        '<br>'+(j.notified?'已经通知先建组的人来确认，请稍等一下，或换个组号再试。':'请联系管理员或官方核对。'));
+      return;
+    }
+    show('msgErr', esc(j.msg||j.error||'提交失败，请稍后重试'));
+  })
+  .catch(function(){
+    $('submitBtn').disabled=false; $('submitBtn').textContent='确认建组';
+    show('msgErr','网络异常，请稍后重试。');
+  });
+}
+
+function done(g,msg){
+  $('formArea').classList.add('hidden');
+  $('doneArea').classList.remove('hidden');
+  $('doneH').textContent=msg||'建组成功';
+  $('doneS').innerHTML=g.status==='pending'
+    ? '组号先留空，管理员或官方排好组后会帮你补上。'
+    : '同一场次这个组现在归你，撞组会自动通知你。';
+  var ev=(INFO.events||[]).filter(function(e){return e.id===g.event_id})[0]||{};
+  $('doneKv').innerHTML=
+    '<div class="k">场次</div><div class="v">'+esc(ev.label||g.event_id)+'</div>'+
+    '<div class="k">班种</div><div class="v">'+esc(ev.class_label||'待定')+'</div>'+
+    '<div class="k">组</div><div class="v">'+esc(g.group_label||'组号待排')+'</div>'+
+    '<div class="k">姓名</div><div class="v">'+esc(g.assistant_name)+'</div>'+
+    (g.chat_name?'<div class="k">群名</div><div class="v">'+esc(g.chat_name)+'</div>':'')+
+    '<div class="k">登记</div><div class="v">扫码·'+esc((INFO&&INFO.role_label)||'助教')+'</div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('submitBtn').addEventListener('click',submit);
+$('unk').addEventListener('change',function(){ $('gno').disabled=this.checked; if(this.checked)$('gno').value='' });
+load();
+</script>
+</body>
+</html>

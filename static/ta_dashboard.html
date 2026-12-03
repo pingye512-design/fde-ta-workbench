@@ -71,7 +71,7 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
 }
 @media (max-width:360px){.intro-body{font-size:14.5px}}
 
-/* 叶萍 SALLY 数字人立牌：卡片左侧，手机端变圆头像 */
+/* 管理员 SALLY 数字人立牌：卡片左侧，手机端变圆头像 */
 .intro-mask{gap:24px}
 .intro-side{position:relative;flex:none;width:min(320px,29vw);display:flex;flex-direction:column;align-items:center;gap:9px;order:-1}
 .intro-side .pp-avatar{width:100%;height:auto;max-height:72vh;object-fit:cover;object-position:50% 26%;border-radius:18px;
@@ -162,8 +162,8 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
 </style>
 </head>
 <body>
-<header class="top"><canvas class="top-fx" id="topFx" aria-hidden="true"></canvas><div><h1 id="className">FDE 精英班教室</h1><p>助教、学员、场次、文件与成果在一个工作台内协作</p></div><button class="bot" id="botBtn" type="button" aria-label="点我看叶萍 SALLY 的数字人自我介绍"><span class="bot-tip" id="botTip">点我 · 有话说</span><img src="intro/sally-bot.webp" alt="叶萍 SALLY 的数字人形象" width="760" height="1336" decoding="async"></button><div class="user" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><button class="btn soft" id="refreshBtn" title="重新拉取最新数据">刷新</button><div id="userBox">正在确认身份…</div><button class="btn soft" id="introBtn" title="小仁同学的自我介绍（带机械音）">自我介绍</button><button class="btn soft" id="guideBtn" title="本系统使用指南：学员 / 助教 / 场地 / 官方">使用指南</button><button class="btn soft" id="switchUser" title="退出当前账号，换另一个账号登录">切换登录</button></div></header>
-<div class="intro-mask" id="introMask" role="dialog" aria-modal="true" aria-label="小仁同学自我介绍"><div class="intro-side" aria-hidden="true"><span class="puppet" id="puppet"><img class="pp-body" src="intro/sally-body.webp?v4" alt="叶萍 SALLY 的数字人形象（马赛克皮肤）" width="760" height="1336" decoding="async"><img class="pp-hand" src="intro/sally-hand.webp?v4" alt="" width="204" height="206" decoding="async"><img class="pp-mouth" id="mouthA" src="intro/mouth1.png?v4" alt="" width="108" height="56" decoding="async"><img class="pp-mouth" id="mouthB" src="intro/mouth2.png?v4" alt="" width="108" height="56" decoding="async"><img class="pp-mouth" id="mouthC" src="intro/mouth3.png?v4" alt="" width="108" height="56" decoding="async"><img class="pp-eye" id="eyeL" src="intro/eyeL.png?v6" alt="" width="112" height="104" decoding="async"><img class="pp-eye r" id="eyeR" src="intro/eyeR.png?v6" alt="" width="92" height="96" decoding="async"></span><img class="pp-avatar" src="intro/sally-bot.webp" alt="叶萍 SALLY 的数字人形象（马赛克皮肤）" decoding="async"><span class="cap">叶萍 · <b>SALLY</b> · 数字人（马赛克皮肤）</span></div><div class="intro-card"><div class="intro-hd"><span class="intro-dot"></span><b>小仁同学 · 开机自述</b><span class="st" id="introStatus">STANDBY</span></div><div class="intro-body" id="introBody"></div><div class="intro-ft"><span class="grow hint" id="introHint">机械音同步播报中，可点「跳过」直接看全文</span><button class="btn ghost" id="introMusic">音乐：开</button><button class="btn ghost" id="introMute">配音：开</button><button class="btn ghost" id="introSkip">跳过</button><button class="btn" id="introClose">开始干活</button></div></div></div>
+<header class="top"><canvas class="top-fx" id="topFx" aria-hidden="true"></canvas><div><h1 id="className">FDE 精英班教室</h1><p>助教、学员、场次、文件与成果在一个工作台内协作</p></div><button class="bot" id="botBtn" type="button" aria-label="点我看管理员 SALLY 的数字人自我介绍"><span class="bot-tip" id="botTip">点我 · 有话说</span><img src="intro/owner-bot.webp" alt="管理员 SALLY 的数字人形象" width="760" height="1336" decoding="async"></button><div class="user" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><button class="btn soft" id="refreshBtn" title="重新拉取最新数据">刷新</button><div id="userBox">正在确认身份…</div><button class="btn soft" id="introBtn" title="小仁同学的自我介绍（带机械音）">自我介绍</button><button class="btn soft" id="guideBtn" title="本系统使用指南：学员 / 助教 / 场地 / 官方">使用指南</button><button class="btn soft" id="switchUser" title="退出当前账号，换另一个账号登录">切换登录</button></div></header>
+<div class="intro-mask" id="introMask" role="dialog" aria-modal="true" aria-label="小仁同学自我介绍"><div class="intro-side" aria-hidden="true"><span class="puppet" id="puppet"><img class="pp-body" src="intro/owner-body.webp?v4" alt="管理员 SALLY 的数字人形象（马赛克皮肤）" width="760" height="1336" decoding="async"><img class="pp-hand" src="intro/owner-hand.webp?v4" alt="" width="204" height="206" decoding="async"><img class="pp-mouth" id="mouthA" src="intro/mouth1.png?v4" alt="" width="108" height="56" decoding="async"><img class="pp-mouth" id="mouthB" src="intro/mouth2.png?v4" alt="" width="108" height="56" decoding="async"><img class="pp-mouth" id="mouthC" src="intro/mouth3.png?v4" alt="" width="108" height="56" decoding="async"><img class="pp-eye" id="eyeL" src="intro/eyeL.png?v6" alt="" width="112" height="104" decoding="async"><img class="pp-eye r" id="eyeR" src="intro/eyeR.png?v6" alt="" width="92" height="96" decoding="async"></span><img class="pp-avatar" src="intro/owner-bot.webp" alt="管理员 SALLY 的数字人形象（马赛克皮肤）" decoding="async"><span class="cap">管理员 · <b>SALLY</b> · 数字人（马赛克皮肤）</span></div><div class="intro-card"><div class="intro-hd"><span class="intro-dot"></span><b>小仁同学 · 开机自述</b><span class="st" id="introStatus">STANDBY</span></div><div class="intro-body" id="introBody"></div><div class="intro-ft"><span class="grow hint" id="introHint">机械音同步播报中，可点「跳过」直接看全文</span><button class="btn ghost" id="introMusic">音乐：开</button><button class="btn ghost" id="introMute">配音：开</button><button class="btn ghost" id="introSkip">跳过</button><button class="btn" id="introClose">开始干活</button></div></div></div>
 
 <main class="shell">
   <div id="alert"></div>
@@ -183,6 +183,8 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
     <button class="tab" data-page="faq">常见问答</button>
     <button class="tab manager-only" data-page="travel">出行行程</button>
     <button class="tab manager-only" data-page="audit">修改记录</button>
+    <button class="tab" data-page="groups">分组与建组</button>
+    <button class="tab" data-page="collect">文件收集站</button>
     <button class="tab" data-page="modules">模块介绍</button>
   </nav>
 
@@ -202,6 +204,8 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
 <div><button class="btn" id="dropSendBtn">发送</button></div>
 <div><button class="btn secondary" id="relayInBtn">生成上传码（免登录投递）</button></div>
 </div></div>
+<div class="actions" style="margin:0 0 8px"><button class="btn soft" id="dropRefresh">刷新收件箱</button><button class="btn soft" id="dropSoundBtn">🔔 提示音：开</button><span class="muted" id="dropPollAt" style="font-size:12px;margin-left:8px"></span></div>
+<div id="dropNewBar" class="notice ok" style="display:none;margin:0 0 10px"></div>
 <div id="dropReceived" class="muted">加载中…</div>
 <div id="dropZone" class="dz-zone">把文件拖到这里即可投递：助教/官方/场地按上面选的「接收对象」发出；学员拖进来直接投给助教。</div>
 <div id="dropSentWrap" style="margin-top:10px"></div>
@@ -215,31 +219,32 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
   <section class="page" id="page-dashboard"><div class="grid">
     <div class="card third"><div class="muted">累计场次</div><div class="stat" id="dashEvents">0</div></div>
     <div class="card third"><div class="muted">累计出行费用</div><div class="stat" id="dashCost">¥0</div></div>
-    <div class="card third"><div class="muted">叶萍组优秀学员</div><div class="stat" id="dashAwards">0</div></div>
+    <div class="card third"><div class="muted">管理员组优秀学员</div><div class="stat" id="dashAwards">0</div></div>
+    <div class="card"><h2>班种全量统计（敏捷班 / 深度班）</h2><div id="classStats"></div></div>
     <div class="card"><h2>各场次人数与获奖比例</h2><div id="eventMetrics"></div></div>
     <div class="card half"><h2>出行方式与占比</h2><div id="travelShare"></div></div>
     <div class="card half"><h2>费用构成</h2><div id="costShare"></div></div>
     <div class="card"><h2>按月总费用</h2><div id="monthCost"></div></div>
     <div class="card"><h2>各场次费用汇总</h2><div id="eventCost"></div><div id="transitAdd"></div></div>
     <div class="card"><h2>助教计分累计</h2><div class="muted" style="margin-bottom:8px">先看哪些行为能得分，再看当前助教累计了多少分；自动项由场次成绩推导，手工项按项目组口径逐条登记。</div><div id="pointsBody"></div></div>
-    <div class="card manager-only"><h2>个人最高分 / 团队最高分 / 单场最佳助教</h2><div class="notice">团队作品每场评分出冠军、亚军、季军。只有冠军（第 1 名）组的助教才产生单场最佳助教（10 分贡献分 · 5,000 积分 · 最佳助教证书 · 共创群表彰）；亚军、季军只记录名次，最佳助教记「待补充」；未进前三记「未产生」。最终名单以项目组结合会后统一反馈问卷评分为准。</div><div class="fields"><div class="field"><label>场次</label><select id="scoreEvent"></select></div><div class="field"><label>个人最高分姓名</label><input id="personalTopName" placeholder="如：廖子琦"></div><div class="field"><label>个人最高分分数</label><input id="personalTopScore" placeholder="如：96.5"></div><div class="field"><label>个人最高分组别</label><input id="personalTopGroup" placeholder="如：第一组"></div><div class="field"><label>本场团队名次</label><select id="teamTopRank"><option value="">未进前三</option><option value="冠军">冠军（第 1 名）</option><option value="亚军">亚军（第 2 名）</option><option value="季军">季军（第 3 名）</option></select></div><div class="field"><label>团队最高分组别</label><input id="teamTopGroup" placeholder="如：第一组"></div><div class="field"><label>团队最高分分数</label><input id="teamTopScore" placeholder="如：92.4"></div><div class="field"><label>单场最佳助教</label><input id="bestTaName" placeholder="团队最高分组助教，如：叶萍"></div><div class="field"><label>最佳助教状态</label><select id="bestTaStatus"><option>待问卷评分确认</option><option>已产生</option><option>已颁奖</option><option>未产生</option><option>待补充</option></select></div><div class="field wide"><label>修改原因</label><input id="scoreReason" placeholder="如：官方公布当场最高分"></div><div><button class="btn" id="saveScores">保存最高分</button></div></div><div id="scoreSummary" class="muted" style="margin-top:10px"></div></div>
+    <div class="card manager-only"><h2>个人最高分 / 团队最高分 / 单场最佳助教</h2><div class="notice">团队作品每场评分出冠军、亚军、季军。只有冠军（第 1 名）组的助教才产生单场最佳助教（10 分贡献分 · 5,000 积分 · 最佳助教证书 · 共创群表彰）；亚军、季军只记录名次，最佳助教记「待补充」；未进前三记「未产生」。最终名单以项目组结合会后统一反馈问卷评分为准。</div><div class="fields"><div class="field"><label>场次</label><select id="scoreEvent"></select></div><div class="field"><label>个人最高分姓名</label><input id="personalTopName" placeholder="如：廖子琦"></div><div class="field"><label>个人最高分分数</label><input id="personalTopScore" placeholder="如：96.5"></div><div class="field"><label>个人最高分组别</label><input id="personalTopGroup" placeholder="如：第一组"></div><div class="field"><label>本场团队名次</label><select id="teamTopRank"><option value="">未进前三</option><option value="冠军">冠军（第 1 名）</option><option value="亚军">亚军（第 2 名）</option><option value="季军">季军（第 3 名）</option></select></div><div class="field"><label>团队最高分组别</label><input id="teamTopGroup" placeholder="如：第一组"></div><div class="field"><label>团队最高分分数</label><input id="teamTopScore" placeholder="如：92.4"></div><div class="field"><label>单场最佳助教</label><input id="bestTaName" placeholder="团队最高分组助教，如：管理员"></div><div class="field"><label>最佳助教状态</label><select id="bestTaStatus"><option>待问卷评分确认</option><option>已产生</option><option>已颁奖</option><option>未产生</option><option>待补充</option></select></div><div class="field wide"><label>修改原因</label><input id="scoreReason" placeholder="如：官方公布当场最高分"></div><div><button class="btn" id="saveScores">保存最高分</button></div></div><div id="scoreSummary" class="muted" style="margin-top:10px"></div></div>
     
   </div></section>
 
   <section class="page" id="page-files"><div class="grid">
-    <div class="card"><h2>统一收件箱</h2><div class="notice">学员可安装小仁同学桌面端，也可以直接使用投文件网址；两种方式都进入叶萍的同一工作台。学员只看自己的提交，助教可看全部。</div><div class="actions"><a class="btn" href="/fde-submit/">打开投文件网址</a><button class="btn secondary" id="copyUploadUrl">复制网址</button></div></div>
+    <div class="card"><h2>统一收件箱</h2><div class="notice">学员可安装小仁同学桌面端，也可以直接使用投文件网址；两种方式都进入管理员的同一工作台。学员只看自己的提交，助教可看全部。</div><div class="actions"><a class="btn" href="/fde-submit/">打开投文件网址</a><button class="btn secondary" id="copyUploadUrl">复制网址</button></div></div>
     <div class="card manager-only"><h2>向学员下发文件</h2><form id="resourceForm" class="fields"><div class="field"><label>显示名称</label><input name="title" placeholder="如：第5组课前材料"></div><div class="field"><label>可见范围</label><select name="visibility"><option value="group">全组可见（本组可看可下载）</option><option value="all">全场可见（所有学员）</option><option value="users">指定账号</option></select></div><div class="field"><label>归属场次</label><select name="event_id" id="resEvent"><option value="">不归属场次</option></select></div><div class="field"><label>组别或账号（多个账号用英文逗号）</label><input name="target" placeholder="全组可见时填组别，如：第一组"></div><div class="field"><label>归档类型</label><select name="category"><option value="classroom">助教下发资料</option><option value="group_share">组共享区</option><option value="team_competition">团队赛成果</option></select></div><div class="field"><label>文件</label><input type="file" name="file" required></div><div><button class="btn">下发文件</button></div></form></div>
     <details class="card" id="resourceCard"><summary class="foldhead"><span class="foldtitle">助教下发资料</span><span class="pill" id="resourceCount">0 份</span><span class="muted">点标题展开/收起</span></summary><div id="resourceList" style="margin-top:12px"></div></details>
     <div class="card"><h2>交付记录</h2><div class="table-wrap"><table class="table"><thead><tr><th>提交时间</th><th>提交人</th><th>组别/企业</th><th>组长</th><th>文件</th><th></th></tr></thead><tbody id="submissionRows"></tbody></table></div></div>
   </div></section>
 
   <section class="page" id="page-events"><div class="grid">
-    <div class="card manager-only"><h2>导入报名表、名单表或活动图片</h2><div class="notice">报名表自动提取“叶萍”已报名场次；名单表提取叶萍所带组的全量学员字段并预注册账号；活动图自动 OCR 识别老师、课程、时间和地址。<b>同一场次（日期+场地一致）不管怎么写都会并入预设场次，不会重复新建；日期或场地不同才会新建。</b></div><form id="importForm" class="fields"><div class="field"><label>资料类型</label><select name="kind"><option value="registration">助教报名表</option><option value="roster">场次学员名单</option><option value="event_image">活动图片/OCR</option></select></div><div class="field"><label>文件</label><input type="file" name="file" accept=".xlsx,.png,.jpg,.jpeg,.webp" required></div><div><button class="btn">解析并导入</button></div></form><div id="importResult" class="muted" style="margin-top:10px"></div></div>
+    <div class="card manager-only"><h2>导入报名表、名单表或活动图片</h2><div class="notice">报名表自动提取“管理员”已报名场次；名单表提取管理员所带组的全量学员字段并预注册账号；活动图自动 OCR 识别老师、课程、时间和地址。<b>同一场次（日期+场地一致）不管怎么写都会并入预设场次，不会重复新建；日期或场地不同才会新建。</b></div><form id="importForm" class="fields"><div class="field"><label>资料类型</label><select name="kind"><option value="registration">助教报名表</option><option value="roster">场次学员名单</option><option value="event_image">活动图片/OCR</option></select></div><div class="field"><label>文件</label><input type="file" name="file" accept=".xlsx,.png,.jpg,.jpeg,.webp" required></div><div><button class="btn">解析并导入</button></div></form><div id="importResult" class="muted" style="margin-top:10px"></div></div>
     <div class="card manager-only"><h2>录入新场次（拍照 / 截图 / 粘贴 / 拖拽）</h2><div class="notice">拍海报、截群通知、复制会议信息都行。系统自动识别日期、时间、城市、场地、主题、讲师、助教、分组数；<b>日期+场地和已有场次一致会自动并入那一场、不新建</b>，只补空白、不覆盖已有内容。表名统一按「腾讯 WorkBuddy FDE 精英班（XX站）」生成，不允许手填。</div>
       <div class="field"><label>指定并入哪一场（可选，默认自动判断）</label><select id="intakeEvent"><option value="">自动判断（推荐）</option></select></div>
       <div id="intakeDrop" class="dropzone"><div>把图片/截图拖到这里，或 <button type="button" class="btn soft" id="intakePick">选择文件</button></div><div class="dz-sub">手机端点下面「手机拍照上传」直接拍；电脑上也能 Ctrl+V 直接粘贴截图</div><div class="dz-file" id="intakeFile">还没选文件</div></div>
       <div class="actions" style="margin-top:10px"><button type="button" class="btn soft" id="intakeCamera">手机拍照上传</button><input type="file" id="intakeCamInput" accept="image/*" capture="environment" style="display:none"><input type="file" id="intakeFileInput" accept="image/*,.txt,.md" style="display:none"></div>
-      <div class="field" style="margin-top:12px"><label>或者直接粘贴文字（群通知 / 日程 / 海报文字）</label><textarea id="intakeText" rows="4" placeholder="例：12月5日 09:00-18:00 腾讯 WorkBuddy FDE 精英班（合肥站） 地址：合肥市天鹅湖大酒店3层 讲师：陈沧江 助教：叶萍 9组"></textarea></div>
+      <div class="field" style="margin-top:12px"><label>或者直接粘贴文字（群通知 / 日程 / 海报文字）</label><textarea id="intakeText" rows="4" placeholder="例：12月5日 09:00-18:00 腾讯 WorkBuddy FDE 精英班（合肥站） 地址：合肥市天鹅湖大酒店3层 讲师：陈沧江 助教：管理员 9组"></textarea></div>
       <div class="actions"><button class="btn" id="intakeSubmit">识别并入库</button></div>
       <div id="intakeResult" style="margin-top:12px"></div>
     </div>
@@ -262,7 +267,7 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
   </div></section>
 
   <section class="page" id="page-master"><div class="grid">
-    <div class="card"><h2>全量数据总表</h2><div class="notice dang">仅叶萍本人可见：把所有人的输入（FDE 测试分、团队分工、组内上传、成果提交、证书补寄登记、角色调整）汇总到一张表；其他助教与学员访问会被拒绝。</div><div class="grid" id="masterStats" style="margin-top:12px"></div><div class="fields" style="margin-top:12px"><div class="field"><label>场次</label><select id="masterEvent"></select></div><div class="field"><label>组别</label><select id="masterGroup"></select></div><div class="field"><label>关键词</label><input id="masterKw" placeholder="姓名 / 账号 / 分工"></div><div class="field"><label>操作</label><div><button class="btn soft" id="masterReload">重新采集</button> <button class="btn soft" id="masterCsv">下载 CSV</button></div></div></div><div id="masterTable" style="margin-top:12px"></div></div>
+    <div class="card"><h2>全量数据总表</h2><div class="notice dang">仅管理员本人可见：把所有人的输入（FDE 测试分、团队分工、组内上传、成果提交、证书补寄登记、角色调整）汇总到一张表；其他助教与学员访问会被拒绝。</div><div class="grid" id="masterStats" style="margin-top:12px"></div><div class="fields" style="margin-top:12px"><div class="field"><label>场次</label><select id="masterEvent"></select></div><div class="field"><label>组别</label><select id="masterGroup"></select></div><div class="field"><label>关键词</label><input id="masterKw" placeholder="姓名 / 账号 / 分工"></div><div class="field"><label>操作</label><div><button class="btn soft" id="masterReload">重新采集</button> <button class="btn soft" id="masterCsv">下载 CSV</button></div></div></div><div id="masterTable" style="margin-top:12px"></div></div>
   </div></section>
 
 <section class="page" id="page-faq"><div class="grid">
@@ -289,11 +294,76 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
     <div class="card"><h2>积分与激励</h2><div id="kpiPoints"></div></div>
     <div class="card"><h2>指标口径</h2><div id="kpiRule" class="muted"></div></div>
   </div></section>
-<section class="page" id="page-modules"><div class="grid">
+<section class="page" id="page-groups"><div class="grid">
+    <div class="card"><h2>建组（同一场次同一个组只有一个）</h2>
+      <div class="notice">一个场次只要出现过一次，不管谁建的，大家用的都是同一场；同一场次同一个组只能存在一条记录。重复创建会提示「N组已创建，请确认你的带组信息是否有误」，并给先建组的人推一条确认提醒。</div>
+      <div class="fields">
+        <div class="field"><label>场次</label><select id="grpEvent"></select></div>
+        <div class="field"><label>组号</label><input id="grpNo" placeholder="如 1 / 第1组 / 第一组"></div>
+        <div class="field"><label>官方助教报名表姓名</label><input id="grpName" placeholder="填报名表上的名字"></div>
+        <div class="field"><label>群名（可选）</label><input id="grpChat" placeholder="如 FDE长沙站1组"></div>
+        <div class="field wide"><label>备注（可选）</label><input id="grpNote" placeholder="如 场地工作人员代建"></div>
+        <div class="field wide"><label style="font-size:13px"><input type="checkbox" id="grpUnknown" style="width:auto;margin-right:6px">我不知道自己是几组 —— 先建群，组号由管理员/官方后补</label></div>
+        <div><button class="btn" id="grpCreate">建组</button></div>
+      </div>
+      <div id="grpMsg" class="muted" style="margin-top:8px"></div>
+    </div>
+    <div class="card manager-only"><h2>微信扫码建组（免登录）</h2>
+      <div class="notice">生成二维码后，助教 / 官方老师 / 场地工作人员在微信里直接扫，选场次、填报名表姓名和组号就能建组，不用登录账号；学员扫码只看得到分组，不能建组。撞组规则与登录建组完全一致，每条记录都带时间与 IP。</div>
+      <div class="fields">
+        <div class="field"><label>扫码人身份</label><select id="scanRole"><option value="assistant">助教</option><option value="official">官方老师</option><option value="site">场地工作人员</option></select></div>
+        <div class="field wide"><label>限定姓名（可选，逗号或换行分隔）</label>
+          <textarea id="scanNames" rows="2" placeholder="留空 = 拿到码的人都能建；填了 = 只有这些名字能建，例如：张三，李四，王五" style="width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;font:inherit;background:var(--panel);color:var(--ink);resize:vertical"></textarea></div>
+        <div class="field"><label>备注（可选）</label><input id="scanNote" placeholder="如 长沙站助教群"></div>
+        <div><button class="btn" id="scanMake">生成扫码码</button></div>
+      </div>
+      <div id="scanBox" style="display:none;margin-top:12px;gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <img id="scanImg" alt="扫码建组二维码" style="width:190px;height:190px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px">
+        <div style="flex:1;min-width:230px">
+          <div class="muted">扫码码：<b id="scanCode"></b>（14 天有效）</div>
+          <div class="muted" id="scanUrl" style="margin-top:6px;word-break:break-all"></div>
+          <div class="muted" id="scanLimit" style="margin-top:6px"></div>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn soft" id="scanCopy" type="button">复制链接</button>
+            <a class="btn soft" id="scanOpen" target="_blank" rel="noopener">打开预览</a>
+            <button class="btn soft" id="scanNew" type="button">换一个</button>
+          </div>
+        </div>
+      </div>
+      <div id="scanHist" class="muted" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><h2>抢组提醒</h2><div id="grpPings" class="muted">暂无提醒</div></div>
+    <div class="card"><h2>已建组清单</h2>
+      <div class="wb-r7-edit" id="grpEditBar">正在排/改组号：<b id="grpEditWho"></b>
+        <input id="grpEditNo" placeholder="新组号"><input type="hidden" id="grpEditId">
+        <button class="btn" id="grpEditSave">保存</button><button class="btn soft" id="grpEditCancel">取消</button></div>
+      <div id="grpTable" class="muted">加载中…</div>
+    </div>
+    <div class="card manager-only"><h2>班种设置（1 天=敏捷班 / 2 天=深度班）</h2>
+      <div class="fields"><div class="field"><label>场次</label><select id="clsEvent"></select></div>
+        <div class="field"><label>授课天数</label><select id="clsDays"><option value="1">1 天 · 敏捷班</option><option value="2">2 天 · 深度班</option></select></div>
+        <div><button class="btn" id="clsSave">保存班种</button></div></div>
+      <div id="clsMsg" class="muted" style="margin-top:8px"></div>
+      <div class="notice">海报/通知里写了「1 天」「2 天」「第一天/第二天」时，场次录入会自动判定班种；存量场次可在这里手动改。</div>
+    </div>
+  </div></section>
+
+  <section class="page" id="page-collect"><div class="grid">
+  <div class="card"><h2>文件收集站</h2>
+    <div class="muted">学员、助教、老师交上来的文件都落在这里，按「场次 → 组」自动归堆，显示提交人、IP 与时间；官方可整场或整组一键打包下载（ZIP 内含清单.txt）。</div>
+    <div class="wb-r8-kpi" id="colKpi"><div class="wb-r8-k">加载中…</div></div>
+    <div class="wb-r8-top"><label class="muted" style="font-size:13px">按场次筛选</label><select id="colEvent" style="padding:6px 10px;border:1px solid #e4e7ec;border-radius:8px"></select>
+      <button class="btn secondary" id="colReload">刷新</button><button class="btn soft" id="colZipAll">全部打包下载</button>
+      <span class="muted" id="colAt" style="font-size:12px"></span></div>
+    <div id="colTable" class="muted">加载中…</div>
+  </div>
+</div></section>
+
+  <section class="page" id="page-modules"><div class="grid">
     <div class="card"><h2>这个工作台怎么用</h2><p class="muted">FDE 精英班助教课堂工作台把<b>场次、学员、文件、成果、费用、计分</b>放在同一页协作。顶部搜索框输入「费用 / 学员 / 自测 / 问答」等关键字可直接跳到对应版块；带「管理员」标记的版块只对助教/管理员可见，学员端会自动隐藏。下面逐条说明每个模块做什么。</p></div>
     <div class="card"><h2>总览<span class="pill">全员</span></h2><p class="muted">每天第一站，五个入口都在这里：</p><p class="muted">· <b>常用资料</b>：模板、规范、考纲等外链，随点随开。</p><p class="muted">· <b>收发通道（教师机）</b>：给全场 / 本组 / 指定学员发文件；也能生成免登录上传码，收学员投递，投递内容进接收清单。</p><p class="muted">· <b>学员成果归档</b>：上传案例包 ZIP，系统自动校验结构（CASE.md + 五个分类目录，或技能包结构），不合格当场退回并列原因；示例 ZIP 可下载、归档指令一键复制。</p><p class="muted">· <b>扫码入口</b>：学员 / 嘉宾群二维码，嘉宾扫码只看公域内容，不含课堂内部数据。</p><p class="muted">· <b>课堂设置</b>：课堂名称、文件页签命名、是否允许本组学员上传。</p><div class="actions"><button class="btn secondary" onclick="showPage('overview')">打开总览</button></div></div>
     <div class="card"><h2>官方通知<span class="pill">全员</span></h2><p class="muted">项目组与腾讯云侧的口径原文。对外转发、答疑以这里为准，避免二手转述走样。</p><div class="actions"><button class="btn secondary" onclick="showPage('notice')">打开官方通知</button></div></div>
-    <div class="card"><h2>数据总览<span class="pill">管理员</span></h2><p class="muted">· <b>各场次人数与获奖比例</b>：全场 / 组数 / 助教 / 讲师、叶萍组人数、上下班到场与本组协作、优秀学员与占比、个人与团队最高分、单场最佳助教。</p><p class="muted">· <b>费用分析</b>：出行方式占比、费用构成、按月总费用、各场次费用汇总。</p><p class="muted">· <b>助教计分累计</b>：得分行为规则 + 逐条计分登记（场次或值班周次、分值、状态、依据），自动项随场次成绩计算。</p><div class="actions"><button class="btn secondary" onclick="showPage('dashboard')">打开数据总览</button></div></div>
+    <div class="card"><h2>数据总览<span class="pill">管理员</span></h2><p class="muted">· <b>各场次人数与获奖比例</b>：全场 / 组数 / 助教 / 讲师、管理员组人数、上下班到场与本组协作、优秀学员与占比、个人与团队最高分、单场最佳助教。</p><p class="muted">· <b>费用分析</b>：出行方式占比、费用构成、按月总费用、各场次费用汇总。</p><p class="muted">· <b>助教计分累计</b>：得分行为规则 + 逐条计分登记（场次或值班周次、分值、状态、依据），自动项随场次成绩计算。</p><div class="actions"><button class="btn secondary" onclick="showPage('dashboard')">打开数据总览</button></div></div>
     <div class="card"><h2>助教 KPI<span class="pill">管理员</span></h2><p class="muted">· <b>助教成长路径</b>：担任助教 → 满 30 天取得讲师面试资格 → 考取 FDE 证书 → 完成 1—2 场见习授课 → 晋升讲师，按项目组口径自动判定进度。</p><p class="muted">· <b>我的场次贡献</b>：逐场的人数、奖项与费用。</p><p class="muted">· <b>投入产出 ROI</b>：一场实付的钱与带出来的结果对比。</p><p class="muted">· <b>值班周历</b>：每周值班话题 5 分 + 学员跟进 5 分，看本周进度与累计。</p><p class="muted">· <b>指标口径</b>：每个数字怎么算的，写清楚便于对外解释。</p><div class="actions"><button class="btn secondary" onclick="showPage('kpi')">打开助教 KPI</button></div></div>
     <div class="card"><h2>全量数据总表<span class="pill">管理员</span></h2><p class="muted">跨场次把学员、成绩、成果拼成一张宽表，用于对外汇报和逐项核对，可导出。</p><div class="actions"><button class="btn secondary" onclick="showPage('master')">打开全量数据总表</button></div></div>
     <div class="card"><h2>文件共享<span class="pill">全员</span></h2><p class="muted">· <b>统一收件箱</b>：学员交付物集中下载，按场次/组别筛选。</p><p class="muted">· <b>向学员下发文件</b>：全场 / 本组 / 指定学员三种可见范围。</p><p class="muted">· <b>交付记录</b>：谁在什么时候交了、取了什么。</p><div class="actions"><button class="btn secondary" onclick="showPage('files')">打开文件共享</button></div></div>
@@ -317,19 +387,19 @@ details[open]>.foldhead::before{transform:rotate(90deg)}
 <script>
 const API='/api/fde-submit/classroom';let DATA=null;
 const SCORE_RULE='最高分口径：个人最高分＝全场个人积分第 1；团队最高分＝全场团队 Workshop 评分冠军（第 1 名）。每场团队作品评分出冠亚季军：只有冠军组的助教才产生单场最佳助教；亚军、季军只记录名次，最佳助教记「待补充」；未进前三记「未产生」。联动：只有冠军组的助教产生单场最佳助教（10 分贡献分 · 5,000 积分 · 最佳助教证书 · 共创群表彰）；亚军、季军只记录名次，最佳助教记「待补充」；未进前三记「未产生」。最终名单以项目组结合会后统一反馈问卷评分为准。';
-function yePingGroup(e){const rows=((DATA.rosters&&e&&DATA.rosters[e.id])||[]).filter(r=>r.status!=='removed');const hit=rows.find(r=>String(((r.all_fields||{})['助教姓名'])||'').indexOf('叶萍')>=0);return hit?hit.group:''}
-function isYePingGroup(e,g){const mine=yePingGroup(e);return !!g&&(g===mine||String(g).indexOf('叶萍')>=0)}
-function scoreCellPersonal(e){const s=(e&&e.scores)||{},p=s.personal||{},c=(e&&e.counts)||{};if(p.name||p.score||p.group){return `<b>${esc(p.name||'姓名待补录')}</b><br><span class="muted">${p.score?esc(p.score)+' 分':'分数待补录'}${p.group?' · '+esc(p.group):''}</span>${isYePingGroup(e,p.group)?' <span class="pill">叶萍组</span>':''}`}if(c.ye_ping_group_has_top_score){return `全场个人最高分<br><span class="muted">在叶萍组 · 姓名待确认</span> <span class="pill">叶萍组</span>`}return '—'}
-function scoreCellTeam(e){const s=(e&&e.scores)||{},t=s.team||{},rk=t.rank||'';if(rk==='亚军'||rk==='季军'){return `<b>未获得</b><br><span class="muted">本场${esc(rk)}（第 ${rk==='亚军'?2:3} 名）</span>`}if(rk==='未进前三'||(!rk&&t.qualified===false)){return `<b>待记录</b><br><span class="muted">${esc(t.note||'本场仅公布团队前三，本组未上榜')}</span>`}if(t.group||t.score){const label=rk==='冠军'?'冠军':(t.rank_label||'团队最高分');return `<b>${esc(t.group||'待补录')}</b><br><span class="muted">${t.score?esc(t.score)+' 分 · '+esc(label):esc(label)}</span>${isYePingGroup(e,t.group)?' <span class="pill">叶萍组</span>':''}`}return '—'}
-function scoreCellBestTa(e){const s=(e&&e.scores)||{},b=s.best_ta||{},t=s.team||{},rk=t.rank||'';if(b.status==='待补充'||((rk==='亚军'||rk==='季军')&&!b.name)){return `<b title="${esc(b.basis||'非冠军组不产生最佳助教，仅记录名次')}">待补充</b>`}if(b.status==='未产生'||(t.qualified===false&&!b.name)){return `<b title="${esc(b.basis||'团队未进前三，本场不产生最佳助教')}">未产生</b>`}const name=b.name||(isYePingGroup(e,t.group)?'叶萍':'');if(!name)return '—';return `<b>${esc(name)}</b><br><span class="pill">+${Number(b.points)||10} 分</span> <span class="muted">${esc(b.status||'待问卷评分确认')}</span>`}
+function yePingGroup(e){const rows=((DATA.rosters&&e&&DATA.rosters[e.id])||[]).filter(r=>r.status!=='removed');const hit=rows.find(r=>String(((r.all_fields||{})['助教姓名'])||'').indexOf('管理员')>=0);return hit?hit.group:''}
+function isYePingGroup(e,g){const mine=yePingGroup(e);return !!g&&(g===mine||String(g).indexOf('管理员')>=0)}
+function scoreCellPersonal(e){const s=(e&&e.scores)||{},p=s.personal||{},c=(e&&e.counts)||{};if(p.name||p.score||p.group){return `<b>${esc(p.name||'姓名待补录')}</b><br><span class="muted">${p.score?esc(p.score)+' 分':'分数待补录'}${p.group?' · '+esc(p.group):''}</span>${isYePingGroup(e,p.group)?' <span class="pill">管理员组</span>':''}`}if(c.ye_ping_group_has_top_score){return `全场个人最高分<br><span class="muted">在管理员组 · 姓名待确认</span> <span class="pill">管理员组</span>`}return '—'}
+function scoreCellTeam(e){const s=(e&&e.scores)||{},t=s.team||{},rk=t.rank||'';if(rk==='亚军'||rk==='季军'){return `<b>未获得</b><br><span class="muted">本场${esc(rk)}（第 ${rk==='亚军'?2:3} 名）</span>`}if(rk==='未进前三'||(!rk&&t.qualified===false)){return `<b>待记录</b><br><span class="muted">${esc(t.note||'本场仅公布团队前三，本组未上榜')}</span>`}if(t.group||t.score){const label=rk==='冠军'?'冠军':(t.rank_label||'团队最高分');return `<b>${esc(t.group||'待补录')}</b><br><span class="muted">${t.score?esc(t.score)+' 分 · '+esc(label):esc(label)}</span>${isYePingGroup(e,t.group)?' <span class="pill">管理员组</span>':''}`}return '—'}
+function scoreCellBestTa(e){const s=(e&&e.scores)||{},b=s.best_ta||{},t=s.team||{},rk=t.rank||'';if(b.status==='待补充'||((rk==='亚军'||rk==='季军')&&!b.name)){return `<b title="${esc(b.basis||'非冠军组不产生最佳助教，仅记录名次')}">待补充</b>`}if(b.status==='未产生'||(t.qualified===false&&!b.name)){return `<b title="${esc(b.basis||'团队未进前三，本场不产生最佳助教')}">未产生</b>`}const name=b.name||(isYePingGroup(e,t.group)?'管理员':'');if(!name)return '—';return `<b>${esc(name)}</b><br><span class="pill">+${Number(b.points)||10} 分</span> <span class="muted">${esc(b.status||'待问卷评分确认')}</span>`}
 const money=v=>'¥'+(Number(v)||0).toFixed(2);
 function scoreCells(e){return `<td class="scp">${scoreCellPersonal(e)}</td><td class="scn">${scoreCellTeam(e)}</td><td class="scn">${scoreCellBestTa(e)}</td>`}
-function scoreNotice(e){const s=(e&&e.scores)||{},p=s.personal||{},t=s.team||{},b=s.best_ta||{},c=(e&&e.counts)||{},rk=t.rank||'';if(!(p.name||p.score||p.group||t.group||t.score||rk||t.qualified===false||b.name||b.status==='未产生'||b.status==='待补充')){return c.ye_ping_group_has_top_score?`<div class="notice ok">本场最高分在叶萍组（具体姓名待确认）</div>`:''}const bits=[];bits.push('个人最高分：'+(p.name?esc(p.name):'姓名待补录')+(p.score?'（'+esc(p.score)+' 分）':'')+(p.group?' · '+esc(p.group):''));if(rk==='冠军'){bits.push('团队最高分：'+(t.group?esc(t.group):'待补录')+(t.score?'（'+esc(t.score)+' 分）':'')+(isYePingGroup(e,t.group)?' · 叶萍组':''))}else if(rk==='亚军'||rk==='季军'){bits.push('团队最高分：未获得（本场'+esc(rk)+'，仅记录名次）')}else{bits.push('团队最高分：待记录（'+esc(t.note||'本场仅公布团队前三，本组未上榜')+'）')}if(b.status==='待补充'||((rk==='亚军'||rk==='季军')&&!b.name)){bits.push('本场最佳助教：待补充')}else if(b.status==='未产生'||(t.qualified===false&&!b.name)){bits.push('本场最佳助教：未产生（团队未进入前三）')}else if(b.name||isYePingGroup(e,t.group)){bits.push('本场最佳助教：'+esc(b.name||'叶萍')+'（+'+((Number(b.points)||10))+' 分 · '+esc(b.status||'待问卷评分确认')+'）')}return `<div class="notice ok">${bits.join('；')}</div>`} const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function scoreNotice(e){const s=(e&&e.scores)||{},p=s.personal||{},t=s.team||{},b=s.best_ta||{},c=(e&&e.counts)||{},rk=t.rank||'';if(!(p.name||p.score||p.group||t.group||t.score||rk||t.qualified===false||b.name||b.status==='未产生'||b.status==='待补充')){return c.ye_ping_group_has_top_score?`<div class="notice ok">本场最高分在管理员组（具体姓名待确认）</div>`:''}const bits=[];bits.push('个人最高分：'+(p.name?esc(p.name):'姓名待补录')+(p.score?'（'+esc(p.score)+' 分）':'')+(p.group?' · '+esc(p.group):''));if(rk==='冠军'){bits.push('团队最高分：'+(t.group?esc(t.group):'待补录')+(t.score?'（'+esc(t.score)+' 分）':'')+(isYePingGroup(e,t.group)?' · 管理员组':''))}else if(rk==='亚军'||rk==='季军'){bits.push('团队最高分：未获得（本场'+esc(rk)+'，仅记录名次）')}else{bits.push('团队最高分：待记录（'+esc(t.note||'本场仅公布团队前三，本组未上榜')+'）')}if(b.status==='待补充'||((rk==='亚军'||rk==='季军')&&!b.name)){bits.push('本场最佳助教：待补充')}else if(b.status==='未产生'||(t.qualified===false&&!b.name)){bits.push('本场最佳助教：未产生（团队未进入前三）')}else if(b.name||isYePingGroup(e,t.group)){bits.push('本场最佳助教：'+esc(b.name||'管理员')+'（+'+((Number(b.points)||10))+' 分 · '+esc(b.status||'待问卷评分确认')+'）')}return `<div class="notice ok">${bits.join('；')}</div>`} const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),3200)}
 async function req(url,opt={}){opt.credentials='same-origin';const r=await fetch(url,{cache:'no-store',...opt});let d={};try{d=await r.json()}catch(e){}if(!r.ok||!d.ok)throw new Error(d.msg||'操作失败');return d}
 function asRole(){let v="";try{v=sessionStorage.getItem("fde_as")||""}catch(e){}const q=(new URLSearchParams(location.search).get("as")||"").toLowerCase();if(q){v=q;try{sessionStorage.setItem("fde_as",q)}catch(e){}}return v.toLowerCase()}
 function apiUrl(){const ar=asRole();return ar?API+"?as="+encodeURIComponent(ar):API}
-function renderQr(){const box=document.getElementById("qrBox");if(!box)return;const s=(DATA||{}).settings||{};const has=String(s.client_download_url||"").trim()!=="";const items=[["student","学员端登录",""],["guest","嘉宾端登录（只读公域）",""],["ta","助教端登录",""],["site","场地工作人员注册（自助开通）",""],["official","腾讯云官方人员登录（账号由叶萍预开通）",""],["client","小仁同学下载",has?"":"还没填下载地址，去下面「课堂设置」填好后自动出码"]];const bust=Date.now();box.innerHTML=items.map(x=>`<div class="card third" style="text-align:center"><div class="muted">${x[1]}</div>${x[2]?`<p class="notice warn" style="margin:10px 0">${x[2]}</p>`:`<img alt="${x[1]}" data-qr="${x[0]}" style="width:148px;height:148px;margin:8px auto;display:block" src="${API}/qr?target=${x[0]}&t=${bust}" onerror="qrImgFail(this)"><a href="${API}/qr?target=${x[0]}&format=png&t=${bust}" target="_blank">下载 PNG</a>`}</div>`).join("")+`<div class="card third" style="text-align:center"><div class="muted">讲师课件查看（腾讯频道 · WorkBuddy）</div><img alt="腾讯频道 WorkBuddy 课件" src="/account/qr-channel.png" style="width:148px;height:148px;object-fit:contain;margin:8px auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px"><a href="/account/qr-channel.png" target="_blank">查看大图</a></div>`+`<div class="card" style="grid-column:span 12"><b>课件查看步骤</b><div class="muted" style="margin-top:6px">1 用微信或 QQ 扫码进入「腾讯频道」小程序；2 加入频道 WorkBuddy；3 打开「华东 Buddy」页面；4 查看各位讲师的 PPT 资料。全国任何地区都能打开，微信与 QQ 均可登录。</div></div>`}
+function renderQr(){const box=document.getElementById("qrBox");if(!box)return;const s=(DATA||{}).settings||{};const has=String(s.client_download_url||"").trim()!=="";const items=[["student","学员端登录",""],["guest","嘉宾端登录（只读公域）",""],["ta","助教端登录",""],["site","场地工作人员注册（自助开通）",""],["official","腾讯云官方人员登录（账号由管理员预开通）",""],["client","小仁同学下载",has?"":"还没填下载地址，去下面「课堂设置」填好后自动出码"]];const bust=Date.now();box.innerHTML=items.map(x=>`<div class="card third" style="text-align:center"><div class="muted">${x[1]}</div>${x[2]?`<p class="notice warn" style="margin:10px 0">${x[2]}</p>`:`<img alt="${x[1]}" data-qr="${x[0]}" style="width:148px;height:148px;margin:8px auto;display:block" src="${API}/qr?target=${x[0]}&t=${bust}" onerror="qrImgFail(this)"><a href="${API}/qr?target=${x[0]}&format=png&t=${bust}" target="_blank">下载 PNG</a>`}</div>`).join("")+`<div class="card third" style="text-align:center"><div class="muted">讲师课件查看（腾讯频道 · WorkBuddy）</div><img alt="腾讯频道 WorkBuddy 课件" src="/account/qr-channel.png" style="width:148px;height:148px;object-fit:contain;margin:8px auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px"><a href="/account/qr-channel.png" target="_blank">查看大图</a></div>`+`<div class="card" style="grid-column:span 12"><b>课件查看步骤</b><div class="muted" style="margin-top:6px">1 用微信或 QQ 扫码进入「腾讯频道」小程序；2 加入频道 WorkBuddy；3 打开「华东 Buddy」页面；4 查看各位讲师的 PPT 资料。全国任何地区都能打开，微信与 QQ 均可登录。</div></div>`}
 function qrImgFail(el){if(!el||el.dataset.qrFailed)return;el.dataset.qrFailed="1";el.style.display="none";const t=el.getAttribute("data-qr")||"student";const a=document.createElement("a");a.className="btn secondary";a.style.display="inline-block";a.href=API+"/qr?target="+t+"&format=png&t="+Date.now();a.target="_blank";a.textContent="二维码没出来，点这里直接打开图片";if(el.parentNode)el.parentNode.insertBefore(a,el.nextSibling)}
 function asSuffix(){const r=asRole();return r?("?as="+encodeURIComponent(r)):""}
 function uploadTokens(){const box=$('settingGroupUpload');if(!box)return [];return [...box.querySelectorAll('input[type=checkbox]')].filter(x=>x.checked).map(x=>x.value)}
@@ -442,7 +512,7 @@ window.addEventListener('hashchange',applyHash);setTimeout(applyHash,60);
     {say:'我背下了三百页考纲，但记不住你把 PPT 存在哪个文件夹。所以请把它拖进投递区——三次拖拽，任选一次，我看着呢。',a:'l07',d:11.16},
     {say:'温馨提示：交作业请命名为「最终版_真的最终版_不再改了.zip」。系统不认「新建文件夹(3)」，我认，但助教不认。',a:'l08',d:12.00},
     {say:'值班当天，群里发一个话题，五条回复。以上，就是我这周全部的快乐。',a:'l09',d:7.22},
-    {say:'如果我说错了什么，请找叶萍，SALLY。',a:'l10',d:3.91},
+    {say:'如果我说错了什么，请找管理员，SALLY。',a:'l10',d:3.91},
     {say:'她才是这台机器的<b>真·管理员</b>。我，只是她的外设。',a:'l11',d:5.54},
     {fx:'[ 叮—— ]'},
     {say:'介绍完毕。请开始你的人类表演。',a:'l13',d:3.94}
@@ -903,7 +973,7 @@ function render(){const d=DATA,u=d.user,m=u.manager;const guest=(d.mode==='guest
   $('resourceList').innerHTML=rs.length?resHtml:'<div class="empty">暂无助教下发资料</div>';
   function assistantGroupMap(e){const rows=((DATA.rosters&&DATA.rosters[e.id])||[]).filter(r=>r.status!=='removed'),map={};rows.forEach(r=>{const a=String(((r.all_fields||{})['助教姓名'])||'').trim(),g=String(r.group||'').trim();if(!a||!g)return;(map[a]||(map[a]=new Set())).add(g)});return map}
 function assistantText(e){const map=assistantGroupMap(e),names=e.assistants||[];if(!names.length)return '待指定';return names.map(n=>{const set=map[n];return esc(n)+(set&&set.size?'（'+esc([...set].join('、'))+'）':'')}).join('、')}
-const eventCard=e=>`<details class="event"><summary style="cursor:pointer"><div class="event-title">${esc(eventLabel(e))}</div><div class="muted" style="margin-top:4px">${e.teachers?.length?'老师：'+esc(e.teachers.join('、'))+'　':''}助教：${assistantText(e)}${(e.group_chats||[]).some(g=>g.kind==='cert')?' <span class="pill">含证书补寄码</span>':''}</div></summary><div style="margin-top:10px">${e.topic?`<p><b>内容：</b>${esc(e.topic)}</p>`:''}${e.address?`<p><b>详细地址：</b>${esc(e.address)}</p><div class="actions">${mapLinks(e.address)}</div>`:''}${(e.group_chats||[]).map(g=>{const cert=g.kind==='cert';return `<div class="notice ok"><b>${cert?'证书补寄码':'群聊'}：</b>${esc(g.name)}${cert?'':'　<b>有效期：</b>'+esc(g.expires_at||'长期')}${g.note?'　<span class="muted">'+esc(g.note)+'</span>':''} ${g.resource_id?`<button class="btn soft" style="padding:6px 12px;border:1px solid #cdd9ff" data-view-resource="${esc(g.resource_id)}" data-title="${esc(g.name)} 二维码">在线查看${cert?'补寄码':'群码'}</button> <a href="${API}/resource?id=${esc(g.resource_id)}">下载原图</a>`:''}</div>`}).join('')}${e.raw_text?`<details><summary>查看 OCR 原文</summary><div class="agenda">${esc(e.raw_text)}</div></details>`:''}</div></details>`;
+const eventCard=e=>`<details class="event"><summary style="cursor:pointer"><div class="event-title">${(typeof wbTypeBadge==='function'?wbTypeBadge(e):'')}${esc(eventLabel(e))}</div><div class="muted" style="margin-top:4px">${e.teachers?.length?'老师：'+esc(e.teachers.join('、'))+'　':''}助教：${assistantText(e)}${(e.group_chats||[]).some(g=>g.kind==='cert')?' <span class="pill">含证书补寄码</span>':''}</div></summary><div style="margin-top:10px">${e.topic?`<p><b>内容：</b>${esc(e.topic)}</p>`:''}${e.address?`<p><b>详细地址：</b>${esc(e.address)}</p><div class="actions">${mapLinks(e.address)}</div>`:''}${(e.group_chats||[]).map(g=>{const cert=g.kind==='cert';return `<div class="notice ok"><b>${cert?'证书补寄码':'群聊'}：</b>${esc(g.name)}${cert?'':'　<b>有效期：</b>'+esc(g.expires_at||'长期')}${g.note?'　<span class="muted">'+esc(g.note)+'</span>':''} ${g.resource_id?`<button class="btn soft" style="padding:6px 12px;border:1px solid #cdd9ff" data-view-resource="${esc(g.resource_id)}" data-title="${esc(g.name)} 二维码">在线查看${cert?'补寄码':'群码'}</button> <a href="${API}/resource?id=${esc(g.resource_id)}">下载原图</a>`:''}</div>`}).join('')}${e.raw_text?`<details><summary>查看 OCR 原文</summary><div class="agenda">${esc(e.raw_text)}</div></details>`:''}</div></details>`;
   $('eventList').innerHTML=d.events.length?groupByTree([...d.events].sort((a,b)=>String((a.date||'')+(a.time||'')).localeCompare(String((b.date||'')+(b.time||'')))),[(e=>monthText(eventMonth(e))),eventCity],eventCard,'场'):'<div class="empty">还没有导入场次</div>';
   $('roleCards').innerHTML=(d.collaboration_roles||[]).map(r=>`<div class="role-card third"><b>${esc(r)}</b><p>${esc(roleDescription(r))}</p></div>`).join('');$('principle').textContent='全员实操原则：'+(d.principle||'');
   const opts='<option value="">请选择场次</option>'+d.events.map(e=>`<option value="${esc(e.id)}">${esc(eventLabel(e))}</option>`).join('');$('rosterEvent').innerHTML=opts;$('outcomeEvent').innerHTML=opts;$('teamFileEvent').innerHTML=opts;$('travelEvent').innerHTML=opts;if($('fdeEvent')){const _fe=$('fdeEvent').value;$('fdeEvent').innerHTML=opts;if(d.events.some(e=>e.id===_fe))$('fdeEvent').value=_fe;else if(d.events.length)$('fdeEvent').value=d.events[0].id;}if($('resEvent'))$('resEvent').innerHTML='<option value="">不归属场次</option>'+d.events.map(e=>`<option value="${esc(e.id)}">${esc(eventMonth(e)+' · '+eventCity(e)+' · '+(e.title||''))}</option>`).join('');const _pv=$('scoreEvent').value;$('scoreEvent').innerHTML=opts;if(d.events.some(e=>e.id===_pv))$('scoreEvent').value=_pv;else if(d.events.length)$('scoreEvent').value=d.events[0].id;syncScoreForm();buildOutcomeGroups();
@@ -929,7 +999,7 @@ function renderSiteHome(d){
   const files=(d.resources||[]).filter(x=>!x.event_id||x.event_id===eid);
   const notices=d.notices||[];
   const kv=(k,v)=>`<tr><th style="width:120px">${k}</th><td>${v}</td></tr>`;
-  const evHtml=ev?`<div class="card"><h2>本场信息</h2><div class="muted" style="margin-bottom:10px">你只能看到自己报名时选中的这一场，其他场次与费用、审计数据都不会下发。</div><div class="table-wrap"><table class="table"><tbody>${kv('场次',esc(ev.title||'—'))}${kv('日期时间',esc((ev.date||'')+' '+(ev.time||'')))}${kv('城市',esc(eventCity(ev)||'—'))}${kv('地址',esc(ev.address||'—'))}${kv('主题',esc(ev.topic||'—'))}${kv('讲师',esc((ev.teachers||[]).join('、')||'—'))}${kv('助教',esc((ev.assistants||[]).join('、')||'—'))}${kv('学员规模',rows.length+' 人 · '+groups.length+' 组')}</tbody></table></div></div>`:'<div class="card"><div class="empty">还没有给你分配场次，请联系叶萍</div></div>';
+  const evHtml=ev?`<div class="card"><h2>本场信息</h2><div class="muted" style="margin-bottom:10px">你只能看到自己报名时选中的这一场，其他场次与费用、审计数据都不会下发。</div><div class="table-wrap"><table class="table"><tbody>${kv('场次',esc(ev.title||'—'))}${kv('日期时间',esc((ev.date||'')+' '+(ev.time||'')))}${kv('城市',esc(eventCity(ev)||'—'))}${kv('地址',esc(ev.address||'—'))}${kv('主题',esc(ev.topic||'—'))}${kv('讲师',esc((ev.teachers||[]).join('、')||'—'))}${kv('助教',esc((ev.assistants||[]).join('、')||'—'))}${kv('学员规模',rows.length+' 人 · '+groups.length+' 组')}</tbody></table></div></div>`:'<div class="card"><div class="empty">还没有给你分配场次，请联系管理员</div></div>';
   const rosterHtml=rows.length?`<div class="table-wrap"><table class="table wide"><thead><tr><th class="num">序号</th><th>姓名</th><th>组别</th><th>手机号</th><th>邮箱</th><th>公司</th><th>状态</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="num">${i+1}</td><td><b>${esc(r.name||'')}</b></td><td>${esc(r.group||'—')}</td><td>${esc(r.phone||'—')}</td><td>${esc(r.email||'—')}</td><td>${esc(r.company||'—')}</td><td>${esc(r.status||'active')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">本场名册还没导入</div>';
   const outHtml=outs.length?outs.map(o=>{const pr=(o.personal_rankings||[]).filter(p=>p.name);return `<div class="notice" style="margin-bottom:10px"><b>${esc(o.group||'—')}</b>　团队名次：${esc(o.team_rank||'待录入')}　个人榜：${pr.length?pr.map(p=>esc(String(p.rank||'')+' '+String(p.name||''))).join('、'):'—'}　奖励：${esc(o.reward||'—')}</div>`}).join(''):'<div class="empty">本场成果还没记录</div>';
   const fileHtml=files.length?files.map(resRow).join(''):'<div class="empty">本场还没有共享资料</div>';
@@ -1007,7 +1077,7 @@ let html=months.map((mo,mi)=>{const inMonth=entries.filter(x=>eventMonth(x.e)===
 if(orphan.length){html+=treeFold('未关联场次',orphan.length+' 人','',tbl(orphan.map(p=>rowHtml(p,null)).join(''),false),false)}
 $('studentProfileList').innerHTML=rows.length?`<div class="notice ok">已建立 ${rows.length} 份长期档案，按「月份 → 城市 → 场次 → 组」折叠，点标题逐层展开。</div>${html}`:'<div class="empty">尚未建立长期学员档案</div>'}
 function attendanceText(v){return v===true?'是':v===false?'否':'未记录'}
-function renderRoster(){const rows=activeRoster();$('rosterTable').innerHTML=rows.length?`<div class="notice ok">当前显示 ${rows.length} 名学员，数据已保存在服务器。</div><div class="table-wrap"><table class="table"><thead><tr><th>姓名/账号</th><th>企业与职位</th><th>应到</th><th>上午实到</th><th>下午叶萍组协作</th><th>临场变更/完整信息</th><th>操作</th></tr></thead><tbody>${rows.map(r=>{const f=r.all_fields||{};return `<tr><td><b>${esc(r.name)}</b><br><span class="muted">${esc(r.username||'未分配账号')}</span>${r.guest_type?`<br><span class="pill"${r.guest_type==='特邀嘉宾'?' style="background:#fff4e8;color:#dc6803"':''}>${esc(r.guest_type)}</span>`:''}${f['腾讯生态用户']?'<br><span class="pill">腾讯生态用户</span>':''}${f['WorkBuddy使用类型']?`<br><span class="pill">${esc(f['WorkBuddy使用类型'])}</span>`:''}</td><td>${esc(r.company||'—')}<br><span class="muted">${esc([f['行业'],f['职位']].filter(Boolean).join(' · ')||'—')}</span></td><td>${attendanceText(f['应到'])}</td><td>${attendanceText(f['上午实到'])}</td><td>${attendanceText(f['下午叶萍组协作'])}${f['下午说明']?`<br><span class="muted">${esc(f['下午说明'])}</span>`:''}</td><td>${esc(f['临场变更']||'')}<details><summary>查看全量字段</summary><pre>${esc(JSON.stringify(f,null,2))}</pre></details></td><td><div class="actions"><button class="btn soft" onclick="editStudent('${esc(r.id)}')">编辑</button><button class="btn bad" onclick="removeStudent('${esc(r.id)}')">移出</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">请选择场次，或该场次尚无名单</div>';refreshRankOptions()}
+function renderRoster(){const rows=activeRoster();$('rosterTable').innerHTML=rows.length?`<div class="notice ok">当前显示 ${rows.length} 名学员，数据已保存在服务器。</div><div class="table-wrap"><table class="table"><thead><tr><th>姓名/账号</th><th>企业与职位</th><th>应到</th><th>上午实到</th><th>下午管理员组协作</th><th>临场变更/完整信息</th><th>操作</th></tr></thead><tbody>${rows.map(r=>{const f=r.all_fields||{};return `<tr><td><b>${esc(r.name)}</b><br><span class="muted">${esc(r.username||'未分配账号')}</span>${r.guest_type?`<br><span class="pill"${r.guest_type==='特邀嘉宾'?' style="background:#fff4e8;color:#dc6803"':''}>${esc(r.guest_type)}</span>`:''}${f['腾讯生态用户']?'<br><span class="pill">腾讯生态用户</span>':''}${f['WorkBuddy使用类型']?`<br><span class="pill">${esc(f['WorkBuddy使用类型'])}</span>`:''}</td><td>${esc(r.company||'—')}<br><span class="muted">${esc([f['行业'],f['职位']].filter(Boolean).join(' · ')||'—')}</span></td><td>${attendanceText(f['应到'])}</td><td>${attendanceText(f['上午实到'])}</td><td>${attendanceText(f['下午管理员组协作'])}${f['下午说明']?`<br><span class="muted">${esc(f['下午说明'])}</span>`:''}</td><td>${esc(f['临场变更']||'')}<details><summary>查看全量字段</summary><pre>${esc(JSON.stringify(f,null,2))}</pre></details></td><td><div class="actions"><button class="btn soft" onclick="editStudent('${esc(r.id)}')">编辑</button><button class="btn bad" onclick="removeStudent('${esc(r.id)}')">移出</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">请选择场次，或该场次尚无名单</div>';refreshRankOptions()}
 function editStudent(id){const r=activeRoster().find(x=>x.id===id);if(!r)return;$('editStudentId').value=r.id;$('editName').value=r.name||'';$('editUsername').value=r.username||'';$('editGroup').value=r.group||'';$('editGuestType').value=r.guest_type||'';$('editPhone').value=r.phone||'';$('editEmail').value=r.email||'';$('editCompany').value=r.company||'';$('editAllFields').value=JSON.stringify(r.all_fields||{},null,2);$('editReason').value='';$('studentOverlay').classList.add('on')}
 async function removeStudent(id){const reason=prompt('请输入移出原因（必填，会写入修改记录）');if(reason===null)return;if(!reason.trim())return toast('移出原因不能为空');await post('/roster-change',{event_id:$('rosterEvent').value,action:'remove',student_id:id,reason:reason.trim()});toast('已移出并记录');await load()}
 const TD_ROLES=['组长·主讲汇报','业务实操员','SOP·流程方案','PPT 制作'];
@@ -1025,7 +1095,7 @@ const rows=masterRows();
 if(!$('masterTable'))return;
 $('masterTable').innerHTML=rows.length?`<div class="table-wrap"><table class="table"><thead><tr><th>场次</th><th>组别</th><th>姓名</th><th>账号</th><th>课堂身份</th><th>协作角色</th><th>团队分工</th><th class="num">FDE 分</th><th class="num">上传</th><th class="num">提交</th><th>证书</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="muted">${esc([r.event_date,r.event_city].filter(Boolean).join(' '))}</td><td>${esc(r.group||'—')}</td><td><b>${esc(r.name||'')}</b></td><td class="muted">${esc(r.username||'—')}</td><td>${esc(r.classroom_role||'')}</td><td class="muted">${esc(r.collaboration_role||'—')}</td><td>${esc(r.team_roles||'—')}</td><td class="num">${esc(r.fde_score||'')}</td><td class="num">${r.uploads||0}</td><td class="num">${r.submissions||0}</td><td class="muted">${esc([r.cert_case,r.cert_status].filter(Boolean).join(' · ')||'—')}</td></tr>`).join('')}</tbody></table></div><p class="muted">共 ${rows.length} 条 · 采集时间 ${esc(MASTER.generated_at||'')} · 含修改记录 ${esc(String((MASTER.totals||{}).audit_records||0))} 条、出行记录 ${esc(String((MASTER.totals||{}).travel_records||0))} 条</p>`:'<div class="empty">没有匹配的数据</div>'}
 function masterCsv(){const rows=masterRows();if(!rows.length)return toast('没有可导出的数据');const head=['场次','城市','组别','姓名','账号','课堂身份','协作角色','团队分工','FDE分','上传文件','成果提交','证书情况','证书状态','名册状态'];const lines=[head.join(',')].concat(rows.map(r=>[r.event_date,r.event_city,r.group,r.name,r.username,r.classroom_role,r.collaboration_role,r.team_roles,r.fde_score,r.uploads,r.submissions,r.cert_case,r.cert_status,r.status].map(v=>'"'+String(v===undefined||v===null?'':v).replace(/"/g,'""')+'"').join(',')));const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FDE全量数据总表-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();toast('已导出 '+rows.length+' 条')}
-function wireMaster(){const mt=$('masterTab');const isMaster=String(((DATA||{}).user||{}).username||'').toLowerCase()==='sally';if(!mt)return;mt.style.display=isMaster?'':'none';mt.onclick=isMaster?(()=>{showPage('master');loadMaster()}):null;const rb=$('masterReload'),cb=$('masterCsv');if(rb)rb.onclick=()=>{const ev=$('masterEvent');if(ev)ev.innerHTML='';const g=$('masterGroup');if(g)g.innerHTML='';loadMaster()};if(cb)cb.onclick=masterCsv}
+function wireMaster(){const mt=$('masterTab');const isMaster=String(((DATA||{}).user||{}).username||'').toLowerCase()==='owner';if(!mt)return;mt.style.display=isMaster?'':'none';mt.onclick=isMaster?(()=>{showPage('master');loadMaster()}):null;const rb=$('masterReload'),cb=$('masterCsv');if(rb)rb.onclick=()=>{const ev=$('masterEvent');if(ev)ev.innerHTML='';const g=$('masterGroup');if(g)g.innerHTML='';loadMaster()};if(cb)cb.onclick=masterCsv}
 function renderAssignments(){const a=DATA.assignments||{};const sel=$('assignCollab');if(sel)sel.innerHTML='<option value="">未指定</option>'+DATA.collaboration_roles.map(x=>`<option>${esc(x)}</option>`).join('');
 const box=$('assignmentList');if(!box)return;
 const pill=row=>{const as=a[row.username]||{};const nm=row.name||as.display_name||row.username;const g=row.group||as.group||'';return `<span class="pill">${esc(nm)} · ${esc(as.classroom_role||'学员')}${g?' · '+esc(g):''}${as.collaboration_role?' · '+esc(as.collaboration_role):''}</span>`};
@@ -1063,7 +1133,7 @@ const ruleTable=`<div class="table-wrap"><table class="table"><thead><tr><th>得
 const rowTable=rows.length?`<div class="table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th class="num">序号</th><th>场次 / 周次</th><th>得分行为</th><th class="num">分值</th><th>状态</th><th>依据</th><th>记录时间</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${r.event?esc(eventLabel(r.event)):(r.period?'周期项 '+esc(r.period):'未关联场次')}</td><td><b>${esc(r.action)}</b></td><td class="num"><b>${(r.status==='已作废'||r.status==='未产生')?'0':(r.points>0?'+'+r.points:r.points)}</b></td><td>${esc(r.status)}</td><td class="muted">${esc(r.basis||'—')}</td><td class="muted">${esc((r.at||'').slice(0,10)||'—')}</td><td>${r.auto?'<span class="muted">自动</span>':`<button class="btn secondary" data-del-point="${esc(r.id)}" style="padding:2px 8px">删除</button>`}</td></tr>`).join('')}</tbody><tfoot><tr><th colspan="3">当前累计计分</th><th class="num">${counted}</th><th colspan="4">${pending?`另有 ${pending} 分待确认，未计入累计`:'待确认项会单独列出，不计入累计'}</th></tr></tfoot></table></div>`:'<div class="empty">还没有计分记录</div>';
 const evOptions='<option value="">不关联场次（周期项：值班 / 场景案例）</option>'+(DATA.events||[]).slice().sort((a,b)=>String((a.date||'')).localeCompare(String((b.date||'')))).map(e=>`<option value="${esc(e.id)}">${esc(eventLabel(e))}</option>`).join('');
 const ruleOptions=rules.filter(r=>r.points!==0).map(r=>`<option value="${esc(r.id)}" data-points="${r.points}">${esc(r.name)}（${r.points>0?'+':''}${r.points} 分）</option>`).join('');
-const summary=`<div class="notice ok" style="margin-top:10px"><b>当前助教（叶萍）累计计分：${counted} 分</b>${pending?`；另有 ${pending} 分待确认`:'；暂无待确认项'}。自动项 ${rows.filter(r=>r.auto).length} 条，手工登记 ${rows.filter(r=>!r.auto).length} 条。</div>`;
+const summary=`<div class="notice ok" style="margin-top:10px"><b>当前助教（管理员）累计计分：${counted} 分</b>${pending?`；另有 ${pending} 分待确认`:'；暂无待确认项'}。自动项 ${rows.filter(r=>r.auto).length} 条，手工登记 ${rows.filter(r=>!r.auto).length} 条。</div>`;
 const form=`<div class="fields manager-only" style="margin-top:12px"><div class="field"><label>新增得分行为</label><input id="ruleName" placeholder="如：交付包按时收齐"></div><div class="field"><label>判定标准</label><input id="ruleCriteria" placeholder="如：散场前全部交付包通过验收"></div><div class="field"><label>分值</label><input id="rulePoints" type="number" value="5"></div><div class="field"><label>说明</label><input id="ruleNote" placeholder="如：按项目组口径执行"></div><div><button class="btn" id="saveRule">保存计分行为</button></div></div><div class="fields manager-only" style="margin-top:8px"><div class="field"><label>登记得分场次（周期项留空）</label><select id="pointEvent">${evOptions||'<option value="">暂无场次</option>'}</select></div><div class="field"><label>得分行为</label><select id="pointRule">${ruleOptions}</select></div><div class="field"><label>分值</label><input id="pointValue" type="number"></div><div class="field"><label>状态</label><select id="pointStatus"><option>已计分</option><option>待确认</option><option>已作废</option></select></div><div class="field"><label>值班周次（值班/周期项填）</label><input id="pointPeriod" placeholder="如 2026-W49"></div><div class="field"><label>群话题（值班填）</label><input id="pointTopic" placeholder="如 客服工单归因，带动 7 条讨论"></div><div class="field"><label>当天学员回复数</label><input id="pointReplies" type="number" min="0" placeholder="如 7"></div><div class="field"><label>说明</label><input id="pointNote" placeholder="如：第5组 16:00 前收齐"></div><div><button class="btn" id="savePoint">登记计分</button></div></div>`;
 box.innerHTML=summary+`<div style="margin-top:10px"><b>一、哪些行为能得分</b></div>`+ruleTable+`<div style="margin-top:14px"><b>二、当前助教得分明细</b></div>`+rowTable+form;
 const fill=()=>{const o=$('pointRule')&&$('pointRule').selectedOptions[0];if(o&&$('pointValue'))$('pointValue').value=o.dataset.points||''};
@@ -1119,7 +1189,7 @@ function renderNotices(){const box=$('noticeList');if(!box)return;const list=DAT
   box.innerHTML=`<div class="notice">已归档 ${list.length} 条官方通知 · 点标题展开/收起</div>`+list.map((n,i)=>`<details class="event"${i===0?' open':''}><summary class="event-title" style="cursor:pointer">${esc(n.title)}${n.tag?` <span class="pill">${esc(n.tag)}</span>`:''}${n.date?` <span class="muted" style="font-size:12px">${esc(n.date)}</span>`:''}</summary><div style="margin-top:12px">${(n.paragraphs||[]).map(t=>`<p style="margin:8px 0">${esc(t)}</p>`).join('')}${(n.bullets||[]).map(t=>`<p style="margin:6px 0 6px 4px">· ${esc(t)}</p>`).join('')}${(n.links||[]).map(l=>`<p style="margin:8px 0"><a target="_blank" href="${esc(l.url)}">${esc(l.title)} ↗</a></p>`).join('')}${n.footnote?`<p class="muted" style="font-size:12px">${esc(n.footnote)}</p>`:''}</div></details>`).join('')}
 function taSelfName(){const u=(DATA.user||{});return u.display_name||''}
 function taEventsOf(name){return (DATA.events||[]).filter(e=>(e.assistants||[]).includes(name)||(e.teachers||[]).includes(name))}
-function taGroupOf(e,name){const rows=((DATA.rosters||{})[e.id]||[]).filter(r=>r.status!=='removed');const hit=rows.find(r=>String(((r.all_fields||{})['助教姓名'])||'').includes(name));if(hit)return hit.group;return name==='叶萍'?'叶萍组':''}
+function taGroupOf(e,name){const rows=((DATA.rosters||{})[e.id]||[]).filter(r=>r.status!=='removed');const hit=rows.find(r=>String(((r.all_fields||{})['助教姓名'])||'').includes(name));if(hit)return hit.group;return name==='管理员'?'管理员组':''}
 function taDays(){const name=taSelfName(),evs=taEventsOf(name).map(e=>String(e.date||'')).filter(Boolean).sort();if(!evs.length)return null;const first=new Date(evs[0]+'T00:00:00');if(isNaN(first))return null;return Math.max(0,Math.floor((Date.now()-first.getTime())/86400000))}
 function kpiBlocks(){const name=taSelfName(),evs=taEventsOf(name),roster=DATA.rosters||{},outcomes=Object.values(DATA.outcomes||{}),travel=DATA.travel||[];
   const rows=evs.map(e=>{const g=taGroupOf(e,name),list=(roster[e.id]||[]).filter(r=>r.status!=='removed'),mine=g?list.filter(r=>r.group===g):[],o=outcomes.find(x=>x.event_id===e.id&&x.group===g)||null,c=(e.counts||{}),cost=travel.filter(x=>x.event_id===e.id).reduce((n,x)=>n+(Number(x.price)||0),0);
@@ -1169,10 +1239,10 @@ function renderKpi(){const box=$('kpiPath');if(!box)return;const k=kpiBlocks(),r
   const pr=(typeof pointRows==='function')?pointRows():[],counted=pr.filter(r=>['已计分','已颁奖','已产生'].includes(r.status)).reduce((n,r)=>n+r.points,0),pending=pr.filter(r=>r.status==='待确认').reduce((n,r)=>n+r.points,0);
   if($('kpiPoints'))$('kpiPoints').innerHTML=`<div class="notice">当前累计计分 <b>${counted}</b> 分${pending?`，另有 ${pending} 分待确认`:'，暂无待确认项'}。计分明细在「数据总览 · 助教计分累计」里逐条登记。</div>`+(pr.length?`<div class="table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th>得分行为</th><th>场次</th><th class="num">分值</th><th>状态</th></tr></thead><tbody>${pr.map(r=>`<tr><td>${esc(r.action)}</td><td>${r.event?esc(eventLabel(r.event)):'未关联场次'}</td><td class="num">${(r.status==='已作废'||r.status==='未产生')?0:(r.points>0?'+'+r.points:r.points)}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted" style="margin-top:8px">还没有计分记录。</div>');
   renderDuty();
-  if($('kpiRule'))$('kpiRule').innerHTML='<p>· 参与场次：场次名单里「助教」或「讲师」包含你姓名的场次。</p><p>· 带组学员：该场次名册里你负责组的在册人数；「官方口径」取场次统计里的叶萍组人数，两者不一致时以官方口径对外。</p><p>· 组内获奖：该场次培训成果里你所在组「个人榜」入榜且填了姓名的人数。</p><p>· 该场费用：关联到该场次、且记在出行行程里的实付合计。</p><p>· 计分：单场最佳助教（团队冠军组）为自动项 10 分；其余手工项按项目组口径逐条登记，状态为「待确认」的不计入累计。</p><p>· 成长路径天数：从第一次线下活动助教日期起算，满 30 天获得讲师面试机会。</p><p>· 投入产出 ROI：投入＝该场关联到出行行程的实付合计；结果分＝带组学员 ×1 ＋ 组内获奖 ×3 ＋ 该场成果记录 ×2 ＋ 团队冠军 ×3 ＋ 单场最佳助教 ×2。投入占比与产出占比都是相对你自己的所有场次算百分比，两者相差在 ±5 个百分点内视为正比，绿色长出 5 个点以上为产出高于投入，低 5 个点以上为产出偏低。</p>';
+  if($('kpiRule'))$('kpiRule').innerHTML='<p>· 参与场次：场次名单里「助教」或「讲师」包含你姓名的场次。</p><p>· 带组学员：该场次名册里你负责组的在册人数；「官方口径」取场次统计里的管理员组人数，两者不一致时以官方口径对外。</p><p>· 组内获奖：该场次培训成果里你所在组「个人榜」入榜且填了姓名的人数。</p><p>· 该场费用：关联到该场次、且记在出行行程里的实付合计。</p><p>· 计分：单场最佳助教（团队冠军组）为自动项 10 分；其余手工项按项目组口径逐条登记，状态为「待确认」的不计入累计。</p><p>· 成长路径天数：从第一次线下活动助教日期起算，满 30 天获得讲师面试机会。</p><p>· 投入产出 ROI：投入＝该场关联到出行行程的实付合计；结果分＝带组学员 ×1 ＋ 组内获奖 ×3 ＋ 该场成果记录 ×2 ＋ 团队冠军 ×3 ＋ 单场最佳助教 ×2。投入占比与产出占比都是相对你自己的所有场次算百分比，两者相差在 ±5 个百分点内视为正比，绿色长出 5 个点以上为产出高于投入，低 5 个点以上为产出偏低。</p>';
 }
 function renderDashboard(){const events=DATA.events||[],evSorted=[...events].sort((a,b)=>String((a.date||'')+' '+(a.time||'')).localeCompare(String((b.date||'')+' '+(b.time||'')))),travel=DATA.travel||[],outcomes=Object.values(DATA.outcomes||{}),totalCost=travel.reduce((n,x)=>n+(Number(x.price)||0),0),awardCount=outcomes.reduce((n,x)=>n+(x.personal_rankings||[]).filter(p=>p.name).length,0);$('dashEvents').textContent=events.length;$('dashCost').textContent='¥'+totalCost.toFixed(2);$('dashAwards').textContent=awardCount;
-  $('eventMetrics').innerHTML=(events.length?`<div class="table-wrap"><table class="table wide"><thead><tr><th class="num">序号</th><th>场次</th><th>全场学员</th><th>组数</th><th>助教</th><th>讲师</th><th>叶萍组应到</th><th>上午实到</th><th>下午到场</th><th>下午本组协作</th><th>优秀学员总名额</th><th>叶萍组获奖</th><th>占优秀学员奖</th><th>个人最高分</th><th>团队最高分</th><th>单场最佳助教</th><th>关联费用</th></tr></thead><tbody>${evSorted.map((e,i)=>{const rows=(DATA.rosters?.[e.id]||[]).filter(r=>r.status!=='removed'),c=e.counts||{},stu=Number(c.student_total)||rows.length,ye=Number(c.ye_ping_group)||rows.length,awardTotal=Number(c.excellent_student_award_total)||0,aw=outcomes.filter(x=>x.event_id===e.id).reduce((n,x)=>n+(x.personal_rankings||[]).filter(p=>p.name).length,0),pct=awardTotal?aw/awardTotal*100:0,cost=travel.filter(x=>x.event_id===e.id).reduce((n,x)=>n+(Number(x.price)||0),0);return `<tr><td class="num">${i+1}</td><td class="evt">${esc(eventLabel(e))}${c.counting_note?`<br><span class="muted">${esc(c.counting_note)}</span>`:''}</td><td>${stu}</td><td>${Number(c.group_total)||0}</td><td>${Number(c.assistant_total)||e.assistants?.length||0}</td><td>${Number(c.teacher_total)||e.teachers?.length||0}</td><td>${ye}</td><td>${Number(c.ye_ping_morning_attended)||0}</td><td>${Number(c.ye_ping_afternoon_present)||0}</td><td>${Number(c.ye_ping_afternoon_collaboration)||0}</td><td>${awardTotal||'—'}</td><td>${aw}</td><td>${awardTotal?pct.toFixed(1)+'%':'—'}</td>${scoreCells(e)}<td>¥${cost.toFixed(2)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">暂无场次数据</div>')+(events.length?'<div class="notice ok" style="margin-top:10px">'+esc(SCORE_RULE)+'</div>':'');
+  $('eventMetrics').innerHTML=(events.length?`<div class="table-wrap"><table class="table wide"><thead><tr><th class="num">序号</th><th>场次</th><th>班种</th><th>全场学员</th><th>组数</th><th>助教</th><th>讲师</th><th>管理员组应到</th><th>上午实到</th><th>下午到场</th><th>下午本组协作</th><th>优秀学员总名额</th><th>管理员组获奖</th><th>占优秀学员奖</th><th>个人最高分</th><th>团队最高分</th><th>单场最佳助教</th><th>关联费用</th></tr></thead><tbody>${evSorted.map((e,i)=>{const rows=(DATA.rosters?.[e.id]||[]).filter(r=>r.status!=='removed'),c=e.counts||{},stu=Number(c.student_total)||rows.length,ye=Number(c.ye_ping_group)||rows.length,awardTotal=Number(c.excellent_student_award_total)||0,aw=outcomes.filter(x=>x.event_id===e.id).reduce((n,x)=>n+(x.personal_rankings||[]).filter(p=>p.name).length,0),pct=awardTotal?aw/awardTotal*100:0,cost=travel.filter(x=>x.event_id===e.id).reduce((n,x)=>n+(Number(x.price)||0),0);return `<tr><td class="num">${i+1}</td><td class="evt">${esc(eventLabel(e))}${c.counting_note?`<br><span class="muted">${esc(c.counting_note)}</span>`:''}</td><td>${(typeof wbTypeBadge==='function'?wbTypeBadge(e):'')||'待定'}</td><td>${stu}</td><td>${Number(c.group_total)||0}</td><td>${Number(c.assistant_total)||e.assistants?.length||0}</td><td>${Number(c.teacher_total)||e.teachers?.length||0}</td><td>${ye}</td><td>${Number(c.ye_ping_morning_attended)||0}</td><td>${Number(c.ye_ping_afternoon_present)||0}</td><td>${Number(c.ye_ping_afternoon_collaboration)||0}</td><td>${awardTotal||'—'}</td><td>${aw}</td><td>${awardTotal?pct.toFixed(1)+'%':'—'}</td>${scoreCells(e)}<td>¥${cost.toFixed(2)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">暂无场次数据</div>')+(events.length?'<div class="notice ok" style="margin-top:10px">'+esc(SCORE_RULE)+'</div>':'');
   const typeNames=catName(),types={},nfCnt={},nfAmt={};travel.forEach(x=>{const k=catKey(x.type);types[k]=(types[k]||0)+1;if(x.non_fde){nfCnt[k]=(nfCnt[k]||0)+1;nfAmt[k]=(nfAmt[k]||0)+(Number(x.price)||0)}});const count=travel.length||1;$('travelShare').innerHTML=Object.entries(types).map(([k,v])=>`<div class="metric-line"><span><b>${esc(typeNames[k]||k)}</b><em>${v} 次 · ${(v/count*100).toFixed(1)}%</em></span><div class="bar"><i style="width:${v/count*100}%"></i></div></div>${nfCnt[k]?`<div class="muted" style="font-size:11.5px;margin:-6px 0 10px">其中非 FDE 行程 ${nfCnt[k]} 次 · ¥${nfAmt[k].toFixed(2)}</div>`:''}`).join('')||'<div class="empty">暂无出行数据</div>';
   const costs={},nfCost={};travel.forEach(x=>{const k=catKey(x.type);costs[k]=(costs[k]||0)+(Number(x.price)||0);if(x.non_fde)nfCost[k]=(nfCost[k]||0)+(Number(x.price)||0)});$('costShare').innerHTML=Object.entries(costs).map(([k,v])=>`<div class="metric-line"><span><b>${esc(typeNames[k]||k)}</b><em>¥${v.toFixed(2)} · ${totalCost?(v/totalCost*100).toFixed(1):'0.0'}%</em></span><div class="bar"><i style="width:${totalCost?v/totalCost*100:0}%"></i></div></div>${nfCost[k]?`<div class="muted" style="font-size:11.5px;margin:-6px 0 10px">其中非 FDE ¥${nfCost[k].toFixed(2)}</div>`:''}`).join('')||'<div class="empty">暂无费用数据</div>';
   const perEvent={};travel.forEach(x=>{const k=x.event_id||'';const g=perEvent[k]||(perEvent[k]={total:0,types:{}});const v=Number(x.price)||0;g.total+=v;const ck=catKey(x.type);g.types[ck]=(g.types[ck]||0)+v});
@@ -1208,7 +1278,7 @@ function renderFdeScores(){const box=$('fdeScoreList');if(!box)return;const eid=
 box.innerHTML=`<div class="notice ok" style="margin-top:8px">应录 ${rosterN} 人 · 已录 ${all.length} 人${g?` · 只看 ${esc(g)}`:''}${all.length<rosterN?` · 还有 ${rosterN-all.length} 人没录`:''}</div>`+(rows.length?`<div class="table-wrap"><table class="table"><thead><tr><th class="num">名次</th><th>姓名</th><th>组别</th><th class="num">FDE 测试分</th><th>录入时间</th><th></th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td class="num">${i+1}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.group||'—')}</td><td class="num"><b>${esc(x.score)}</b></td><td class="muted">${esc(String(x.at||'').slice(0,16).replace('T',' '))}</td><td><button class="btn secondary" data-fde-edit="${esc(x.username)}" style="padding:2px 8px">改分</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">还没有学员录入 FDE 测试分</div>')}
 function buildRanks(){$('personalRanks').innerHTML=[0,1,2,3,4].map(i=>rankRowHtml(i)).join('');refreshRankOptions()}
 function applyGuestView(){if(!((DATA||{}).mode==="guest"||asRole()==="guest"))return;const sp=document.getElementById("page-student");if(sp){sp.classList.remove("on");sp.style.display="none"}showPage("roles")}
-function applyAssistantRO(){const u=(DATA||{}).user||{};if(!(u.assistant&&!u.manager))return;const scope=document.querySelectorAll(".manager-only button,.manager-only input,.manager-only select,.manager-only textarea");scope.forEach(el=>{if(el.type==="hidden")return;if(el.id==="masterReload")return;el.disabled=true;el.title="同事助教为只读：本组数据可看，修改请找叶萍"});const mt=document.getElementById("masterTab");if(mt)mt.style.display="none"}
+function applyAssistantRO(){const u=(DATA||{}).user||{};if(!(u.assistant&&!u.manager))return;const scope=document.querySelectorAll(".manager-only button,.manager-only input,.manager-only select,.manager-only textarea");scope.forEach(el=>{if(el.type==="hidden")return;if(el.id==="masterReload")return;el.disabled=true;el.title="同事助教为只读：本组数据可看，修改请找管理员"});const mt=document.getElementById("masterTab");if(mt)mt.style.display="none"}
 async function load(){try{DATA=await req(apiUrl());$('alert').innerHTML='';render();buildRanks();applyAssistantRO();applyGuestView()}catch(e){const msg=String((e&&e.message)||"");const needLogin=/登录|401|未登录|会话|session|凭证/i.test(msg);$('alert').innerHTML=`<div class="notice danger">${needLogin?"登录状态已失效，请重新登录。":"数据暂时没取到，请点右上角「刷新」重试。"}<a href="/account/?next=%2Ffde-submit%2Fta%2F">前往登录</a></div>`;const ub=$('userBox');if(ub)ub.textContent="未登录"}}
 function dropRow(x,withLink){const t=(x.at||'').replace('T',' ').slice(0,16);return `<div class="metric-line"><span><b>${esc(x.title||x.original_name||'')}</b><em>${esc(x.by||'')}${x.by_role?'（'+esc(x.by_role)+'）':''} · ${esc(t)}${x.target?' · '+esc(x.target):''}${x.note?' · '+esc(x.note):''}</em></span>${withLink?`<a class="btn secondary" href="${API}/resource?id=${encodeURIComponent(x.id)}">下载</a>`:`<button class="btn secondary" data-relay="${esc(x.id)}">取件码</button>`}</div>`}
 function relayShow(title,url){const box=$('relayOut');if(!box)return;const abs=location.origin+url;box.innerHTML=`<div class="notice ok" style="margin-top:10px"><b>${esc(title)}</b><div style="margin-top:6px;font-size:12.5px;word-break:break-all">${esc(abs)}</div><div class="actions" style="margin-top:8px"><button class="btn soft" id="relayCopy">复制链接</button><a class="btn secondary" href="${esc(abs)}" target="_blank">打开看看</a></div><div class="muted" style="margin-top:6px;font-size:12px">把这个链接发到班级群或小仁同学里，对方点开就能直接下载/上传，不需要登录工作台。</div></div>`;$('relayCopy').onclick=async()=>{try{await navigator.clipboard.writeText(abs)}catch(e){}toast('链接已复制')}}
@@ -1272,7 +1342,7 @@ function viewImage(id,title){if(!id)return;const u=API+'/resource?id='+encodeURI
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view-resource]');if(b){e.preventDefault();viewImage(b.dataset.viewResource,b.dataset.title)}});
 $('imgClose').onclick=()=>$('imgOverlay').classList.remove('on');
 $('imgOverlay').onclick=e=>{if(e.target.id==='imgOverlay')$('imgOverlay').classList.remove('on')};
-function syncScoreForm(){const sel=$('scoreEvent');if(!sel)return;const e=(DATA.events||[]).find(x=>x.id===sel.value)||{};const s=e.scores||{},p=s.personal||{},t=s.team||{},b=s.best_ta||{};$('personalTopName').value=p.name||'';$('personalTopScore').value=p.score||'';$('personalTopGroup').value=p.group||'';$('teamTopGroup').value=t.group||'';$('teamTopScore').value=t.score||'';$('teamTopRank').value=t.rank||(t.qualified===false?'':'冠军');$('bestTaName').value=b.name||((t.rank==='亚军'||t.rank==='季军'||t.qualified===false)?'':(isYePingGroup(e,t.group)?'叶萍':''));$('bestTaStatus').value=b.status||'待问卷评分确认';syncRankFields();$('scoreSummary').innerHTML=scoreNotice(e)}
+function syncScoreForm(){const sel=$('scoreEvent');if(!sel)return;const e=(DATA.events||[]).find(x=>x.id===sel.value)||{};const s=e.scores||{},p=s.personal||{},t=s.team||{},b=s.best_ta||{};$('personalTopName').value=p.name||'';$('personalTopScore').value=p.score||'';$('personalTopGroup').value=p.group||'';$('teamTopGroup').value=t.group||'';$('teamTopScore').value=t.score||'';$('teamTopRank').value=t.rank||(t.qualified===false?'':'冠军');$('bestTaName').value=b.name||((t.rank==='亚军'||t.rank==='季军'||t.qualified===false)?'':(isYePingGroup(e,t.group)?'管理员':''));$('bestTaStatus').value=b.status||'待问卷评分确认';syncRankFields();$('scoreSummary').innerHTML=scoreNotice(e)}
 $('guideBtn').onclick=()=>window.open('/account/?guide=1','_blank');
 $('switchUser').onclick=async()=>{if(!confirm('退出当前账号，换另一个账号登录？'))return;const b=$('switchUser');b.disabled=true;b.textContent='切换中…';try{sessionStorage.removeItem('fde_as')}catch(e){}try{await fetch('/api/org/logout',{method:'POST',credentials:'same-origin'})}catch(e){}location.href='/account/?next=%2Ffde-submit%2Fta%2F'};
 $('refreshBtn').onclick=async()=>{const b=$('refreshBtn');b.disabled=true;b.textContent='刷新中…';try{await load();toast('已刷新最新数据')}catch(e){toast('刷新失败：'+(e.message||'网络异常'))}finally{b.disabled=false;b.textContent='刷新'}};
@@ -1860,7 +1930,7 @@ load();
     var ag=parseAgenda(ev);
     $('wbTitle').textContent=(ev.title||'本场进程');
     $('wbSub').innerHTML=
-      '<span>'+esc(ev.date||'')+'</span>'+
+      ((window.wbTypeBadge)?wbTypeBadge(ev,true):'')+'<span>'+esc(ev.date||'')+'</span>'+
       '<span>'+esc(ev.time||'')+'</span>'+
       '<span>'+esc(ev.city||'')+'·'+esc(ev.address||'')+'</span>'+
       '<span>'+(ev.assistants&&ev.assistants.length?'助教 '+esc(ev.assistants.join('/'))+'':'')+'</span>';
@@ -2136,7 +2206,7 @@ load();
     var r=meInRoster(ev); if(!r) return '';
     var f=r.all_fields||{};
     var rows=[['姓名',r.name],['账号',r.username],['企业',r.company],
-      ['应到',yn(f['应到'])],['上午实到',yn(f['上午实到'])],['下午叶萍组协作',yn(f['下午叶萍组协作'])],
+      ['应到',yn(f['应到'])],['上午实到',yn(f['上午实到'])],['下午管理员组协作',yn(f['下午管理员组协作'])],
       ['临场变更',f['临场变更']],['分组',r.group||((usr()&&usr().assignment&&usr().assignment.group)||'')]];
     var kv=rows.filter(function(x){return x[1]!==undefined&&x[1]!==null&&String(x[1]).trim()!=='';})
       .map(function(x){return '<span class="k">'+esc(x[0])+'</span><span class="v">'+esc(x[1])+'</span>';}).join('');
@@ -2189,7 +2259,7 @@ load();
         html+='<details class="wbs-ev"'+(isOpen?' open':'')+'><summary>'+
           '<span class="caret">▶</span>'+
           '<span class="d">'+esc(String(ev.date||'').slice(5))+'</span>'+
-          '<span class="t"><b>'+esc(ev.title||'未命名场次')+'<span class="wbs-tag '+st.k+'">'+st.txt+'</span>'+(meInRoster(ev)?'<span class="wbs-tag star">★ 已参加</span>':'')+'</b>'+
+          '<span class="t"><b>'+((window.wbTypeBadge)?wbTypeBadge(ev):'')+esc(ev.title||'未命名场次')+'<span class="wbs-tag '+st.k+'">'+st.txt+'</span>'+(meInRoster(ev)?'<span class="wbs-tag star">★ 已参加</span>':'')+'</b>'+
           '<span>'+esc(ev.time||'')+' · '+esc(ev.city||'')+' · '+esc(ev.address||'')+
           ((ev.teachers&&ev.teachers.length)?' · 讲师 '+esc(ev.teachers.join('/')):'')+
           ((ev.assistants&&ev.assistants.length)?' · 助教 '+esc(ev.assistants.join('/')):'')+'</span></span>'+
@@ -2278,5 +2348,623 @@ load();
 </script>
 <!-- WB-SCHED:END -->
 
+<!-- WB-TYPE:BEGIN -->
+<style>
+.wb-ty{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:4px;
+  font-style:normal;font-size:11px;font-weight:800;line-height:1;color:#fff;margin-right:6px;
+  vertical-align:1px;letter-spacing:0;flex:0 0 auto}
+.wb-ty.agile{background:#0f9f6e}
+.wb-ty.deep{background:#6f42c1}
+.wb-ty.lg{width:20px;height:20px;font-size:12px;border-radius:5px}
+.wb-ty-txt{font-size:24px;font-weight:800;letter-spacing:8px;color:#0f9f6e}
+</style>
+<script>
+window.wbClassType=function(e){
+  if(!e) return '';
+  var t=String(e.class_type||'').toLowerCase();
+  if(t==='agile'||t==='deep') return t;
+  var d=parseInt(e.days,10);
+  if(d===1) return 'agile';
+  if(d>=2) return 'deep';
+  return '';
+};
+window.wbTypeBadge=function(e,big){
+  var t=window.wbClassType(e); if(!t) return '';
+  var tip = t==='agile' ? '敏捷班 · 1 天' : '深度班 · 2 天';
+  return '<i class="wb-ty '+t+(big?' lg':'')+'" title="'+tip+'">'+(t==='agile'?'敏':'深')+'</i>';
+};
+</script>
+<!-- WB-TYPE:END -->
+<!-- WB-SEC:BEGIN -->
+<style>
+#page-security{padding:4px 0 30px}
+.sec-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.sec-head h2{margin:0;font-size:17px;color:#1d2742}
+.sec-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 14px}
+.sec-stat{background:#fff;border:1px solid #e8ecf4;border-radius:12px;padding:12px 16px}
+.sec-stat b{display:block;font-size:22px;color:#1a2b52;line-height:1.2}
+.sec-stat span{font-size:12px;color:#8b96ac}
+.sec-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.sec-bar input[type=text]{border:1px solid #dde3ee;border-radius:9px;padding:8px 11px;font-size:13px;min-width:180px;font-family:inherit}
+.sec-bar label{font-size:13px;color:#4b5773;display:flex;gap:6px;align-items:center}
+#secTable{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e8ecf4;border-radius:12px;overflow:hidden;font-size:13px}
+#secTable th,#secTable td{padding:10px 12px;border-bottom:1px solid #eef1f6;text-align:left}
+#secTable th{background:#f7f9fd;color:#5a6785;font-weight:700;font-size:12px}
+#secTable tr:last-child td{border-bottom:0}
+#secTable .ip{font-family:Consolas,Menlo,monospace;font-weight:700;color:#1a2b52}
+.sec-on{display:inline-flex;align-items:center;gap:5px;color:#0f9f6e;font-weight:700;font-size:12px}
+.sec-off{color:#98a2b8;font-size:12px}
+.sec-dot{width:7px;height:7px;border-radius:50%;background:#0f9f6e;display:inline-block}
+@media (max-width:720px){#secTable th:nth-child(7),#secTable td:nth-child(7){display:none}}
+</style>
+<section class="page" id="page-security">
+  <div class="sec-head"><h2>登录与安全</h2>
+    <div class="muted" id="secTip">每条登录都留时间、IP 与设备；管理员看全部，其他人只看自己。</div>
+  </div>
+  <div class="sec-stats">
+    <div class="sec-stat"><b id="secTotal">–</b><span>当前显示条数</span></div>
+    <div class="sec-stat"><b id="secOnline">–</b><span>会话仍在线</span></div>
+    <div class="sec-stat"><b id="secIps">–</b><span>不同 IP</span></div>
+    <div class="sec-stat"><b id="secNow" style="font-size:15px">–</b><span>服务器当前时间</span></div>
+  </div>
+  <div class="sec-bar">
+    <input type="text" id="secUser" placeholder="按账号或姓名筛选">
+    <label><input type="checkbox" id="secOnlyOnline"> 只看在线</label>
+    <button class="btn soft" id="secRefresh" type="button">刷新</button>
+  </div>
+  <div style="overflow-x:auto">
+  <table id="secTable"><thead><tr><th>登录时间</th><th>账号</th><th>姓名</th><th>IP</th><th>设备</th><th>状态</th><th>有效期至</th></tr></thead><tbody id="secRows"></tbody></table>
+  </div>
+</section>
+<script>
+(function(){
+  var last=null, loaded=false;
+  function $(id){return document.getElementById(id)}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function render(){
+    var d=last||{}, rows=(d.rows||[]).slice();
+    var only=$('secOnlyOnline').checked, who=$('secUser').value.trim().toLowerCase();
+    rows=rows.filter(function(r){
+      if(only&&!r.online) return false;
+      if(who){
+        var a=String(r.username||'').toLowerCase(), b=String(r.display_name||'').toLowerCase();
+        if(a.indexOf(who)<0&&b.indexOf(who)<0) return false;
+      }
+      return true;
+    });
+    $('secTotal').textContent=rows.length;
+    $('secOnline').textContent=(d.rows||[]).filter(function(r){return r.online}).length;
+    $('secNow').textContent=d.now||'–';
+    var ips={}; (d.rows||[]).forEach(function(r){if(r.ip) ips[r.ip]=1});
+    $('secIps').textContent=Object.keys(ips).length;
+    $('secRows').innerHTML=rows.length?rows.map(function(r){
+      return '<tr><td>'+esc(r.created_at)+'</td><td>'+esc(r.username||'游客')+'</td><td>'+esc(r.display_name||'')+'</td>'+
+        '<td class="ip">'+esc(r.ip||'—')+'</td><td>'+esc(r.device||'')+'</td>'+
+        '<td>'+(r.online?'<span class="sec-on"><i class="sec-dot"></i>在线</span>':'<span class="sec-off">已结束</span>')+'</td>'+
+        '<td class="sec-off">'+esc(r.expires_at||'')+'</td></tr>';
+    }).join(''):'<tr><td colspan="7" class="empty">没有匹配的登录记录</td></tr>';
+  }
+  function load(){
+    $('secRows').innerHTML='<tr><td colspan="7" class="empty">读取中…</td></tr>';
+    fetch('/api/org/login-history?limit=120',{credentials:'same-origin'}).then(function(r){return r.json()})
+      .then(function(d){
+        if(!d||d.ok===false){
+          $('secRows').innerHTML='<tr><td colspan="7" class="empty">'+esc((d&&d.msg)||'读取失败')+'</td></tr>';
+          return;
+        }
+        last=d; loaded=true; render();
+      }).catch(function(){$('secRows').innerHTML='<tr><td colspan="7" class="empty">读取失败，请点刷新重试</td></tr>'});
+  }
+  function mount(){
+    var page=$('page-security');
+    if(!page) return;
+    var main=document.querySelector('main.shell');
+    if(main&&page.parentNode!==main) main.appendChild(page);
+    if(!page.dataset.mounted){
+      page.dataset.mounted='1';
+      $('secRefresh').onclick=load;
+      $('secUser').oninput=render;
+      $('secOnlyOnline').onchange=render;
+    }
+    var tabs=$('tabs');
+    if(tabs&&!tabs.querySelector('[data-page="security"]')){
+      var b=document.createElement('button');
+      b.className='tab manager-only'; b.dataset.page='security'; b.textContent='登录与安全';
+      b.onclick=function(){ showPage('security'); if(!loaded) load(); };
+      var mod=tabs.querySelector('[data-page="modules"]');
+      if(mod) tabs.insertBefore(b,mod); else tabs.appendChild(b);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+  setTimeout(mount,300);
+  window.wbSecurityReload=load;
+})();
+</script>
+<!-- WB-SEC:END -->
+<style>
+.wb-r8-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.wb-r8-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:760px){.wb-r8-kpi{grid-template-columns:repeat(2,1fr)}}
+.wb-r8-k{background:#fbfcff;border:1px solid #e8ecf6;border-radius:12px;padding:10px 12px}
+.wb-r8-k b{display:block;font-size:22px;line-height:1.2}
+.wb-r8-k span{font-size:12px;color:#667085}
+.wb-r8-f{font-size:12px;color:#667085;line-height:1.8}
+.wb-r8-f b{color:#101828;font-size:13px}
+.wb-r8-row td{vertical-align:top}
+</style>
+<!-- WB-R7:BEGIN -->
+<style>
+.wb-r7-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.wb-r7-3{grid-template-columns:1fr}}
+.wb-r7-b{border-radius:12px;padding:12px 14px;background:#fbfcff;border:1px solid #e8ecf6;border-left-width:4px}
+.wb-r7-b .n{font-size:26px;font-weight:800;line-height:1.1}
+.wb-r7-b .l{font-size:12px;color:#667085;margin-bottom:4px}
+.wb-r7-b .s{font-size:12px;color:#667085;margin-top:6px;line-height:1.7}
+.wb-r7-edit{display:none;margin:0 0 10px;padding:10px 12px;border:1px dashed #c9d8ff;border-radius:10px;background:#f7faff;font-size:13px}
+.wb-r7-edit input{width:110px;padding:6px 8px;border:1px solid #e4e7ec;border-radius:8px;margin:0 6px}
+#dropNewBar b{color:#0b7a4d}
+</style>
+
+<script>
+(function(){
+  var G={groups:null,last:0,busy:false};
+  function el(i){return document.getElementById(i)}
+  window.WB_BASE_TITLE=document.title.replace(/^\(\d+\)\s*/,'');
+  function cst(s){
+    if(!s) return '';
+    s=String(s);
+    if(/[Zz]$/.test(s)||/[+-]\d{2}:?\d{2}$/.test(s)){
+      var d=new Date(s);
+      if(!isNaN(d.getTime())){
+        var t=new Date(d.getTime()+8*3600000),p=function(n){return (n<10?'0':'')+n};
+        return t.getUTCFullYear()+'-'+p(t.getUTCMonth()+1)+'-'+p(t.getUTCDate())+' '+p(t.getUTCHours())+':'+p(t.getUTCMinutes());
+      }
+    }
+    return s.replace('T',' ').slice(0,16);
+  }
+  window.wbCST=cst;
+  function titleBadge(n){document.title=(n?('('+n+') '):'')+window.WB_BASE_TITLE}
+
+  /* ---------- 收件箱：自动刷新 + 到件提醒 ---------- */
+  var SEEN='wb_drop_seen_v1';
+  function loadSeen(){try{return new Set(JSON.parse(localStorage.getItem(SEEN)||'[]'))}catch(e){return new Set()}}
+  function saveSeen(s){try{localStorage.setItem(SEEN,JSON.stringify(Array.from(s).slice(-400)))}catch(e){}}
+  function rowHtml(x,withLink){
+    var who=esc(x.by||'未署名')+(x.by_role?'（'+esc(x.by_role)+'）':'');
+    var meta=[esc(cst(x.at))];
+    if(x.ip) meta.push('IP '+esc(x.ip));
+    if(x.channel) meta.push(esc(x.channel));
+    if(x.target) meta.push(esc(x.target));
+    if(x.note) meta.push(esc(x.note));
+    return '<div class="metric-line"><span><b>'+esc(x.title||x.original_name||'')+'</b>'
+      +'<em>'+who+' · '+meta.join(' · ')+'</em></span>'
+      +(withLink?'<a class="btn secondary" href="'+API+'/resource?id='+encodeURIComponent(x.id)+'">下载</a>'
+                :'<button class="btn secondary" data-relay="'+esc(x.id)+'">取件码</button>')+'</div>';
+  }
+
+  /* ---------- 站内提示音 ---------- */
+  var SND='wb_drop_sound_v1';
+  function soundOn(){try{return localStorage.getItem(SND)!=='0'}catch(e){return true}}
+  function ding(){
+    if(!soundOn()) return;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      G.ac=G.ac||new AC();
+      var ac=G.ac, now=ac.currentTime;
+      [[880,0],[1320,0.16]].forEach(function(p){
+        var o=ac.createOscillator(), g=ac.createGain();
+        o.type='sine'; o.frequency.value=p[0];
+        g.gain.setValueAtTime(0.0001, now+p[1]);
+        g.gain.exponentialRampToValueAtTime(0.28, now+p[1]+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now+p[1]+0.16);
+        o.connect(g); g.connect(ac.destination);
+        o.start(now+p[1]); o.stop(now+p[1]+0.18);
+      });
+    }catch(e){}
+  }
+  window.wbDing=ding;
+  function sndBtn(){
+    var b=el('dropSoundBtn'); if(!b) return;
+    b.textContent=(soundOn()?'🔔 提示音：开':'🔕 提示音：关');
+    b.onclick=function(){
+      try{localStorage.setItem(SND, soundOn()?'0':'1')}catch(e){}
+      if(soundOn()) ding();
+      sndBtn();
+    };
+  }
+  renderDrops=async function(opt){
+    opt=opt||{};
+    var box=el('dropReceived'); if(!box) return;
+    try{
+      var d=await req(API+'/drops'),rc=d.received||[],sn=d.sent||[];
+      var sb=el('dropSend'); if(sb) sb.style.display=d.can_send?'':'none';
+      box.innerHTML=rc.length?rc.map(function(x){return rowHtml(x,true)}).join(''):'<div class="empty">还没有收到文件</div>';
+      var sw=el('dropSentWrap');
+      if(sw){
+        sw.innerHTML=sn.length?'<div class="muted" style="font-size:12px;margin-bottom:6px">我发出的</div>'+sn.map(function(x){return rowHtml(x,false)}).join(''):'';
+        Array.prototype.forEach.call(sw.querySelectorAll('[data-relay]'),function(b){
+          b.onclick=function(){makeRelay('out',b.getAttribute('data-relay'),'')};
+        });
+      }
+      var seen=loadSeen(),fresh=[],first=!localStorage.getItem(SEEN);
+      rc.forEach(function(x){if(!seen.has(x.id)) fresh.push(x); seen.add(x.id)});
+      saveSeen(seen);
+      var bar=el('dropNewBar');
+      if(bar){
+        if(fresh.length&&!first){
+          bar.style.display='';
+          bar.innerHTML='<b>● 新到 '+fresh.length+' 份文件</b>：'+fresh.map(function(x){return esc(x.title||'')+'（'+esc(x.by||'未署名')+(x.ip?(' / IP '+esc(x.ip)):'')+' / '+esc(cst(x.at))+'）'}).join('、')
+            +' <button class="btn soft" id="dropNewOk" style="padding:4px 10px;margin-left:6px">我看到了</button>';
+          var ok=el('dropNewOk'); if(ok) ok.onclick=function(){bar.style.display='none';titleBadge(0)};
+          if(!opt.silent) toast('收到 '+fresh.length+' 份新文件');
+          if(!G.wasFresh || G.wasFresh!==fresh.map(function(x){return x.id}).join(',')){
+            G.wasFresh=fresh.map(function(x){return x.id}).join(',');
+            ding();
+          }
+          titleBadge(fresh.length);
+        }else if(!fresh.length){bar.style.display='none';titleBadge(0)}
+      }
+      var at=el('dropPollAt');
+      if(at) at.textContent='最近检查 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+' · 每 20 秒自动刷新';
+    }catch(e){box.innerHTML='<div class="muted">收发通道暂不可用</div>'}
+  };
+
+  /* ---------- 分组与建组 ---------- */
+  async function fetchGroups(force){
+    var now=Date.now();
+    if(!force&&G.groups&&now-G.last<6000) return G.groups;
+    var d=await req(API+'/groups'); G.groups=d; G.last=now; return d;
+  }
+  function classTxt(e){
+    var t=(typeof wbClassType==='function')?wbClassType(e):'';
+    return t==='agile'?'敏捷班':(t==='deep'?'深度班':(e&&e.class_label&&e.class_label!=='待定'?e.class_label:'班种待定'));
+  }
+  function countOf(e){
+    var c=e.counts||{},rows=(DATA&&DATA.rosters&&DATA.rosters[e.id])||[];
+    var stu=Number(c.student_total)||rows.filter(function(r){return r.status!=='removed'}).length||0;
+    return {stu:stu,grp:Number(c.group_total)||0,ta:Number(c.assistant_total)||(e.assistants||[]).length,
+            tr:Number(c.teacher_total)||(e.teachers||[]).length};
+  }
+  function renderClassStats(){
+    var box=el('classStats'); if(!box) return;
+    var evs=(DATA&&DATA.events)||[], buckets={agile:null,deep:null,none:null},cost={};
+    (DATA&&DATA.travel||[]).forEach(function(x){cost[x.event_id]=(cost[x.event_id]||0)+(Number(x.price)||0)});
+    function mk(tag,label,color){return {tag:tag,label:label,color:color,n:0,stu:0,grp:0,ta:0,tr:0,cost:0}}
+    buckets.agile=mk('敏','敏捷班 · 1 天','#0f9f6e');
+    buckets.deep=mk('深','深度班 · 2 天','#6f42c1');
+    buckets.none=mk('?','班种待定','#98a2b3');
+    evs.forEach(function(e){
+      var t=(typeof wbClassType==='function')?wbClassType(e):'';
+      var b=buckets[t]||buckets.none,c=countOf(e);
+      b.n++;b.stu+=c.stu;b.grp+=c.grp;b.ta+=c.ta;b.tr+=c.tr;b.cost+=cost[e.id]||0;
+    });
+    box.innerHTML='<div class="wb-r7-3">'+['agile','deep','none'].map(function(k){
+      var b=buckets[k];
+      return '<div class="wb-r7-b" style="border-left-color:'+b.color+'"><div class="l">'+b.tag+' '+b.label+'</div>'
+        +'<div class="n" style="color:'+b.color+'">'+b.n+' <span style="font-size:13px;color:#667085">场</span></div>'
+        +'<div class="s">学员 '+b.stu+' 人次 · 组 '+b.grp+' 个<br>讲师 '+b.tr+' 人 · 助教 '+b.ta+' 人 · 费用 ¥'+b.cost.toFixed(2)+'</div></div>';
+    }).join('')+'</div>'
+    +'<div class="muted" style="font-size:12px;margin-top:8px">全量口径：按班种把所有场次（含其他人建的）一起汇总；1 天=敏捷班，2 天及以上=深度班，海报/通知里写明天数会自动判定，未写的在场次里手动设置。</div>';
+  }
+
+  function fillSelect(sel,events,keepVal){
+    if(!sel) return;
+    var sig=JSON.stringify(events.map(function(e){return [e.id,e.date,e.city,e.class_label]}));
+    if(sel.dataset.sig===sig) return;
+    var keep=keepVal||sel.value;
+    sel.innerHTML=(events||[]).map(function(e){
+      return '<option value="'+esc(e.id)+'">'+esc(String(e.date||'（待定）')+' '+String(e.city||'')+' · '+classTxt(e))+'</option>';
+    }).join('');
+    sel.dataset.sig=sig;
+    if(keep&&sel.querySelector('option[value="'+keep+'"]')) sel.value=keep;
+  }
+  function renderPings(d){
+    var box=el('grpPings'); if(!box) return;
+    var ps=d.pings||[];
+    if(!ps.length){box.innerHTML='<div class="empty">暂无抢组提醒</div>';return}
+    box.innerHTML=ps.map(function(p){
+      var btns='';
+      if(p.kind==='claim'){
+        btns='<button class="btn" data-ping="'+p.id+'" data-ans="yes">是，是我的</button> '
+            +'<button class="btn soft" data-ping="'+p.id+'" data-ans="no">否，不是我的</button>';
+      }else if(p.kind==='ask_change'){
+        btns='<input id="pc-'+p.id+'" placeholder="改成第几组" style="width:120px;display:inline-block;padding:6px 8px;border:1px solid #e4e7ec;border-radius:8px;margin-right:6px">'
+            +'<button class="btn" data-ping="'+p.id+'" data-ans="change">修改</button> '
+            +'<button class="btn soft" data-ping="'+p.id+'" data-ans="keep">保持不动</button>';
+      }else{
+        btns='<button class="btn soft" data-ping="'+p.id+'" data-ans="ack">知道了</button>';
+      }
+      return '<div class="notice '+(p.kind==='claim'?'warn':'ok')+'" style="margin-bottom:8px"><b>'+esc(p.text)+'</b>'
+        +'<div class="muted" style="font-size:12px">'+esc(cst(p.created_at))+(p.from_name?' · 来自 '+esc(p.from_name):'')+'</div>'
+        +'<div class="actions" style="margin-top:8px">'+btns+'</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ping]'),function(b){
+      b.onclick=async function(){
+        var pid=b.getAttribute('data-ping'),ans=b.getAttribute('data-ans'),body={ping_id:pid,answer:ans};
+        if(ans==='change'){
+          var inp=el('pc-'+pid),v=inp?String(inp.value||'').trim():'';
+          if(!v){toast('请填要改成的组号');return}
+          body.new_group_no=v;
+        }
+        b.disabled=true;
+        try{var r=await post('/group-answer',body);toast(r.msg||'已处理')}catch(e){toast(e.message||'处理失败')}
+        renderGroups();
+      };
+    });
+  }
+  function renderGroupTable(d){
+    var box=el('grpTable'); if(!box) return;
+    var rows=d.groups||[],me=d.me||{};
+    if(!rows.length){box.innerHTML='<div class="empty">这一场还没有人建组</div>';return}
+    box.innerHTML='<div class="table-wrap"><table class="table wide"><thead><tr><th>场次</th><th>组号</th><th>报名表姓名</th><th>群名</th><th>学员</th><th>状态</th><th>创建人</th><th>建组时间</th><th>操作</th></tr></thead><tbody>'
+      +rows.map(function(g){
+        var can=me.manager||g.created_by===me.username||g.assistant_username===me.username;
+        return '<tr><td>'+esc(g.event_label||'')+'</td><td><b>'+esc(g.group_label||'')+'</b></td>'
+          +'<td>'+esc(g.assistant_name||'')+'</td><td>'+esc(g.chat_name||'')+'</td>'
+          +'<td class="num">'+(g.student_count||0)+'</td><td>'+esc(g.status_label||'')+'</td>'
+          +'<td>'+esc(g.created_by_name||g.created_by||'')+'</td><td>'+esc(cst(g.created_at))+'</td>'
+          +'<td>'+(can?'<button class="btn soft" data-gset="'+g.id+'" data-glabel="'+esc(g.group_label||'')+'">排组</button> <button class="btn soft" data-gdel="'+g.id+'">撤销</button>':'—')+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+    Array.prototype.forEach.call(box.querySelectorAll('[data-gset]'),function(b){
+      b.onclick=function(){
+        var bar=el('grpEditBar'); if(!bar) return;
+        bar.style.display='';
+        el('grpEditId').value=b.getAttribute('data-gset');
+        el('grpEditWho').textContent=b.getAttribute('data-glabel')||'';
+        el('grpEditNo').value=''; el('grpEditNo').focus();
+      };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-gdel]'),function(b){
+      b.onclick=async function(){
+        if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='点一次确认撤销';setTimeout(function(){b.dataset.armed='';b.textContent='撤销'},4000);return}
+        b.disabled=true;
+        try{var r=await post('/group-delete',{group_id:b.getAttribute('data-gdel'),reason:'助教自行撤销'});toast(r.msg||'已撤销')}catch(e){toast(e.message||'撤销失败')}
+        renderGroups();
+      };
+    });
+  }
+  async function renderGroups(){
+    if(!el('grpTable')) return;
+    try{
+      var d=await fetchGroups(true);
+      fillSelect(el('grpEvent'),d.events||[]);
+      fillSelect(el('clsEvent'),d.events||[]);
+      renderPings(d); renderGroupTable(d);
+    }catch(e){
+      var box=el('grpTable'); if(box) box.innerHTML='<div class="muted">分组数据暂不可用：'+esc(e.message||'')+'</div>';
+    }
+  }
+  window.wbRenderGroups=renderGroups;
+
+  /* ---------- 交互 ---------- */
+  var createBtn=el('grpCreate');
+  if(createBtn) createBtn.onclick=async function(){
+    var eid=el('grpEvent')?el('grpEvent').value:'',no=el('grpNo')?el('grpNo').value.trim():'',
+        nm=el('grpName')?el('grpName').value.trim():'',chat=el('grpChat')?el('grpChat').value.trim():'',
+        note=el('grpNote')?el('grpNote').value.trim():'',unk=el('grpUnknown')?el('grpUnknown').checked:false,
+        box=el('grpMsg');
+    if(!eid){toast('请先选择场次');return}
+    if(!unk&&!no){toast('填一下组号；不确定就勾「先建群，组号后补」');return}
+    if(!nm){toast('请填官方助教报名表上的姓名');return}
+    createBtn.disabled=true;
+    try{
+      var r=await post('/group-create',{event_id:eid,group_no:unk?'':no,assistant_name:nm,chat_name:chat,note:note,unknown:unk});
+      if(box) box.innerHTML='<span style="color:#12a150">'+esc(r.msg||'已建组')+'</span>'+(r.event_reused?'（这一场已经存在，已并入同一场次）':'');
+      toast(r.msg||'已建组');
+      if(el('grpNo')) el('grpNo').value='';
+      if(el('grpChat')) el('grpChat').value='';
+      if(el('grpUnknown')) el('grpUnknown').checked=false;
+    }catch(e){
+      var m=String(e.message||'建组失败');
+      if(box) box.innerHTML='<span style="color:#e4572e">'+esc(m)+'</span>'+(/已创建/.test(m)?'　已提醒先建组的人确认；确认后你可以换一个组号，或勾「先建群，组号后补」。':'');
+      toast(m);
+    }
+    createBtn.disabled=false;
+    renderGroups();
+  };
+  var saveCls=el('clsSave');
+  if(saveCls) saveCls.onclick=async function(){
+    var eid=el('clsEvent')?el('clsEvent').value:'';
+    if(!eid){toast('请选择场次');return}
+    try{
+      var r=await post('/event-class',{event_id:eid,days:el('clsDays').value,reason:'手动设置班种'});
+      if(el('clsMsg')) el('clsMsg').innerHTML='<span style="color:#12a150">已设为 '+esc((r.event||{}).class_label||'')+'</span>';
+      toast('班种已保存');
+      if(DATA) await load();
+      renderGroups(); renderClassStats();
+    }catch(e){toast(e.message||'保存失败')}
+  };
+  var editSave=el('grpEditSave');
+  if(editSave) editSave.onclick=async function(){
+    var gid=el('grpEditId').value,no=el('grpEditNo').value.trim();
+    if(!no){toast('请填正确组号');return}
+    try{
+      var r=await post('/group-assign',{group_id:gid,group_no:no,reason:'按报名表排组'});
+      toast(r.msg||'已排组');
+      el('grpEditBar').style.display='none';
+    }catch(e){toast(e.message||'排组失败')}
+    renderGroups();
+  };
+  var editCancel=el('grpEditCancel');
+  if(editCancel) editCancel.onclick=function(){el('grpEditBar').style.display='none'};
+  sndBtn();
+  var rf=el('dropRefresh');
+  if(rf) rf.onclick=function(){renderDrops({})};
+
+  /* ---------- 定时：收件箱轮询 + 当前页数据刷新 ---------- */
+  var lastDash=0;
+  setInterval(function(){
+    if(document.visibilityState!=='visible') return;
+    if(typeof DATA==='undefined'||!DATA) return;
+    renderDrops({silent:true});
+    var on=(document.querySelector('.page.on')||{}).id||'';
+    if(on==='page-dashboard'&&Date.now()-lastDash>15000){lastDash=Date.now();renderClassStats()}
+    if(on==='page-groups'&&Date.now()-G.last>15000) renderGroups();
+  },20000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'&&typeof DATA!=='undefined'&&DATA) renderDrops({silent:true});
+  });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      if(t.dataset.page==='dashboard') setTimeout(renderClassStats,30);
+      if(t.dataset.page==='groups') setTimeout(renderGroups,30);
+    });
+  });
+  var boot=setInterval(function(){
+    if(typeof DATA==='undefined'||!DATA) return;
+    clearInterval(boot);
+    renderDrops({}); renderClassStats();
+    var on=(document.querySelector('.page.on')||{}).id||'';
+    if(on==='page-groups') renderGroups();
+  },800);
+})();
+</script>
+<!-- WB-R7:END -->
+
+<script>
+(function(){
+  function el(i){return document.getElementById(i)}
+  function size(n){n=Number(n)||0;return n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?(n/1024).toFixed(1)+' KB':n+' B'}
+  function cst(s){return (typeof wbCST==='function')?wbCST(s):String(s||'').replace('T',' ').slice(0,16)}
+  var LAST={event_id:'',group:''};
+  function renderCol(d){
+    var t=d.totals||{};
+    el('colKpi').innerHTML=[
+      ['文件',t.files||0,'份'],['合计',size(t.size||0),''],['涉及场次',t.events||0,'场'],['涉及组/人',(t.groups||0)+' / '+(t.people||0),'']
+    ].map(function(k){return '<div class="wb-r8-k"><b>'+esc(String(k[1]))+' '+k[2]+'</b><span>'+k[0]+'</span></div>'}).join('');
+    var sel=el('colEvent');
+    if(sel&&sel.dataset.sig!==JSON.stringify((d.events||[]).map(function(e){return [e.id,e.label,e.class_label]}))){
+      sel.innerHTML='<option value="">全部场次</option>'+(d.events||[]).map(function(e){
+        return '<option value="'+esc(e.id)+'">'+esc(e.label)+' · '+esc(e.class_label||'待定')+'</option>'}).join('');
+      sel.dataset.sig=JSON.stringify((d.events||[]).map(function(e){return [e.id,e.label,e.class_label]}));
+    }
+    var rows=(d.groups||[]).filter(function(g){return !sel.value||g.event_id===sel.value});
+    if(!rows.length){el('colTable').innerHTML='<div class="empty">还没有人交文件</div>';return}
+    el('colTable').innerHTML='<div class="table-wrap"><table class="table wide"><thead><tr><th>场次</th><th>组</th><th>文件</th><th>提交情况（提交人 · IP · 时间）</th><th>操作</th></tr></thead><tbody>'
+      +rows.map(function(g){
+        var files=(g.items||[]).map(function(it){
+          return '<div class="wb-r8-f"><b>'+esc(it.title||it.name)+'</b> · '+size(it.size)
+            +' · '+esc(cst(it.at))+(it.ip?(' · IP '+esc(it.ip)):' · IP 未记录')
+            +' · 来自 '+esc(it.by_name||'未署名')+(it.source?'（'+esc(it.source)+'）':'')
+            +' <a href="'+API+'/collect-file?id='+encodeURIComponent(it.id)+'&kind='+esc(it.kind)+'">下载</a></div>';
+        }).join('');
+        return '<tr class="wb-r8-row"><td>'+esc(g.event_label||'')+'</td><td><b>'+esc(g.group||'')+'</b></td>'
+          +'<td class="num">'+g.count+'<br><span class="muted" style="font-size:12px">'+size(g.size)+'</span></td>'
+          +'<td><details><summary style="cursor:pointer;font-size:13px">'+g.people+' 人提交 · 最新 '+esc(cst(g.latest))+'</summary>'+files+'</details></td>'
+          +'<td><a class="btn soft" href="'+API+'/collect-zip?event_id='+encodeURIComponent(g.event_id)+'&group='+encodeURIComponent(g.group)+'">打包下载</a></td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+  async function loadCol(){
+    try{
+      var d=await req(API+'/collect');
+      renderCol(d);
+      var at=el('colAt'); if(at) at.textContent='更新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    }catch(e){el('colTable').innerHTML='<div class="muted">收集站暂不可用：'+esc(e.message||'')+'</div>'}
+  }
+  window.wbLoadCollect=loadCol;
+  var r=el('colReload'); if(r) r.onclick=loadCol;
+  var ev=el('colEvent'); if(ev) ev.onchange=loadCol;
+  var za=el('colZipAll'); if(za) za.onclick=function(){
+    var eid=el('colEvent').value;
+    location.href=API+'/collect-zip'+(eid?('?event_id='+encodeURIComponent(eid)):'');
+  };
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){ if(t.dataset.page==='collect') setTimeout(loadCol,30) });
+  });
+  setInterval(function(){
+    if(document.visibilityState!=='visible') return;
+    var on=(document.querySelector('.page.on')||{}).id||'';
+    if(on==='page-collect') loadCol();
+  },30000);
+})();
+</script>
+<script>
+/* WB-SCAN: 微信扫码建组（免登录二维码） */
+(function(){
+  var API2='/api/fde-submit/classroom';
+  function $(i){return document.getElementById(i)}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmt(t){
+    if(!t) return '';
+    try{var d=new Date(/[Zz]$|[+-]\d\d:\d\d$/.test(t)?t:t.replace(' ','T')+'Z');
+      var p=function(n){return n<10?'0'+n:''+n};
+      return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+    }catch(e){return String(t).slice(0,16)}
+  }
+  function show(d){
+    $('scanImg').src=d.qr;
+    $('scanCode').textContent=d.ticket.code;
+    $('scanUrl').textContent=d.url;
+    var nm=(d.ticket&&d.ticket.names)||[];
+    $('scanLimit').innerHTML=nm.length
+      ? '<b style="color:#b45309">已限定 '+nm.length+' 人：</b>'+nm.map(esc).join('、')
+      : '不限定姓名：拿到码的人都能建组。';
+    $('scanOpen').href=d.url;
+    var b=$('scanBox'); b.style.display='flex';
+  }
+  function make(){
+    var btn=$('scanMake'); if(!btn||btn.disabled) return;
+    btn.disabled=true; var t0=btn.textContent; btn.textContent='生成中…';
+    fetch(API2+'/scan-ticket',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({role:$('scanRole').value,note:($('scanNote').value||'').trim(),names:($('scanNames').value||'')})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+      .then(function(o){
+        btn.disabled=false; btn.textContent=t0;
+        if(!o.j.ok){ $('scanHist').textContent='生成失败：'+esc(o.j.msg||o.j.error||('HTTP '+o.s)); return }
+        show(o.j); hist();
+      })
+      .catch(function(){ btn.disabled=false; btn.textContent=t0; $('scanHist').textContent='生成失败：网络异常' });
+  }
+  function hist(){
+    fetch(API2+'/scan-tickets',{credentials:'same-origin',cache:'no-store'})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        var rows=(j&&j.tickets)||[];
+        if(!rows.length){ $('scanHist').innerHTML='还没有生成过扫码码。'; return }
+        var h='<div style="margin-bottom:5px">最近生成的码：</div>';
+        rows.slice(0,6).forEach(function(t){
+          h+='<div style="padding:3px 0;border-top:1px dashed var(--line)">'+
+             '<b>'+esc(t.code)+'</b> · '+esc(t.role_label)+(t.names_count?' · 限'+t.names_count+'人':' · 不限')+' · '+fmt(t.created_at)+
+             '<span style="color:'+((t.expired||t.revoked)?'#d93025':'#0f9d58')+'">'+(t.revoked?' · 已停用':(t.expired?' · 已过期':' · 可用'))+'</span>'+
+             ' <a href="javascript:void 0" data-code="'+esc(t.code)+'" class="wb-scan-reuse">再用这个</a>'+
+             ((t.expired||t.revoked)?'':' <a href="javascript:void 0" data-revoke="'+esc(t.code)+'" class="wb-scan-revoke" style="color:#d93025">停用</a>')+'</div>';
+        });
+        $('scanHist').innerHTML=h;
+        Array.prototype.forEach.call($('scanHist').querySelectorAll('.wb-scan-revoke'),function(a){
+          a.onclick=function(){
+            var c=a.getAttribute('data-revoke');
+            if(!confirm('停用后这个码立刻失效（已建的组不受影响），确定停用 '+c+' ？')) return;
+            fetch(API2+'/scan-revoke',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({code:c})}).then(function(r){return r.json()}).then(function(j){
+                if(!j.ok){ alert(j.msg||'停用失败'); return } hist();
+              }).catch(function(){ alert('网络异常') });
+          };
+        });
+        Array.prototype.forEach.call($('scanHist').querySelectorAll('.wb-scan-reuse'),function(a){
+          a.onclick=function(){
+            var c=a.getAttribute('data-code');
+            show({qr:API2+'/qr?target=scan&c='+c+'&format=png',ticket:{code:c},url:location.origin+'/account/scan-group.html?c='+c});
+          };
+        });
+      })
+      .catch(function(){ $('scanHist').textContent='读取历史失败' });
+  }
+  function bind(){
+    if(!$('scanMake')) return;
+    $('scanMake').onclick=make;
+    $('scanNew').onclick=make;
+    $('scanCopy').onclick=function(){
+      var u=$('scanUrl').textContent||'';
+      var done=function(){ $('scanCopy').textContent='已复制'; setTimeout(function(){$('scanCopy').textContent='复制链接'},1500) };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done,function(){}) }
+      else{ var ta=document.createElement('textarea'); ta.value=u; document.body.appendChild(ta); ta.select();
+        try{document.execCommand('copy'); done()}catch(e){} document.body.removeChild(ta) }
+    };
+    hist(); setInterval(hist,30000);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind); else bind();
+})();
+</script>
 </body>
 </html>

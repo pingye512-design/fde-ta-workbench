@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>腾讯云开发者社区 · 课程服务中心</title>
+<style>
+:root{
+  --brand:#0052d9;
+  --brand-dark:#003bab;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+  --text:#16181d;
+  --text-2:#5c6470;
+  --text-3:#8b929e;
+  --line:#e3e7ee;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+  --shadow-hover:0 2px 6px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --brand:#4c8dff;
+    --brand-dark:#2f6fe0;
+    --bg:#0e1117;
+    --card:#171b23;
+    --text:#eef1f6;
+    --text-2:#a3abb9;
+    --text-3:#727a88;
+    --line:#262c37;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --shadow-hover:0 2px 6px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+}
+.wrap{width:100%;max-width:880px;margin:0 auto;padding:0 20px}
+
+/* 顶部 */
+header{padding:40px 0 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),#6aa4ff);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:17px;letter-spacing:-.5px;
+  box-shadow:0 4px 14px rgba(0,82,217,.28);
+}
+.brand-txt b{display:block;font-size:16px;font-weight:650;letter-spacing:.2px}
+.brand-txt span{display:block;font-size:12.5px;color:var(--text-3);margin-top:2px}
+
+/* 标题区 */
+.hero{padding:28px 0 6px}
+.hero h1{margin:0;font-size:26px;line-height:1.35;font-weight:680;letter-spacing:-.3px}
+.hero p{margin:10px 0 0;font-size:14px;line-height:1.7;color:var(--text-2);max-width:560px}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
+@media (max-width:640px){.grid{grid-template-columns:1fr;gap:14px}}
+@media (max-width:640px){
+  header{padding:28px 0 4px}
+  .hero h1{font-size:22px}
+  .hero{padding:20px 0 4px}
+}
+a.card{
+  display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px 20px 18px;
+  text-decoration:none;color:inherit;
+  box-shadow:var(--shadow);
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s,border-color .18s;
+  position:relative;overflow:hidden;
+}
+a.card::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;
+  background:linear-gradient(180deg,var(--brand),transparent);
+  opacity:0;transition:opacity .18s;
+}
+a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--brand) 34%,var(--line))}
+a.card:hover::after{opacity:1}
+a.card:active{transform:translateY(-1px)}
+a.card:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.card-ico{
+  width:40px;height:40px;border-radius:11px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--brand) 11%,transparent);
+  color:var(--brand);
+}
+.card-ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card h2{margin:0 0 7px;font-size:16px;font-weight:650;letter-spacing:-.1px}
+.card p{margin:0;font-size:13px;line-height:1.65;color:var(--text-2);flex:1}
+.card-go{
+  display:flex;align-items:center;gap:5px;
+  margin-top:16px;font-size:12.5px;font-weight:600;color:var(--brand);
+}
+.card-go svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+a.card:hover .card-go svg{transform:translateX(3px)}
+
+/* 提示条 */
+.note{
+  margin:26px 0 0;padding:14px 16px;border-radius:12px;
+  background:color-mix(in srgb,var(--brand) 6%,var(--card));
+  border:1px solid color-mix(in srgb,var(--brand) 16%,var(--line));
+  font-size:12.5px;line-height:1.75;color:var(--text-2);
+}
+.note b{color:var(--text);font-weight:640}
+
+/* 页脚 */
+footer{
+  margin-top:auto;padding:34px 0 28px;
+  font-size:12px;color:var(--text-3);line-height:1.9;
+  border-top:1px solid var(--line);
+}
+footer .fw{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+footer a{color:var(--text-3);text-decoration:none}
+footer a:hover{color:var(--brand)}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--text-3);opacity:.6}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">RB</div>
+      <div class="brand-txt">
+        <b>腾讯云开发者社区</b>
+        <span>课程服务中心 · 示例科技运营支持</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>请选择你要办的业务</h1>
+    <p>本页仅服务于腾讯云开发者社区课程相关业务，不承载其他项目内容。</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="/account/">
+      <div class="card-ico">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h2>账号中心</h2>
+      <p>新用户注册申请、审核进度查询、已有账号登录。</p>
+      <div class="card-go">进入 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+
+    <a class="card" href="/fde-submit/">
+      <div class="card-ico">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg>
+      </div>
+      <h2>FDE 成果提交</h2>
+      <p>Mac、iPad 或不想装工具的话，直接在浏览器里上传四类交付文件。</p>
+      <div class="card-go">进入 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+
+    <a class="card" href="/fde-submit/ta/">
+      <div class="card-ico">
+        <svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/><path d="M21 10v6"/></svg>
+      </div>
+      <h2>FDE 助教课堂工作台</h2>
+      <p>场次、动态学员名单、角色分工、统一收件箱、团队与个人成果及奖励兑现。</p>
+      <div class="card-go">进入 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>关于你的资料：</b>上传的文件会在服务器端自动脱敏（手机号、身份证号、银行卡号、邮箱、金额等），并按标准命名归档。页面不会展示任何其他学员或公司的信息。
+  </div>
+
+  <footer>
+    <div class="fw">
+      <span>© 2026 示例集团 · 腾讯云开发者社区课程服务</span>
+      <span class="dot"></span>
+      <a href="/account/">账号中心</a>
+      <span class="dot"></span>
+      <a href="/fde-submit/">成果提交</a>
+      <span class="dot"></span>
+      <a href="/fde-submit/ta/">助教课堂工作台</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

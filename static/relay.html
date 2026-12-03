@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小仁同学中转站 · FDE 课堂文件收发</title>
+<style>
+  :root{--ink:#101828;--muted:#667085;--line:#e4e7ec;--brand:#1f5eff;--ok:#12a150;--warn:#e4572e}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#eef3ff 0%,#f7f8fb 45%,#f4f6fa 100%);
+       color:var(--ink);font:15px/1.7 "PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+       min-height:100vh;padding:28px 16px 60px}
+  .wrap{max-width:560px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#1f5eff,#7aa2ff);box-shadow:0 6px 16px rgba(31,94,255,.28)}
+  .brand b{font-size:16px;letter-spacing:.3px}
+  .brand span{color:var(--muted);font-size:12.5px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(16,24,40,.06)}
+  h1{font-size:18px;margin:0 0 6px}
+  p.sub{margin:0 0 16px;color:var(--muted);font-size:13px}
+  .file{border:1px dashed #cdd5e6;border-radius:12px;padding:14px;margin:14px 0;background:#fafbff}
+  .file b{display:block;font-size:14px;word-break:break-all}
+  .file em{font-style:normal;color:var(--muted);font-size:12.5px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 4px}
+  input[type=text],input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;
+       padding:12px 16px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:600 15px/1 inherit;cursor:pointer;
+       text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid #c9d8ff}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .note{margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .ok{color:var(--ok);font-weight:600}
+  .bad{color:var(--warn);font-weight:600}
+  .hide{display:none}
+  .foot{margin-top:22px;text-align:center;color:#98a2b3;font-size:12px}
+  .dz{margin:14px 0;border:2px dashed #c9d8ff;border-radius:14px;padding:18px 14px;text-align:center;
+      background:#f7faff;color:#4a5a7a;font-size:13.5px;transition:.15s}
+  .dz.over{background:#eaf1ff;border-color:var(--brand);color:var(--brand)}
+  body.dragging{outline:3px dashed #9db8ff;outline-offset:-8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="dot"></div><div><b>小仁同学 · 中转站</b><br><span>FDE 助教课堂文件收发（免登录）</span></div></div>
+  <div class="card">
+    <h1 id="title">正在读取取件码…</h1>
+    <p class="sub" id="sub">这条链接由助教生成，收到即可直接收发，不需要登录工作台。</p>
+    <div id="body"></div>
+    <div class="note" id="msg"></div>
+  </div>
+  <div class="foot">示例科技 · FDE 助教课堂工作台</div>
+</div>
+<script>
+const CODE=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const API='/api/fde-submit/relay/'+CODE;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function size(n){n=Number(n)||0;return n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?(n/1024).toFixed(1)+' KB':n+' B'}
+async function init(){
+  if(!CODE){$('title').textContent='链接不完整';$('sub').textContent='请向助教重新要一条带取件码的链接。';return}
+  try{
+    const r=await fetch(API,{cache:'no-store'}),d=await r.json();
+    if(!r.ok||!d.code){$('title').textContent='取件码无权访问';$('sub').textContent=d.msg||'取件码不存在或已失效，请让助教重新生成。';return}
+    if(d.expired){$('title').textContent='取件码已过期';$('sub').textContent='有效期到 '+esc(String(d.expires_at||'').replace('T',' ').slice(0,16))+'，请让助教重新生成一条。';return}
+    if(d.kind==='out'){
+      $('title').textContent='你有一份文件待领取';
+      $('sub').textContent=(d.creator||'助教')+' 分享给你'+(d.note?'：'+d.note:'')+'。有效期到 '+String(d.expires_at||'').replace('T',' ').slice(0,16)+'。';
+      const f=d.file||{};
+      $('body').innerHTML='<div class="file"><b>'+esc(f.name||'文件')+'</b><em>'+size(f.size)+'</em></div>'
+        +'<a class="btn" href="'+API+'/file">下载文件</a>'
+        +'<div class="note">手机上下载后如提示“用其他应用打开”，选微信/浏览器保存到本地即可。</div>';
+    }else{
+      $('title').textContent='把文件交给助教';
+      $('sub').textContent='这份上传码'+(d.note?'用于：'+d.note:'')+'，交上来的文件会直接进助教的接收清单。有效期到 '+String(d.expires_at||'').replace('T',' ').slice(0,16)+'。';
+      $('body').innerHTML='<div class="dz" id="dz">把文件拖到这里（可多选），或点下面的按钮选择文件</div>'
+        +'<label>你的姓名（便于助教认领）</label><input type="text" id="who" placeholder="如 张三 / 第3组 李四">'
+        +'<label>选择文件</label><input type="file" id="f">'
+        +'<label>备注（可选）</label><input type="text" id="note" placeholder="如 路演PPT最终版">'
+        +'<button class="btn" id="up">提交给助教</button>';
+      const done=d.uploads||[];
+      if(done.length){$('msg').innerHTML='已收到 '+done.length+' 份：'+done.map(x=>esc(x.name)).join('、');}
+      const dz=$('dz');
+      const upload=async(file)=>{
+        const fd=new FormData();fd.append('file',file);
+        fd.append('name',($('who')&&$('who').value.trim())||'');
+        fd.append('note',($('note')&&$('note').value.trim())||'拖拽投递');
+        const rr=await fetch(API+'/upload',{method:'POST',body:fd});const dd=await rr.json();
+        if(!rr.ok||!dd.ok)throw new Error(dd.msg||'上传失败');return dd;
+      };
+      if(dz){
+        ['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+        ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+        dz.addEventListener('drop',async e=>{
+          const files=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(!files.length)return;
+          $('msg').textContent='正在上传 '+files.length+' 个文件…';
+          const ok=[];const bad=[];
+          for(const f of files){try{await upload(f);ok.push(f.name)}catch(err){bad.push(f.name+':'+(err.message||''))}}
+          $('msg').innerHTML=(ok.length?'<span class="ok">已提交：'+esc(ok.join('、'))+'</span> ':'')+(bad.length?'<span class="bad">失败：'+esc(bad.join('；'))+'</span>':'');
+        });
+      }
+      $('up').onclick=async()=>{
+        const f=$('f');
+        if(!f.files||!f.files[0]){$('msg').innerHTML='<span class="bad">请先选择文件</span>';return}
+        const fd=new FormData();fd.append('file',f.files[0]);
+        fd.append('name',$('who').value.trim());fd.append('note',$('note').value.trim());
+        $('up').disabled=true;$('msg').textContent='正在上传…';
+        try{
+          const rr=await fetch(API+'/upload',{method:'POST',body:fd}),dd=await rr.json();
+          if(!rr.ok||!dd.ok){throw new Error(dd.msg||'上传失败')}
+          $('msg').innerHTML='<span class="ok">已提交：'+esc(dd.file||'')+'</span>　可以继续提交其他文件。';
+          f.value='';
+        }catch(e){$('msg').innerHTML='<span class="bad">'+esc(e.message||'上传失败')+'</span>'}
+        $('up').disabled=false;
+      };
+    }
+  }catch(e){$('title').textContent='网络异常';$('sub').textContent='请刷新重试，或直接把文件发给助教微信。'}
+}
+init();
+</script>
+</body>
+</html>
