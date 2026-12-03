@@ -189,14 +189,18 @@ def main():
         print("提示：没有 tools/desense.map.txt，只做结构性检查（IP/邮箱/手机/密钥）。")
         print("      要查公司名/人名残留，把 desense.map.example.txt 复制成 desense.map.txt 再填。\n")
 
+    text_rules, ppt_rules = load_rules()
     total = 0
     for p in a.paths:
         if p.lower().endswith(".pptx"):
             body = pptx_text(p)
+            # PPT 用独立规则：署名（公司名/人名）在 PPT 里是故意保留的，
+            # 只查域名、路径、排期等技术项，否则会一直误报。
+            hits = scan_text(body, p, rules=ppt_rules)
         else:
             with open(p, encoding="utf-8", errors="replace") as f:
                 body = f.read()
-        hits = scan_text(body, p)
+            hits = scan_text(body, p, rules=text_rules)
         total += len(hits)
         if hits:
             print("\n## %s (%d)" % (p, len(hits)))

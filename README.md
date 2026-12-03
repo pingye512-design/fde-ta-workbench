@@ -43,7 +43,7 @@ static/fde_submit.html        学员提交台
 static/home.html              服务中心
 deck/                         生成分享 PPT 的 python-pptx 脚本
 tools/desense.py              推送前脱敏脚本（文本 + PPTX）
-示例科技-助教工作台.pptx        对外分享用 PPT（24 页）
+助教工作台.pptx                 对外分享用 PPT（24 页，页眉页脚保留真实署名）
 ```
 
 ## 复刻：只改这几个变量
@@ -66,17 +66,21 @@ tools/desense.py              推送前脱敏脚本（文本 + PPTX）
 ## 脱敏流程（每次推送前必跑）
 
 ```bash
-python tools/desense.py scan backend/*.py static/*      # 有命中就是没脱干净，退出码 1
-python tools/desense.py text <原始文件> <目标文件>        # 文本源码
-```bash
-python tools/desense.py scan backend/*.py static/*      # 有命中就是没脱干净，退出码 1
-python tools/desense.py text <原始文件> <目标文件>        # 文本源码
+python tools/desense.py scan backend/*.py static/*      # 文本：有命中就是没脱干净，退出码 1
+python tools/desense.py text <原始文件> <目标文件>        # 文本源码脱敏
 python tools/desense.py pptx <原始.pptx> <目标.pptx>      # PPT：逐 run 替换，保留排版
+python tools/desense.py scan <目标.pptx>                # PPT：只按 ppt 规则查
 ```
 
 想让它每次自动拦：`git config core.hooksPath .githooks`（仓库自带 `pre-push` 钩子，命中即中止推送）。
 
-规则集中在 `tools/desense.py` 的 `TEXT_RULES` / `PPT_RULES` / `SENSITIVE`：公司名、真实姓名、域名、服务器路径、部署账号、默认密码、公网 IP、邮箱、手机号。脱敏后的 PPT 会掉页眉署名（改成「示例科技 · 示例助教」），源码文案里的真实助教姓名统一换成「管理员」。
+规则集中在 `tools/desense.map.txt`（真实规则，已 gitignore；模板见 `desense.map.example.txt`），`scope` 分三档：
+
+- `text`：只改源码——公司名、真实姓名、默认密码、部署账号；
+- `ppt`：只改 PPT——真实排期（城市名）；
+- `both`：两边都改——域名、服务器路径、会话 cookie 名。
+
+PPT 的署名**有意保留**：每页页眉的公司名 + 助教姓名、页脚的岗位署名都照原样，因此公司名与姓名规则只挂在 `text`，PPT 扫描也只看 `ppt` 规则。源码文案里的真实助教姓名统一换成「管理员」。
 
 > 仓库版本与线上版本是有意的分叉：线上跑真实名字，仓库跑占位名。**不要用仓库版本直接覆盖线上**，否则页面文案会变成「管理员」。
 
