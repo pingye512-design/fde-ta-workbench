@@ -1,0 +1,12 @@
+#!/bin/sh
+# 推送前自动脱敏门禁：扫描全部已跟踪文件，有命中就中止推送。
+# 启用（每个 clone 各跑一次）：git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+if ! command -v python >/dev/null 2>&1; then
+  echo "[desense] 找不到 python，跳过脱敏检查" >&2
+  exit 0
+fi
+
+git ls-files -z | xargs -0 python tools/desense.py scan

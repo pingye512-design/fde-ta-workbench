@@ -68,8 +68,13 @@ tools/desense.py              推送前脱敏脚本（文本 + PPTX）
 ```bash
 python tools/desense.py scan backend/*.py static/*      # 有命中就是没脱干净，退出码 1
 python tools/desense.py text <原始文件> <目标文件>        # 文本源码
+```bash
+python tools/desense.py scan backend/*.py static/*      # 有命中就是没脱干净，退出码 1
+python tools/desense.py text <原始文件> <目标文件>        # 文本源码
 python tools/desense.py pptx <原始.pptx> <目标.pptx>      # PPT：逐 run 替换，保留排版
 ```
+
+想让它每次自动拦：`git config core.hooksPath .githooks`（仓库自带 `pre-push` 钩子，命中即中止推送）。
 
 规则集中在 `tools/desense.py` 的 `TEXT_RULES` / `PPT_RULES` / `SENSITIVE`：公司名、真实姓名、域名、服务器路径、部署账号、默认密码、公网 IP、邮箱、手机号。脱敏后的 PPT 会掉页眉署名（改成「示例科技 · 示例助教」），源码文案里的「叶萍」统一变成「管理员」。
 
