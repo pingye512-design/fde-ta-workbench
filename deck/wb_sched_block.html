@@ -94,7 +94,7 @@
     });
     return list.sort(cmp);
   }
-  function cmp(a,b){return String(a.date).localeCompare(String(b.date));}
+  function cmp(a,b){return String(b.date).localeCompare(String(a.date));}
   function statusOf(ev){
     var t=todayStr();
     if(String(ev.date)===t) return {k:'now',txt:'今天'};
