@@ -1,0 +1,325 @@
+<!-- WB-AGENDA:BEGIN -->
+<style>
+#wbFab{position:fixed;right:20px;bottom:84px;z-index:9997;display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-family:inherit}
+.wb-fab{border:0;border-radius:999px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(24,40,80,.18);display:flex;align-items:center;gap:8px;background:#fff;color:#25314d}
+.wb-fab.on{background:linear-gradient(135deg,#3d6bff,#6a4bd6);color:#fff}
+.wb-fab .dot{width:8px;height:8px;border-radius:50%;background:#e85d87;box-shadow:0 0 0 0 rgba(232,93,135,.6);animation:wbPulse 1.8s infinite}
+@keyframes wbPulse{0%{box-shadow:0 0 0 0 rgba(232,93,135,.55)}70%{box-shadow:0 0 0 10px rgba(232,93,135,0)}100%{box-shadow:0 0 0 0 rgba(232,93,135,0)}}
+.wb-mask{position:fixed;inset:0;background:rgba(14,20,36,.45);backdrop-filter:blur(2px);z-index:9998;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.wb-mask.on{display:flex}
+.wb-modal{width:calc(100vw - 28px);max-width:760px;min-width:0;max-height:88vh;box-sizing:border-box;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(16,26,48,.28);display:flex;flex-direction:column;overflow:hidden}
+.wb-mh{padding:18px 22px 12px;border-bottom:1px solid #eef1f6;background:linear-gradient(135deg,#0e1a3a,#1b2b5c 60%,#243a72);color:#fff}
+.wb-mh h3{margin:0;font-size:17px;font-weight:800;letter-spacing:.4px}
+.wb-mh .sub{margin-top:6px;font-size:12px;opacity:.82;display:flex;gap:14px;flex-wrap:wrap}
+.wb-mh .x{position:absolute;right:18px;top:14px;background:rgba(255,255,255,.16);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.wb-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px 0}
+.wb-tab{border:1px solid #dde3ee;background:#fff;color:#4b5773;border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
+.wb-tab.on{background:#eaf0ff;border-color:#3d6bff;color:#22459e;font-weight:700}
+.wb-body{overflow:auto;overflow-x:hidden;min-width:0;padding:6px 22px 20px}
+.wb-slot{display:grid;grid-template-columns:64px 26px 1fr;gap:0;align-items:stretch;cursor:pointer}
+.wb-t{padding:13px 8px 13px 0;text-align:right;font-variant-numeric:tabular-nums}
+.wb-t b{display:block;font-size:14px;color:#1d2742}
+.wb-t span{display:block;font-size:11px;color:#93a0b8;margin-top:2px}
+.wb-rail{position:relative;display:flex;justify-content:center}
+.wb-rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:#e7ecf5}
+.wb-rail i{position:relative;margin-top:17px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #c7d2e6;z-index:1}
+.wb-card{min-width:0;overflow:hidden;margin:6px 0;padding:11px 14px;border:1px solid #eaeff7;border-radius:12px;background:#fff;transition:.18s}
+.wb-slot:hover .wb-card{border-color:#c9d6f2;box-shadow:0 4px 14px rgba(38,70,140,.08)}
+.wb-slot.on .wb-card{border-color:#3d6bff;box-shadow:0 0 0 3px rgba(61,107,255,.12)}
+.wb-slot.done .wb-t b,.wb-slot.done .wb-name{color:#93a0b8}
+.wb-slot.done .wb-rail i{background:#e7ecf5;border-color:#dbe3ef}
+.wb-slot.cur .wb-rail i{background:#e85d87;border-color:#e85d87;box-shadow:0 0 0 5px rgba(232,93,135,.16)}
+.wb-slot.cur .wb-card{border-color:#f3b6c8;background:#fff8fa}
+.wb-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wb-name{font-size:13.5px;font-weight:700;color:#1d2742}
+.wb-chip{font-size:11px;padding:2px 8px;border-radius:999px;background:#f1f4fa;color:#7b879e}
+.wb-chip.cur{background:#fde7ee;color:#c2345c}
+.wb-chip.done{background:#f1f4fa;color:#9aa6bd}
+.wb-chip.spk{background:#eaf0ff;color:#22459e}
+.wb-m{margin-top:5px;font-size:11.5px;color:#8b96ac}
+.wb-now{grid-column:1 / -1;display:flex;align-items:center;gap:10px;padding:2px 0 2px 0;margin:2px 0 2px 74px}
+.wb-now .line{flex:1;height:2px;background:linear-gradient(90deg,#e85d87,rgba(232,93,135,.15))}
+.wb-now b{font-size:11px;color:#c2345c;background:#fde7ee;border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums}
+.wb-empty{padding:26px 4px;color:#8b96ac;font-size:13px}
+.wb-foot{padding:12px 22px;border-top:1px solid #eef1f6;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fafbff}
+.wb-foot .tip{font-size:11.5px;color:#8b96ac}
+.wb-btn{border:0;border-radius:10px;padding:9px 15px;font-size:12.5px;font-weight:700;cursor:pointer;background:#3d6bff;color:#fff}
+/* chat */
+.wb-chat{position:fixed;right:20px;bottom:140px;width:min(340px,92vw);max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 22px 50px rgba(16,26,48,.26);z-index:9999;display:none;flex-direction:column;overflow:hidden;font-family:inherit}
+.wb-chat.on{display:flex}
+.wb-ch{background:linear-gradient(135deg,#15224a,#2b3f7a);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.wb-ch b{font-size:13.5px}
+.wb-ch .st{font-size:11px;opacity:.8;display:block;margin-top:3px}
+.wb-ch .x{background:rgba(255,255,255,.16);border:0;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px}
+.wb-log{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f7f9fd}
+.wb-msg{max-width:86%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.6;white-space:pre-wrap}
+.wb-msg.bot{background:#fff;border:1px solid #e9eef7;color:#26314a;align-self:flex-start;border-bottom-left-radius:4px}
+.wb-msg.me{background:#3d6bff;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.wb-qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;background:#f7f9fd}
+.wb-q{border:1px solid #dbe3f2;background:#fff;color:#3a4a6b;border-radius:999px;padding:5px 10px;font-size:11.5px;cursor:pointer}
+.wb-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eef1f6}
+.wb-in input{flex:1;border:1px solid #dde3ee;border-radius:10px;padding:9px 11px;font-size:12.5px;outline:0}
+.wb-in input:focus{border-color:#3d6bff}
+.wb-in button{border:0;border-radius:10px;background:#3d6bff;color:#fff;padding:0 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+@media(max-width:640px){#wbFab{right:12px;bottom:74px}.wb-chat{right:12px;bottom:126px}.wb-slot{grid-template-columns:56px 22px 1fr}}
+</style>
+<div id="wbFab">
+  <button class="wb-fab" id="wbBtnAgenda" type="button">今日进程</button>
+  <button class="wb-fab on" id="wbBtnChat" type="button"><span class="dot"></span>在线客服</button>
+</div>
+<div class="wb-mask" id="wbMask">
+  <div class="wb-modal" role="dialog" aria-label="今日进程">
+    <div class="wb-mh" style="position:relative">
+      <button class="x" id="wbClose" type="button">×</button>
+      <h3 id="wbTitle">今日进程</h3>
+      <div class="sub" id="wbSub"></div>
+    </div>
+    <div class="wb-tabs" id="wbTabs"></div>
+    <div class="wb-body" id="wbBody"></div>
+    <div class="wb-foot">
+      <span class="tip">点任意时间点，时间轴会聚焦到那一刻</span>
+      <button class="wb-btn" id="wbAskNow" type="button">问：现在讲到哪里</button>
+    </div>
+  </div>
+</div>
+<div class="wb-chat" id="wbChat">
+  <div class="wb-ch">
+    <div><b>助教小助手</b><span class="st" id="wbChatSt">在线 · 按议程时间回答</span></div>
+    <button class="x" id="wbChatX" type="button">×</button>
+  </div>
+  <div class="wb-log" id="wbLog"></div>
+  <div class="wb-qs">
+    <button class="wb-q" type="button">现在讲到哪里</button>
+    <button class="wb-q" type="button">下一个环节</button>
+    <button class="wb-q" type="button">几点结束</button>
+    <button class="wb-q" type="button">场地在哪</button>
+  </div>
+  <div class="wb-in">
+    <input id="wbInput" placeholder="问：现在讲到哪里 / 几点结束…">
+    <button type="button" id="wbSend">发送</button>
+  </div>
+</div>
+<script>
+(function(){
+  var shownKey='wbAgendaShown';
+  var curIdx=0, timer=null;
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function pad(n){return (n<10?'0':'')+n;}
+  function mins(h,m){return h*60+m;}
+  function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes();}
+  function hhmm(t){return pad(Math.floor(t/60))+':'+pad(t%60);}
+  function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function G(){try{return (typeof DATA!=='undefined'&&DATA)||window.DATA||null;}catch(e){return window.DATA||null;}}
+  function usr(){var d=G();return (d&&d.user)||null;}
+  function events(){var d=G();return (d&&d.events)||[];}
+  function parseAgenda(ev){
+    var out=[];
+    ((ev&&ev.agenda)||[]).forEach(function(s){
+      var m=String(s).match(/^\s*(\d{1,2}):(\d{2})\s*[-–~—]\s*(\d{1,2}):(\d{2})\s*(.*)$/);
+      if(!m) return;
+      var label=m[5]||'', spk='';
+      var p=label.match(/[（(]([^）)]{1,24})[）)]\s*$/);
+      if(p){spk=p[1];label=label.replace(/[（(][^）)]{1,24}[）)]\s*$/,'').trim();}
+      out.push({s:mins(+m[1],+m[2]),e:mins(+m[3],+m[4]),sh:m[1]+':'+m[2],eh:m[3]+':'+m[4],label:label,spk:spk});
+    });
+    out.sort(function(a,b){return a.s-b.s;});
+    return out;
+  }
+  function myEvents(){
+    var u=usr(), all=events();
+    if(!u) return [];
+    var ks=[u.display_name,u.username,u.name].filter(Boolean).map(String);
+    var mine=all.filter(function(ev){
+      var ppl=[].concat(ev.assistants||[],ev.teachers||[],ev.host||[]).map(String);
+      return ppl.some(function(p){return ks.some(function(k){return p.indexOf(k)>=0||k.indexOf(p)>=0;});});
+    });
+    if(!mine.length||u.manager) mine = u.manager ? all.slice() : mine;
+    return mine.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+  }
+  function focusIdx(list){
+    var t=todayStr();
+    for(var i=0;i<list.length;i++){if(String(list[i].date)===t) return i;}
+    for(var j=0;j<list.length;j++){if(String(list[j].date)>t) return j;}
+    return Math.max(0,list.length-1);
+  }
+  function curEvent(){
+    var list=myEvents();
+    if(!list.length) return null;
+    if(curIdx>=list.length) curIdx=focusIdx(list);
+    return list[curIdx];
+  }
+  function statusOf(slot,ev){
+    var ag=parseAgenda(ev), t=todayStr();
+    if(String(ev.date)>t) return 'wait';
+    if(String(ev.date)<t) return 'done';
+    var n=nowMin();
+    if(n>=slot.e) return 'done';
+    if(n>=slot.s&&n<slot.e) return 'cur';
+    return 'wait';
+  }
+  function renderTabs(list){
+    var box=$('wbTabs');
+    if(list.length<2){box.innerHTML='';return;}
+    box.innerHTML=list.map(function(ev,i){
+      return '<button type="button" class="wb-tab'+(i===curIdx?' on':'')+'" data-i="'+i+'">'+
+        esc(String(ev.date||'').slice(5))+' '+esc(ev.city||'')+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.wb-tab'),function(b){
+      b.onclick=function(){curIdx=+b.getAttribute('data-i');renderModal(true);};
+    });
+  }
+  function renderModal(autoFocus){
+    var list=myEvents(), ev=curEvent();
+    if(!ev){
+      $('wbTitle').textContent='今日进程';
+      $('wbSub').innerHTML='<span>还没有你的场次</span>';
+      $('wbTabs').innerHTML='';
+      $('wbBody').innerHTML='<div class="wb-empty">暂时没有匹配到你参与的场次。刷新后仍为空，请联系管理员确认名册里的助教姓名。</div>';
+      return;
+    }
+    var ag=parseAgenda(ev);
+    $('wbTitle').textContent=(ev.title||'本场进程');
+    $('wbSub').innerHTML=
+      '<span>'+esc(ev.date||'')+'</span>'+
+      '<span>'+esc(ev.time||'')+'</span>'+
+      '<span>'+esc(ev.city||'')+'·'+esc(ev.address||'')+'</span>'+
+      '<span>'+(ev.assistants&&ev.assistants.length?'助教 '+esc(ev.assistants.join('/'))+'':'')+'</span>';
+    renderTabs(list);
+    if(!ag.length){
+      $('wbBody').innerHTML='<div class="wb-empty">这个场次还没有录入议程。把议程图或文字发到「场次与学员」里录入，时间轴就会自动生成。</div>';
+      return;
+    }
+    var html='', curI=-1;
+    ag.forEach(function(s,i){
+      var st=statusOf(s,ev);
+      if(st==='cur') curI=i;
+      var chip = st==='cur'?'<span class="wb-chip cur">进行中</span>':st==='done'?'<span class="wb-chip done">已结束</span>':'<span class="wb-chip">未开始</span>';
+      var dur=s.e-s.s;
+      html+='<div class="wb-slot '+st+'" data-i="'+i+'">'+
+        '<div class="wb-t"><b>'+s.sh+'</b><span>'+s.eh+'</span></div>'+
+        '<div class="wb-rail"><i></i></div>'+
+        '<div class="wb-card"><div class="wb-h"><span class="wb-name">'+esc(s.label||'环节')+'</span>'+chip+
+          (s.spk?'<span class="wb-chip spk">'+esc(s.spk)+'</span>':'')+'</div>'+
+          '<div class="wb-m">'+dur+' 分钟'+(i===0?' · 本场开始':'')+(i===ag.length-1?' · 本场结束':'')+'</div></div>'+
+        '</div>';
+      if(st==='cur') html+='<div class="wb-now"><b>现在 '+hhmm(nowMin())+'</b><span class="line"></span></div>';
+    });
+    $('wbBody').innerHTML=html;
+    Array.prototype.forEach.call($('wbBody').querySelectorAll('.wb-slot'),function(el){
+      el.onclick=function(){
+        Array.prototype.forEach.call($('wbBody').querySelectorAll('.wb-slot'),function(x){x.classList.remove('on');});
+        el.classList.add('on');
+        el.scrollIntoView({block:'center',behavior:'smooth'});
+      };
+    });
+    var target = curI>=0?curI:(autoFocus?0:-1);
+    if(target>=0){
+      var el=$('wbBody').querySelector('.wb-slot[data-i="'+target+'"]');
+      if(el){el.classList.add('on');el.scrollIntoView({block:'center'});}
+    }
+  }
+  function openModal(){
+    $('wbMask').classList.add('on');
+    renderModal(true);
+    if(timer) clearInterval(timer);
+    timer=setInterval(function(){if($('wbMask').classList.contains('on')) renderModal(false);},60000);
+  }
+  function closeModal(){ $('wbMask').classList.remove('on'); if(timer){clearInterval(timer);timer=null;} }
+
+  /* ---------- chat ---------- */
+  function addMsg(txt,who){
+    var log=$('wbLog');
+    var d=document.createElement('div');
+    d.className='wb-msg '+(who==='me'?'me':'bot');
+    d.textContent=txt;
+    log.appendChild(d);log.scrollTop=log.scrollHeight;
+  }
+  function relMin(d){var x=Math.abs(d);var h=Math.floor(x/60),m=x%60;return (h?h+' 小时':'')+(m?m+' 分':'')||'0 分';}
+  function answer(q){
+    var ev=curEvent();
+    if(!ev) return '我这边还没有匹配到你的场次。可以在「今日进程」里确认一下，或找管理员核对名册。';
+    var ag=parseAgenda(ev), t=todayStr(), n=nowMin();
+    var isToday=String(ev.date)===t;
+    if(!ag.length) return '本场还没录入议程，录入后我就能按时间回答。';
+    if(/在哪|地址|怎么走|位置|场地|酒店/.test(q)) return '本场：'+(ev.title||'')+'\n时间：'+ev.date+' '+(ev.time||'')+'\n地址：'+(ev.address||'未填')+'。';
+    if(/几点结束|什么时候结束|结束时间|到几点/.test(q)){
+      var last=ag[ag.length-1];
+      var extra=isToday&&n<last.s?('，距结束约 '+relMin(last.e-n)):'';
+      return '本场 '+last.eh+' 结束（最后环节：'+last.label+'）'+extra+'。';
+    }
+    if(/下一个|接下来|下一节|后面是什么|下一个环节/.test(q)){
+      if(!isToday){
+        var nx1=ag[0];
+        return '不是今天。'+ev.date+' 从 '+nx1.sh+' 开始：'+nx1.label+'。';
+      }
+      var nx=ag.filter(function(s){return s.s>n;})[0];
+      if(!nx) return '今天议程已经走完了（'+ag[ag.length-1].eh+' 结束）。';
+      return '下一环节 '+nx.sh+'–'+nx.eh+'：'+nx.label+(nx.spk?'（'+nx.spk+'）':'')+'，还有 '+relMin(nx.s-n)+' 开始。';
+    }
+    if(/讲师|谁讲|主讲|谁在讲|老师是谁/.test(q)){
+      if(!isToday) return '本场讲师：'+((ev.teachers||[]).join('、')||'未填')+'；助教：'+((ev.assistants||[]).join('、')||'未填')+'。';
+      var c0=ag.filter(function(s){return n>=s.s&&n<s.e;})[0];
+      if(!c0) return '现在不在议程内，本场讲师：'+((ev.teachers||[]).join('、')||'未填')+'。';
+      return '现在这个环节是「'+c0.label+'」'+(c0.spk?'，主讲/负责人：'+c0.spk:'')+'。';
+    }
+    if(/现在|讲到哪里|讲到哪|进度|到哪了|进行到|什么环节/.test(q)){
+      if(!isToday){
+        return '今天（'+t+'）没有你的场次。最近一场是 '+ev.date+'（'+(ev.city||'')+'）'+(ev.time||'')+'，共 '+ag.length+' 个环节。';
+      }
+      if(n<ag[0].s) return '还没开始：'+ag[0].sh+' '+ag[0].label+'，距开始还有 '+relMin(ag[0].s-n)+'。';
+      if(n>=ag[ag.length-1].e) return '今天已经结束（'+ag[ag.length-1].eh+' 收尾）。';
+      var c=ag.filter(function(s){return n>=s.s&&n<s.e;})[0];
+      var nx2=ag.filter(function(s){return s.s>=n&&(!c||s.s>=c.e);})[0];
+      var txt='现在 '+hhmm(n)+'。正在进行：'+c.label+'（'+c.sh+'–'+c.eh+'，还剩 '+relMin(c.e-n)+'）';
+      if(c.spk) txt+='，主讲 '+c.spk;
+      txt+='。';
+      if(nx2) txt+='\n下一环节 '+nx2.sh+'：'+nx2.label+'。';
+      return txt;
+    }
+    return '我可以回答：现在讲到哪里 / 下一个环节 / 几点结束 / 场地在哪。也可以点上方「今日进程」看整条时间轴。';
+  }
+  function ask(q){
+    if(!q) return;
+    addMsg(q,'me');
+    setTimeout(function(){addMsg(answer(q),'bot');},180);
+  }
+  function openChat(){
+    $('wbChat').classList.add('on');
+    if(!$('wbLog').childElementCount){
+      var ev=curEvent();
+      addMsg('我是助教小助手。'+(ev?('当前场次：'+(ev.title||'')+'（'+ev.date+' '+ev.time+'）'):'')+'\n可以问我：现在讲到哪里 / 下一个环节 / 几点结束 / 场地在哪。','bot');
+    }
+    $('wbInput').focus();
+  }
+  function boot(){
+    if(!usr()||!events().length) return false;
+    var list=myEvents();
+    curIdx=focusIdx(list);
+    var k=shownKey+':'+((usr()&&usr().username)||'')+':'+todayStr();
+    try{
+      if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');setTimeout(openModal,600);}
+    }catch(e){setTimeout(openModal,600);}
+    return true;
+  }
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    if(boot()||tries>40) clearInterval(iv);
+  },500);
+  document.addEventListener('DOMContentLoaded',function(){
+    $('wbBtnAgenda').onclick=openModal;
+    $('wbClose').onclick=closeModal;
+    $('wbAskNow').onclick=function(){closeModal();openChat();ask('现在讲到哪里');};
+    $('wbMask').onclick=function(e){if(e.target===$('wbMask')) closeModal();};
+    $('wbBtnChat').onclick=function(){var c=$('wbChat');if(c.classList.contains('on')){c.classList.remove('on');}else{openChat();}};
+    $('wbChatX').onclick=function(){$('wbChat').classList.remove('on');};
+    $('wbSend').onclick=function(){var v=$('wbInput').value.trim();$('wbInput').value='';ask(v);};
+    $('wbInput').onkeydown=function(e){if(e.key==='Enter'){var v=$('wbInput').value.trim();$('wbInput').value='';ask(v);}};
+    Array.prototype.forEach.call(document.querySelectorAll('.wb-q'),function(b){b.onclick=function(){ask(b.textContent);};});
+    setInterval(function(){$('wbChatSt').textContent='在线 · 现在 '+hhmm(nowMin());},30000);
+    $('wbChatSt').textContent='在线 · 现在 '+hhmm(nowMin());
+  });
+})();
+</script>
+<!-- WB-AGENDA:END -->

@@ -1,0 +1,274 @@
+<!-- WB-SCHED:BEGIN -->
+<style>
+#wbSched{padding:4px 0 30px}
+.wbs-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin:2px 0 14px}
+.wbs-head h2{margin:0;font-size:17px;color:#1d2742}
+.wbs-head .tip{font-size:12px;color:#8b96ac}
+.wbs-card{background:linear-gradient(160deg,#0c1c3f 0%,#122a55 45%,#16305f 100%);border-radius:16px;padding:16px 16px 14px;color:#fff;margin-bottom:16px;box-shadow:0 10px 26px rgba(16,32,64,.18)}
+.wbs-month>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800;letter-spacing:.6px;padding:2px 0 8px;outline:0}
+.wbs-month>summary::-webkit-details-marker{display:none}
+.wbs-month>summary .caret{transition:.2s;font-size:11px;opacity:.7}
+.wbs-month[open]>summary .caret{transform:rotate(90deg)}
+.wbs-month>summary .cnt{font-weight:600;font-size:11.5px;color:#9fd0ff;background:rgba(80,170,255,.14);border:1px solid rgba(120,190,255,.28);border-radius:999px;padding:1px 9px}
+.wbs-ev{border-top:1px dashed rgba(255,255,255,.14);padding:2px 0}
+.wbs-ev>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:flex-start;padding:11px 2px;outline:0}
+.wbs-ev>summary::-webkit-details-marker{display:none}
+.wbs-ev>summary .caret{transition:.2s;color:#7fb6ff;font-size:10px;margin-top:5px}
+.wbs-ev[open]>summary .caret{transform:rotate(90deg)}
+.wbs-ev>summary .d{font-family:Consolas,Menlo,monospace;font-size:14px;font-weight:800;color:#8fd2ff;min-width:52px}
+.wbs-ev>summary .t{flex:1;min-width:0}
+.wbs-ev>summary .t b{display:block;font-size:13.5px;font-weight:700;line-height:1.45}
+.wbs-ev>summary .t span{display:block;font-size:11.5px;color:#9db3d4;margin-top:3px}
+.wbs-ev>summary .t b span{display:inline-block;margin:4px 6px 0 0;height:auto;line-height:1.7}
+.wbs-tag{font-size:10.5px;border-radius:999px;padding:1px 8px;margin-left:8px;white-space:nowrap}
+.wbs-tag.now{background:rgba(255,86,140,.18);color:#ff9cbb;border:1px solid rgba(255,120,160,.4)}
+.wbs-tag.done{background:rgba(255,255,255,.08);color:#9db3d4;border:1px solid rgba(255,255,255,.14)}
+.wbs-tag.next{background:rgba(60,220,190,.14);color:#7ff0d6;border:1px solid rgba(80,230,200,.35)}
+.wbs-ag{padding:4px 0 12px 62px}
+.wbs-sec{display:flex;align-items:center;gap:8px;font-size:11px;color:#8fd2ff;letter-spacing:2px;margin:10px 0 6px;font-weight:700}
+.wbs-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(143,210,255,.5),rgba(143,210,255,0))}
+.wbs-row{display:grid;grid-template-columns:88px 12px 1fr;gap:0;align-items:start;padding:7px 0;border-radius:8px;cursor:pointer;transition:.16s}
+.wbs-row:hover{background:rgba(255,255,255,.05)}
+.wbs-row.on{background:rgba(255,255,255,.10)}
+.wbs-row .tm{font-family:Consolas,Menlo,monospace;font-size:12px;color:#a9c4e6;padding-top:2px}
+.wbs-row .dt{position:relative;display:flex;justify-content:center;padding-top:6px}
+.wbs-row .dt i{width:7px;height:7px;border-radius:50%;background:#3f5c8c;box-shadow:0 0 0 3px rgba(63,92,140,.25)}
+.wbs-row.done .dt i{background:#2f4568}
+.wbs-row.live .dt i{background:#ff568c;box-shadow:0 0 0 4px rgba(255,86,140,.22)}
+.wbs-row .ct b{display:block;font-size:13px;font-weight:700;line-height:1.5;color:#eaf2ff}
+.wbs-row.done .ct b{color:#9db3d4}
+.wbs-row .ct .sp{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:#9db3d4}
+.wbs-row .ct .av{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#3d6bff,#7a4bd6);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.wbs-empty{color:#9db3d4;font-size:12.5px;padding:14px 2px}
+.wbs-tag.star{background:rgba(255,196,64,.16);color:#ffd066;border:1px solid rgba(255,196,64,.45);font-weight:700}
+.wbs-mine{margin:0 0 10px 62px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.wbs-mine-h{font-size:12px;font-weight:800;color:#ffd066;letter-spacing:.5px;margin-bottom:8px}
+.wbs-kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12px}
+.wbs-kv .k{color:#9db3d4}
+.wbs-kv .v{color:#eaf2ff;font-weight:600;word-break:break-all}
+.wbs-open{margin-top:11px;border:0;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;background:#2f6bff;color:#fff}
+.wbs-open:hover{background:#3d78ff}
+@media(max-width:640px){.wbs-mine{margin-left:0}
+@media(max-width:640px){.wbs-ag{padding-left:0}.wbs-row{grid-template-columns:78px 12px 1fr}}
+</style>
+<div class="page" id="page-schedule">
+  <div class="wbs-head">
+    <h2>课程表 · 我的全部场次</h2>
+    <span class="tip">提前排好的场次也会在这里；点场次展开当天议程</span>
+  </div>
+  <div id="wbSched"></div>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function pad(n){return (n<10?'0':'')+n;}
+  function G(){try{return (typeof DATA!=='undefined'&&DATA)||window.DATA||null;}catch(e){return window.DATA||null;}}
+  function usr(){var d=G();return (d&&d.user)||null;}
+  function evs(){var d=G();return (d&&d.events)||[];}
+  function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes();}
+  function parseAgenda(ev){
+    var out=[];
+    ((ev&&ev.agenda)||[]).forEach(function(s){
+      var m=String(s).match(/^\s*(\d{1,2}):(\d{2})\s*[-–~—]\s*(\d{1,2}):(\d{2})\s*(.*)$/);
+      if(!m) return;
+      var label=m[5]||'', spk='';
+      var p=label.match(/[（(]([^）)]{1,24})[）)]\s*$/);
+      if(p){spk=p[1];label=label.replace(/[（(][^）)]{1,24}[）)]\s*$/,'').trim();}
+      out.push({s:+m[1]*60+ +m[2],e:+m[3]*60+ +m[4],sh:m[1]+':'+m[2],eh:m[3]+':'+m[4],label:label,spk:spk});
+    });
+    return out.sort(function(a,b){return a.s-b.s;});
+  }
+  function mine(){
+    var u=usr(), all=evs();
+    if(!u) return [];
+    var lead=(u.assignment&&(u.assignment.leader||u.assignment.assistant||u.assignment.ta))||'';
+    var ks=[u.display_name,u.username].filter(Boolean).map(String);
+    if(u.manager) return all.slice().sort(cmp);
+    var list=all.filter(function(ev){
+      var ppl=[].concat(ev.assistants||[],ev.teachers||[]).map(String);
+      if(lead) return ppl.some(function(p){return p.indexOf(lead)>=0;});
+      return ppl.some(function(p){return ks.some(function(k){return p.indexOf(k)>=0||k.indexOf(p)>=0;});})
+        || (ev.assistants||[]).length>0;
+    });
+    return list.sort(cmp);
+  }
+  function cmp(a,b){return String(a.date).localeCompare(String(b.date));}
+  function statusOf(ev){
+    var t=todayStr();
+    if(String(ev.date)===t) return {k:'now',txt:'今天'};
+    if(String(ev.date)>t) return {k:'next',txt:'未开始'};
+    return {k:'done',txt:'已结束'};
+  }
+
+  function rosterOf(id){
+    var d=G(); var rs=(d&&d.rosters)||{}; var v=rs[id];
+    if(!v) return [];
+    if(Object.prototype.toString.call(v)==='[object Array]') return v;
+    if(v.students) return v.students;
+    if(v.rows) return v.rows;
+    return [];
+  }
+  function meInRoster(ev){
+    var u=usr(); if(!u||!ev||!ev.id) return null;
+    var rows=rosterOf(ev.id);
+    var ks=[u.username,u.display_name,u.name].filter(Boolean).map(String);
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i]||{};
+      var rk=[r.username,r.name,r.display_name].filter(Boolean).map(String);
+      for(var j=0;j<rk.length;j++){
+        for(var m=0;m<ks.length;m++){
+          var a=rk[j],b=ks[m];
+          if(a&&b&&(a===b||a.indexOf(b)>=0||b.indexOf(a)>=0)) return r;
+        }
+      }
+    }
+    return null;
+  }
+  function yn(v){ if(v===true) return '是'; if(v===false) return '否'; return v; }
+  function mineHtml(ev){
+    var r=meInRoster(ev); if(!r) return '';
+    var f=r.all_fields||{};
+    var rows=[['姓名',r.name],['账号',r.username],['企业',r.company],
+      ['应到',yn(f['应到'])],['上午实到',yn(f['上午实到'])],['下午叶萍组协作',yn(f['下午叶萍组协作'])],
+      ['临场变更',f['临场变更']],['分组',r.group||((usr()&&usr().assignment&&usr().assignment.group)||'')]];
+    var kv=rows.filter(function(x){return x[1]!==undefined&&x[1]!==null&&String(x[1]).trim()!=='';})
+      .map(function(x){return '<span class="k">'+esc(x[0])+'</span><span class="v">'+esc(x[1])+'</span>';}).join('');
+    return '<div class="wbs-mine"><div class="wbs-mine-h">★ 我在这一场的记录</div>'+
+      '<div class="wbs-kv">'+kv+'</div>'+
+      '<button type="button" class="wbs-open" data-id="'+esc(ev.id)+'">在场次与学员里打开这一场 →</button></div>';
+  }
+  function openRoster(id){
+    try{ if(window.showPage) showPage('events'); }catch(e){}
+    setTimeout(function(){
+      var sel=document.getElementById('rosterEvent');
+      if(sel){
+        for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===id){ sel.selectedIndex=i; break; } }
+        sel.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      setTimeout(function(){
+        var t=document.getElementById('rosterTable');
+        if(t) t.scrollIntoView({block:'start',behavior:'smooth'});
+      },350);
+    },120);
+  }
+
+  function build(){
+    var box=$('wbSched'); if(!box) return;
+    var list=mine();
+    if(!list.length){box.innerHTML='<div class="wbs-card"><div class="wbs-empty">还没有排课记录。等管理员把场次录进来，这里会按月份列出你参与的全部场次。</div></div>';return;}
+    var groups={}, order=[];
+    list.forEach(function(ev){
+      var k=String(ev.date||'').slice(0,7);
+      if(!groups[k]){groups[k]=[];order.push(k);}
+      groups[k].push(ev);
+    });
+    var t=todayStr(), live=null, next=null;
+    list.forEach(function(ev){
+      var ag=parseAgenda(ev);
+      if(String(ev.date)===t&&ag.length){var n=nowMin();if(ag.some(function(s){return n>=s.s&&n<s.e;})) live=ev;}
+      if(!next&&String(ev.date)>=t) next=ev;
+    });
+    var html='';
+    order.forEach(function(k){
+      var items=groups[k], cities={};
+      items.forEach(function(e){cities[e.city||'']=1;});
+      var open = items.some(function(e){return e===live||e===next;});
+      html+='<details class="wbs-card wbs-month"'+((open||k===order[0])?' open':'')+'>'+
+        '<summary><span class="caret">▶</span><span>'+esc(k.replace('-',' 年 ')+' 月')+
+        '</span><span class="cnt">'+items.length+' 场</span><span class="cnt">'+esc(Object.keys(cities).filter(Boolean).join(' / '))+'</span></summary>';
+      items.forEach(function(ev){
+        var ag=parseAgenda(ev), st=statusOf(ev);
+        var isOpen = (ev===live)||(ev===next&&!live);
+        html+='<details class="wbs-ev"'+(isOpen?' open':'')+'><summary>'+
+          '<span class="caret">▶</span>'+
+          '<span class="d">'+esc(String(ev.date||'').slice(5))+'</span>'+
+          '<span class="t"><b>'+esc(ev.title||'未命名场次')+'<span class="wbs-tag '+st.k+'">'+st.txt+'</span>'+(meInRoster(ev)?'<span class="wbs-tag star">★ 已参加</span>':'')+'</b>'+
+          '<span>'+esc(ev.time||'')+' · '+esc(ev.city||'')+' · '+esc(ev.address||'')+
+          ((ev.teachers&&ev.teachers.length)?' · 讲师 '+esc(ev.teachers.join('/')):'')+
+          ((ev.assistants&&ev.assistants.length)?' · 助教 '+esc(ev.assistants.join('/')):'')+'</span></span>'+
+          '</summary>'+mineHtml(ev);
+        if(!ag.length){html+='<div class="wbs-ag"><div class="wbs-empty">这场还没录入议程</div></div>';}
+        else{
+          html+='<div class="wbs-ag">';
+          var sec='';
+          ag.forEach(function(slot){
+            var secName = slot.s<12*60?'上午 Am':(slot.s<18*60?'下午 Pm':'晚间');
+            if(secName!==sec){sec=secName;html+='<div class="wbs-sec">'+secName+'</div>';}
+            var cls='';
+            if(String(ev.date)===t){var n=nowMin();if(n>=slot.e)cls='done';else if(n>=slot.s)cls='live';}
+            else if(st.k==='done') cls='done';
+            var who=slot.spk||'';
+            var isTA = who && (ev.assistants||[]).indexOf(who)>=0;
+            html+='<div class="wbs-row '+cls+'" data-t="'+slot.s+'">'+
+              '<div class="tm">'+slot.sh+'–'+slot.eh+'</div>'+
+              '<div class="dt"><i></i></div>'+
+              '<div class="ct"><b>'+esc(slot.label||'环节')+'</b>'+
+              (who?'<div class="sp"><span class="av">'+esc(who.slice(0,1))+'</span>'+esc(who)+(isTA?' · 助教':' · 主讲')+'</div>':'')+
+              '</div></div>';
+          });
+          html+='</div>';
+        }
+        html+='</details>';
+      });
+      html+='</details>';
+    });
+    box.innerHTML=html;
+    Array.prototype.forEach.call(box.querySelectorAll('.wbs-open'),function(b){
+      b.onclick=function(e){ if(e){e.preventDefault();e.stopPropagation();} openRoster(b.getAttribute('data-id')); };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.wbs-row'),function(r){
+      r.onclick=function(){
+        Array.prototype.forEach.call(box.querySelectorAll('.wbs-row'),function(x){x.classList.remove('on');});
+        r.classList.add('on');
+      };
+    });
+    if(live){
+      var el=box.querySelector('.wbs-ev[open] .wbs-row.live');
+      if(el) el.classList.add('on');
+    }
+  }
+  function hostPage(){
+    var pg=document.getElementById('page-schedule'); var host=document.getElementById('page-events');
+    if(pg&&host&&host.parentNode&&pg.parentNode!==host.parentNode) host.parentNode.appendChild(pg);
+  }
+  function fab(){
+    if(document.getElementById('wbQTab')) return;
+    var b=document.createElement('button');
+    b.id='wbQTab'; b.type='button'; b.textContent='课程表';
+    b.style.cssText='position:fixed;right:20px;bottom:20px;z-index:9997;border:0;border-radius:999px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;background:#fff;color:#25314d;box-shadow:0 8px 22px rgba(24,40,80,.18)';
+    b.onclick=function(){ openSched(); };
+    document.body.appendChild(b);
+  }
+  function openSched(){
+    hostPage(); build();
+    try{ showPage('schedule'); }catch(e){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-page')==='schedule');});
+      document.querySelectorAll('.page').forEach(function(x){x.classList.toggle('on',x.id==='page-schedule');});
+    }
+    var pg=document.getElementById('page-schedule'); if(pg) pg.scrollIntoView({block:'start'});
+  }
+  function addTab(){
+    if($('tab-schedule')) return;
+    var src=document.querySelector('.tab[data-page="events"]');
+    var home=document.querySelector('.tab[data-page="overview"]');
+    var anchor=src||home;
+    if(!anchor) return;
+    var b=anchor.cloneNode(true);
+    b.id='tab-schedule';
+    b.setAttribute('data-page','schedule');
+    b.textContent='课程表';
+    b.onclick=function(){ openSched(); };
+    anchor.parentNode.insertBefore(b, anchor.nextSibling);
+  }
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    if(usr()&&evs().length){ hostPage(); addTab(); fab(); build(); clearInterval(iv); }
+    else if(tries>40) clearInterval(iv);
+  },500);
+  var iv2=setInterval(function(){ if($('wbSched')&&$('wbSched').childElementCount===0&&usr()&&evs().length) build(); },3000);
+})();
+</script>
+<!-- WB-SCHED:END -->

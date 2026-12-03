@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.bak
+*.bak-*
+_state.json
+*.sqlite3
+uploads/
+_work/
+_shot_*.html
+_pre_*.html
